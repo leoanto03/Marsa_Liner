@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+ <groups xmlns="http://www.isdc.ro/wro"  
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+         xsi:schemaLocation="http://www.isdc.ro/wro wro.xsd">  
+   
+   <!-- CSS resources -->  
+   <group name="bundledCss">  
+<!--     <css>/css/bootstrap.css</css> -->
+	<css>/css/animate.css</css>
+	<css>/css/app-layout.css</css>
+	<css>/css/app-theme.css</css>
+	<css>/css/app-responsive.css</css>
+	<css>/css/font-awesome.min.css</css>
+	<css>/css/simple-line-icons.css</css>
+	<css>/css/jquery-ui-redmond.css</css>
+	<css>/css/chosen.css</css>
+	<css>/css/chosen-spinner.css</css>
+	<css>/css/validation.css</css>
+	<css>/css/bootstrap-datetimepicker.min.css</css>
+	<css>/css/toastr.min.css</css>
+	<css>/css/angular-growl.css</css>
+	<css>/css/angular-growl.min.css</css>
+	<css>/css/loading-bar.css</css>
+	<css>/css/ngDialog.css</css>
+	<css>/css/ngDialog-theme-default.css</css>
+	<css>/css/handsontable.full.css</css>
+	<css>/css/select2.css</css>
+	<css>/css/selectize.default.css</css>
+	<css>/css/pikaday.css</css>
+	<css>/css/jquery.smartmenus.bootstrap.css</css>
+	<css>/css/selectivity-full.css</css>
+	<css>/css/schedule-voyage-handson.css</css>
+	<css>/css/angular-chart.css</css>
+	<css>/css/toaster.css</css>
+	<css>/css/draggable.css</css>
+	<css>/css/ng-scrollbar.min.css</css>
+	<css>/css/bootstrap-multiselect/bootstrap-multiselect.css</css>
+	<css>/css/jquery.contextMenu.css</css>
+	<css>/css/contextMenu-layout.css</css>
+	<css>/css/textAngular.css</css>
+	<css>/css/jquery.signaturepad.css</css>
+	<css>/css/notification.css</css>
+	<css>/css/scrollable-table.css</css>
+	<css>/js/vendor/ui-select/select.css</css>
+	<css>/js/vendor/jqgrid/css/ui.jqgrid.css</css>
+	<css>/js/vendor/ng-prettyjson/dist/ng-prettyjson.min.css</css>
+	<css>/css/scroll.css</css>
+	<css>/css/dropzone.css</css>
+	<css>/css/ng-dropzone.css</css>
+	<css>/css/status-badges.css</css>
+	<css>/css/deploymentAlert.css</css>
+	<css>/css/vat-return.css</css>
+	<css>/css/finance-control-tower.css</css>
+   </group>
+   
+   <!-- JS resources -->  
+   <group name="bundledJs">  
+    <js>/js/vendor/jquery/dist/jquery.min.js</js>  
+    <js>/js/vendor/jquery-ui/jquery-ui-1.10.0.custom.min.js</js>
+	<js>/js/vendor/toastr/toastr.min.js</js>
+	<js>/js/vendor/toastr/newtoastr.min.js</js>
+	<!-- HandsonTable formulas -->
+	<js>/js/vendor/handsontable/select2.js</js>
+	<js>/js/vendor/handsontable/handsontable.full.js</js>
+	<js>/js/vendor/handsontable/select2-editor.js</js>
+	<js>/js/vendor/ui-chosen/chosen.jquery.js</js>
+	<js>/js/vendor/jquery-ui/jquery-ui.js</js>
+	<!-- JqGrid -->
+	<js>/js/vendor/jqgrid/js/minified/jquery.jqGrid.4.7.js</js>
+	<js>/js/vendor/jqgrid/js/i18n/grid.locale-en.4.7.js</js>
+	<js>/js/vendor/selectivity/selectivity-full.js</js>
+	<js>/js/vendor/bootstrap/dist/js/bootstrap.min.js</js>
+	
+	<js>/js/vendor/angular-chart/Chart.min1.js</js>
+	<js>/js/vendor/angular-chart/highcharts.js</js>
+	<js>/js/vendor/angular-chart/exporting.js</js>
+	<js>/js/vendor/angular-chart/highcharts-more.js</js>
+	<js>/js/vendor/angular-chart/dumbbell.js</js>
+	<js>/js/vendor/angular-chart/lollipop.js</js>
+	<js>/js/vendor/angular-chart/accessibility.js</js>
+	<js>/js/vendor/angular-chart/highcharts-3d.js</js>
+	<js>/js/vendor/angular-chart/drilldown.js</js>
+	<js>/js/vendor/angular-chart/highcharts-moreNew.js</js>
+	<js>/js/vendor/angular-chart/highcharts-morelolli.js</js>
+<!-- 	<js>/js/vendor/angular-chart/highchartspie.js</js> -->
+<!-- 	<js>/js/vendor/angular-chart/highstock.js</js> -->
+	
+	
+	
+	<js>/js/vendor/moment/moment.js</js>
+	<js>/js/vendor/smartmenu/jquery.smartmenus.js</js>
+	<js>/js/vendor/datetimepicker/pikaday.js</js>
+	<js>/js/vendor/accounting/accounting.min.js</js>
+	<!-- Angular Js -->
+	<js>/js/vendor/angular/angular.js</js>
+	<js>/js/vendor/angular/angular.ui.min.js</js>
+	<js>/js/vendor/angular-bootstrap/ui-bootstrap.min.js</js>
+	<js>/js/vendor/angular-bootstrap/ui-bootstrap-tpls.min.js</js>
+	<js>/js/vendor/angular-idle/angular-idle.min.js</js>
+	<js>/js/vendor/angular/angular-animate.min.js</js>
+	<js>/js/vendor/angular-sanitize/angular-sanitize.js</js>
+	<js>/js/vendor/angular-loading-bar/loading-bar.js</js>
+	<js>/js/vendor/smarttable/angu-fixed-header-table.js</js>
+	<js>/js/vendor/ui-select/select.js</js>
+	<js>/js/vendor/angular-validation/angular-validation-rule.js</js>
+	<js>/js/vendor/angular-validation/angular-validation.js</js>
+	<js>/js/vendor/angular-translate/angular-translate.min.js</js>
+	<js>/js/vendor/angular-translate/angular-translate-loader-static-files.min.js</js>
+	<js>/js/vendor/ng-prettyjson/dist/ng-prettyjson.min.js</js>
+	<!-- <js>/js/vendor/angular-validation/validation-directive.js</js>
+	<js>/js/vendor/angular-validation/validation-service.js</js>
+	<js>/js/vendor/angular-validation/validation-common.js</js>
+	<js>/js/vendor/angular-validation/validation-rules.js</js> -->
+	 <js>/js/vendor/angular-validation/angular-validation.min.js</js>
+	<js>/js/vendor/angular-validation/ng-pattern-restrict.js</js>
+	<js>/js/vendor/angular-ui-router/angular-ui-router.js</js>
+	<js>/js/vendor/ngstorage/ngStorage.js</js>
+	<js>/js/vendor/oclazyload/ocLazyLoad.js</js>
+	<js>/js/vendor/lodash/dist/lodash.min.js</js>
+	<js>/js/vendor/ngdialog/ngDialog.js</js>
+	<js>/js/vendor/smarttable/smart-table.js</js>
+	<js>/js/vendor/ngHandsontable/ngHandsontable.js</js>
+	<js>/js/vendor/ui-chosen/angular-chosen.js</js>
+	<js>/js/app/general/directives/TestDirective.js</js>
+	<js>/css/acute.select.js</js>
+	<js>/js/vendor/datetimepicker/bootstrap-datetimepicker.min.js</js>
+	<js>/js/vendor/treeview/angular-treeview.js</js>
+	<js>/js/vendor/angular/autocomplete.js</js>
+	<js>/js/vendor/ng-scrollbar-master/ng-scrollbar.min.js</js>
+	<js>/js/vendor/screenfull/screenfull.min.js</js>
+	<js>/js/vendor/toastr/toastrangular.js</js>
+	<js>/js/vendor/angular-chart/angular-chart.min.js</js>
+	<js>/js/vendor/toastr/toaster.js</js>
+	<js>/js/vendor/angular-growl/angular-growl.js</js>
+	<js>/js/vendor/angular-growl/angular-growl.min.js</js>
+	<js>/js/vendor/ng-scrollbar-master/ng-scrollbar.min.js</js>
+	<js>/js/vendor/jspdf/jspdf.min.js</js>
+	<js>/js/vendor/jspdf/jspdf.debug.js</js>
+	<js>/js/vendor/angular-darganddrop/ngDraggable.js</js>
+	<js>/js/vendor/datetimepicker/ng-bs3-datepicker.js</js>
+	<js>/js/vendor/textAngular/textAngular-rangy.min.js</js>
+	<js>/js/vendor/textAngular/textAngular-sanitize.min.js</js>
+	<js>/js/vendor/textAngular/textAngular.min.js</js>
+	<js>/js/vendor/graphs/angular-chart.js</js>
+	<js>/js/vendor/graphs/angular-chart.min.js</js>
+	<js>/js/app/general/directives/highchartDirectives.js</js>
+	<js>/js/vendor/ng-infinite-scroll.min.js</js>
+	
+	<!-- General Custom -->
+	<js>/js/app/app.js</js>
+	<js>/js/vendor/angular-bootstrap/ui-bootstrap-tpls-0.10.0.js</js>
+	<js>/js/vendor/datetimepicker/datetime-picker.min.js</js>
+	<js>/js/vendor/datetimepicker/datetime-picker.tpls.js</js>
+	<js>/js/app/general/directives/setnganimate.js</js>
+	<js>/js/app/general/directives/ui-butterbar.js</js>
+	<js>/js/app/general/directives/ui-fullscreen.js</js>
+	<js>/js/app/general/directives/ui-scroll.js</js>
+	<js>/js/app/general/directives/ui-shift.js</js>
+	<js>/js/app/general/directives/ui-toggleclass.js</js>
+	<js>/js/app/general/directives/csSelect.js</js>
+	<js>/js/app/general/directives/loggerService.js</js>
+	<js>/js/app/general/directives/pageSelect.js</js>
+	<js>/js/app/general/directives/utilsService.js</js>
+	<js>/js/app/general/directives/validDecimal.js</js>
+	<js>/js/app/general/directives/smartMenu.js</js>
+	<js>/js/app/general/directives/selectivityDirective.js</js>
+	<js>/js/app/general/directives/bootstrapDateTimeDirective.js</js>
+	<js>/js/app/general/service/sharedService.js</js>
+	<js>/js/app/general/service/stateBreadCrumbs.js</js>
+	<js>/js/app/general/directives/checklist-model.js</js>
+	<js>/js/app/general/controllers/appCtrl.js</js>
+	<js>/js/app/general/controllers/todoCtrl.js</js>
+	<js>/js/app/general/controllers/notificationCtrl.js</js>
+	<js>/js/app/general/controllers/supportTicketCtrl.js</js>
+	<js>/js/app/general/controllers/deploymentAlertBannerCtrl.js</js>
+	<js>/js/vendor/date-fns/date_fns.min.js</js>
+	<!-- Bootstrap Multiselect -->
+	<js>/js/vendor/bootstrap/dist/js/bootstrap-multiselect.js</js>
+	<!-- Added for Chart Plugin Initialisation-->
+	<js>/js/vendor/directives/ui-jq.js</js>
+	<js>/js/vendor/services/ui-load.js</js>
+	<!-- General App -->
+	<js>/js/app/master/master.js</js>
+	<js>/js/app/hr/hr.js</js>
+	<js>/js/app/operations/operations.js</js>
+	<js>/js/app/finance/finance.js</js>
+	<js>/js/app/reports/reports.js</js>
+	<js>/js/app/salesmarketing/salesmarketing.js</js>
+	<js>/js/app/commercial/commercial.js</js>
+	<js>/js/app/danaos/danaos.js</js>
+	<js>/js/app/insurance/insurance.js</js>
+	<js>/js/app/help/help.js</js>
+	
+	<!-- HandsonTable formulas -->
+	<js>/js/vendor/Handsonformula/numeric.js</js>
+	<js>/js/vendor/Handsonformula/formula.js</js>
+	<js>/js/vendor/Handsonformula/parser.js</js>
+	<js>/js/vendor/Handsonformula/ruleJS.js</js>
+	<js>/js/vendor/Handsonformula/handsontable.formula.js</js>
+	<!-- Context Menu -->
+	<js>/js/vendor/jqgrid/plugins/jquery.contextmenu.js</js>
+	<!--Signature pad -->
+	<js>/js/vendor/signaturepad/jquery.signaturepad.js</js>
+	<js>/js/vendor/signaturepad/json2.min.js</js>
+	<js>/js/vendor/angular-notification/notification.js</js>
+	<js>/js/vendor/scrollable-header/angular-scrollable-table.js</js>
+	<js>/js/app/dashboard/dashboard.js</js>
+	<js>/js/vendor/dropzone/dropzone.js</js>
+	<js>/js/vendor/dropzone/ng-dropzone.js</js>
+   </group>  
+   
+ </groups>  

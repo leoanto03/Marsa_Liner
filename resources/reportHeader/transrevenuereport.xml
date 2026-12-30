@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+	<Headerdef>
+		<id>invoice</id>
+		<title>INVOICE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+
+	<Headerdef>
+		<id>quotation</id>
+		<title>QUOT #</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>loadingNo</id>
+		<title>LOADING</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>rotation</id>
+		<title>ROTATION</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+
+	<Headerdef>
+		<id>voyage</id>
+		<title>VOYAGE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>pol</id>
+		<title>POL</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>pod</id>
+		<title>POD</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>sailingdate</id>
+		<title>SAILING DATE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>exvoyage</id>
+		<title>EX VOY</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>customer</id>
+		<title>CUST</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>r20</id>
+		<title>R20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>r40</id>
+		<title>R40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>di20</id>
+		<title>DI20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>di40</id>
+		<title>DI40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>ri20</id>
+		<title>RI20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ri40</id>
+		<title>RI40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>total_EMPTY_20</id>
+		<title>TOTAL EMPTY 20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+
+	<Headerdef>
+		<id>total_EMPTY_40</id>
+		<title>TOTAL EMPTY 40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>total_LADEN_20</id>
+		<title>TOTAL LADEN 20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+
+	<Headerdef>
+		<id>total_LADEN_40</id>
+		<title>TOTAL LADEN 40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>total_TEUS</id>
+		<title>TOTAL TEUS</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>oog_SLOT_LOSS</id>
+		<title>SLOT LOSS</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+
+	<Headerdef>
+		<id>m20QTY</id>
+		<title>OFM20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+<Headerdef>
+		<id>m40QTY</id>
+		<title>OFM40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+		
+<Headerdef>
+		<id>d20QTY</id>
+		<title>OFD20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+		
+<Headerdef>
+		<id>d40QTY</id>
+		<title>OFD40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>thctsm20QTY</id>
+		<title>T/S THC M20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+<Headerdef>
+		<id>thctsm40QTY</id>
+		<title>T/S THC M40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+		
+<Headerdef>
+		<id>thctsd20QTY</id>
+		<title>T/S THC D20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+		
+<Headerdef>
+		<id>thctsd40QTY</id>
+		<title>T/S THC D40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>r20QTY</id>
+		<title>R20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>	
+	<Headerdef>
+		<id>r40QTY</id>
+		<title>R40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>imcod20QTY</id>
+		<title>I20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>imcod40QTY</id>
+		<title>I40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	 
+	<Headerdef>
+		<id>oog20QTY</id>
+		<title>OOG20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>oog40QTY</id>
+		<title>OOG40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	 <Headerdef>
+		<id>rev</id>
+		<title> TOTAL REVENUE </title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	 
+
+	<Headerdef>
+		<id>invoiceamount</id>
+		<title>INVOICE AMOUNT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>invoicelocalamount</id>
+		<title>INVOICE LOCAL AMOUNT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>tsleg</id>
+		<title>T/S Leg</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+</Rootheader>

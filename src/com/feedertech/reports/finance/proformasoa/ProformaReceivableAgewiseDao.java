@@ -1,0 +1,31 @@
+package com.feedertech.reports.finance.proformasoa;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public interface ProformaReceivableAgewiseDao {
+
+	List<ProformaReceivableAgewiseBean> getReceivableAgewiseHdr(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+	
+	List<ProformaReceivableAgewiseBean> getReceivableAgewiseHdrPayer(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+	
+	List<ProformaReceivableAgewiseBean> getArAgewiseDtl(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+
+	List<ProformaReceivableAgewiseBean> getAccountReceivableList(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+
+	ProformaReceivableAgewiseResultBean saveReceivableForeCasting(ProformaReceivableAgewiseResultBean agewiseResultBean);
+	
+	 List<ProformaReceivableAgewiseBean> getArAgewiseHdrForEntry(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+	 
+	 List<ProformaReceivableAgewiseBean> getArAgewiseHdrForEntryProject(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+
+	 
+		List<ProformaReceivableAgewiseBean> getReceivableAgewiseHdrPayerAdrian(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+
+
+	void upload(ArrayList<ProformaReceivableAgewiseBean> agewiseResultBean);
+
+	List<ProformaReceivableAgewiseBean> getReceivableAgewiseHdrFormat3(ProformaReceivableAgewiseBean objProformaReceivableAgewiseBean);
+
+
+}

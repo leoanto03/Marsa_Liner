@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+             http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd
+             http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-4.0.xsd">
+	<task:scheduled-tasks scheduler="sectorPerfScheduler">
+	
+		<!-- AM List -->
+		<task:scheduled ref="PendingloadingsNotinvoiced" method="runScheduleJob" cron="0 00 7 * * *" />
+		
+		<task:scheduled ref="BookingCreatedButTDRNotApproved" method="runScheduleJob" cron="0 30 6 * * *" />
+		<task:scheduled ref="WaitingApprovalLS" method="runScheduleJob" cron="0 35 6 * * *" />
+		<task:scheduled ref="LoadingSummaryApprovalAlert" method="runScheduleJob" cron="0 40 6 * * *" />
+		<task:scheduled ref="TDRApprovedOnDelay" method="runScheduleJob" cron="0 45 6 * * *" />
+		<task:scheduled ref="TransPendingList" method="runScheduleJob" cron="0 50 6 * * *" />
+
+		<!-- <task:scheduled ref="PendingloadingsNotinvoiced" method="runScheduleJob" cron="0 45 9 * * *" /> -->
+		
+		<!-- PM List -->
+		<task:scheduled ref="PendingloadingsNotinvoiced" method="runScheduleJob" cron="0 00 14 * * *" />
+		<!-- <task:scheduled ref="DGTicketdailyReportScheduler" method="runNoonSchedule" cron="0 5 14 * * *" /> -->
+        <task:scheduled ref="AutoClosedITSupportSchedule" method="runScheduleJob" cron="0 15 10 * * *" />
+ 
+		 <!-- Weekly List -->
+		 
+		 
+	</task:scheduled-tasks>
+	<task:scheduler id="sectorPerfScheduler" />
+	<task:annotation-driven />
+</beans> 

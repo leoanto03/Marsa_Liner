@@ -1,0 +1,151 @@
+'use strict';
+
+app.controller('tsJakartaListCtrl', function($scope, $rootScope, $http, ngDialog, $location, logger, utilsService, $state, sharedProperties, $window) {
+    $scope.hideBreadcrumb=true;
+    $scope.dataLoopCount = 0;
+    $scope.offsetCount = 0;
+    $scope.limitCount = 1000;
+    $scope.updatedData = [];
+    $scope.rowCollection = [];
+    $scope.displayedCollection = [];
+    $scope.itemsByPage = 150;
+
+    $scope.containerTypeList = [];
+
+    $scope.pageCounters = [ 14, 16, 17, 18, 150, 500, 1000 ];
+    $scope.itemsByPage = 150;
+
+    $scope.emptyObject = {};
+
+    $scope.add = function() {
+        $state.go('app.salesmarketing.transhipment.tsJakartaAdd');
+
+       /* $http.get('app/tsPortCost/getContainerTypeList').success(function(data) {
+            console.log(data);
+            sharedProperties.setObject(data);
+        }).error(function(data) {
+            logger.logError("Error Please Try Again");
+        });*/
+    };
+
+    $scope.showEmptyLabel = false;
+
+    $scope.editRow = function(rateControlCode, IndexVal) {
+        $location.path('/tsJakarta/edit/' + rateControlCode);
+    };
+
+    $scope.view = function(rateControlCode) {
+        $location.path('/tsJakarta/view/' + rateControlCode);
+    };
+    
+    $scope.copyRow = function(rateControlCode) {
+		$location.path("/tsJakarta/copy/" + rateControlCode);
+	}
+    
+    // excel export
+    $scope.excel=function(){
+        $http.post("app/tsJakarta/generateExcel?formCode=" +$('#form_code_id').val()).success(function(response) {
+         debugger;
+        $("#exportXl").bind('click', function() {
+        });
+        $('#exportXl').simulateClick('click');
+        
+        logger.logSuccess("Exported successfully!");
+    
+                }).error(function(result) {
+             logger.logError("Error Please Try Again");
+         });
+                       $.fn.simulateClick = function() {   return this.each(function() {
+                     if ('createEvent' in document) {
+                         var doc = this.ownerDocument, evt = doc.createEvent('MouseEvents');
+                         evt.initMouseEvent('click', true, true, doc.defaultView, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+                          this.dispatchEvent(evt);
+                      } else {
+                         this.click(); // IE
+                     }
+                 });
+             }
+
+        
+
+}
+    
+    
+
+
+    $scope.getRateControlListUtil = function(limit, offset) {
+        var start = new Date().getTime();
+        var url = 'app/tsJakarta/list?limit=' + limit + '&offset=' + offset;
+        $http.get(url).success(function(data) {
+            console.log(data);
+            if (data.success == true) {
+                $scope.pushRateControlListUtil(data);
+                $scope.dataLoopCount++;
+            } else {
+                if ($scope.dataLoopCount == 0) {
+                    $scope.showEmptyLabel = true;
+                }
+                logger.logError("Error Please Try Again");
+            }
+            var end = new Date().getTime();
+            var time = end - start;
+            console.log('Execution time: ' + time);
+        }).error(function(data) {
+            logger.logError("Error Please Try Again");
+        });
+    };
+
+    $scope.pushRateControlListUtil = function(data) {
+        if (utilsService.isUndefinedOrNull(data.lRateControlBean)) {
+            console.log("1");
+            if ($scope.dataLoopCount == 0) {
+                $scope.showEmptyLabel = true;
+            }
+        } else {
+            console.log("2");
+            $scope.rowCollection = $scope.rowCollection.concat(data.lRateControlBean);
+            sharedProperties.setObject($scope.emptyObject);
+            console.log($scope.rowCollection);
+
+        }
+    };
+
+    $scope.getRateControlList = function() {
+        $scope.dataLoopCount = 0;
+        $scope.showEmptyLabel = false;
+        $scope.offsetCount = 0;
+        $scope.limitCount = 1000;
+        $scope.rowCollection = [];
+        $scope.getRateControlListUtil($scope.limitCount, $scope.offsetCount);
+    };
+
+    $scope.getRateControlList();
+
+    /**
+     * Delete Row
+     */
+    $scope.deleteRow = function(rCode, index) {
+        ngDialog.openConfirm().then(function() {
+            var myURL = 'app/tsJakarta/delete';
+            $http({
+                method : 'post',
+                url : myURL,
+                data : rCode,
+            }).success(function(data) {
+                if (data == true) {
+                    var tableData = $scope.rowCollection;
+                    $scope.rowCollection.splice(index, 1);
+                    logger.logSuccess("Deleted successfully");
+                    $state.reload();
+                } else {
+                    logger.logError("Error in deleting Rate Control!");
+                }
+            }).error(function(data) {
+                logger.logSuccess("Error in Delete!");
+            });
+        });
+
+    };
+
+});
+

@@ -1,0 +1,213 @@
+/* Teal theme for the sign-in pages (login, customer login, forgot and reset password).
+   Selectors are scoped to body.body-login-bg so no application screen is affected. */
+
+body.body-login-bg {
+	font-family: 'Poppins', sans-serif;
+	background: linear-gradient(135deg, #0b3d4a 0%, #0f766e 55%, #14a89c 100%) fixed;
+	color: #334155;
+}
+
+/* ---------- login.jsp : split screen ---------- */
+.lg-page {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.lg-shell {
+	display: flex;
+	width: 100%;
+	max-width: 940px;
+	background: #fff;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 24px 60px rgba(3, 30, 36, 0.35);
+}
+
+.lg-brand {
+	flex: 1 1 50%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 40px;
+	color: #fff;
+	background: linear-gradient(rgba(11, 61, 74, 0.82), rgba(15, 118, 110, 0.82)), url('../img/bg-home-6.png') center / cover;
+}
+
+.lg-logo {
+	align-self: flex-start;
+	background: #fff;
+	border-radius: 12px;
+	padding: 10px 14px;
+}
+
+.lg-logo img {
+	height: 52px;
+	display: block;
+}
+
+.lg-brand h1 {
+	color: #fff;
+	font-size: 34px;
+	font-weight: 700;
+	margin: 0 0 10px;
+}
+
+.lg-brand p {
+	font-size: 14px;
+	margin: 0;
+	opacity: 0.9;
+}
+
+.lg-panel {
+	flex: 1 1 50%;
+	padding: 48px 44px;
+}
+
+.lg-panel h2 {
+	color: #0b3d4a;
+	font-size: 24px;
+	font-weight: 700;
+	margin: 0 0 6px;
+}
+
+.lg-sub {
+	font-size: 13px;
+	color: #64748b;
+	margin-bottom: 24px;
+}
+
+.lg-panel label {
+	font-size: 11px;
+	font-weight: 600;
+	color: #475569;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+}
+
+.lg-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px 14px;
+	margin: 6px 0 18px;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #f8fafc;
+}
+
+.lg-input:focus {
+	outline: none;
+	border-color: #0d9488;
+	background: #fff;
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+.lg-forgot {
+	text-align: right;
+	font-size: 13px;
+	margin-bottom: 20px;
+}
+
+.body-login-bg .lg-forgot a {
+	color: #0f766e;
+	font-weight: 500;
+}
+
+.lg-button {
+	width: 100%;
+	padding: 12px;
+	border: 0;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #0f766e, #0d9488);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.lg-button:hover, .lg-button:focus {
+	background: linear-gradient(90deg, #0b5f58, #0f766e);
+}
+
+.lg-copy {
+	text-align: center;
+	font-size: 12px;
+	color: #94a3b8;
+	margin: 26px 0 0;
+}
+
+@media (max-width: 767px) {
+	.lg-shell {
+		flex-direction: column;
+		max-width: 420px;
+	}
+	.lg-brand {
+		padding: 24px;
+	}
+	.lg-brand h1 {
+		font-size: 24px;
+		margin-top: 18px;
+	}
+	.lg-panel {
+		padding: 28px 24px;
+	}
+}
+
+/* ---------- customerlogin.jsp ---------- */
+.body-login-bg .container.well {
+	background: #fff;
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(3, 30, 36, 0.35);
+}
+
+.body-login-bg .container.well .btn-success {
+	background: #0d9488;
+	border-color: #0d9488;
+}
+
+.body-login-bg .container.well a {
+	color: #0f766e;
+}
+
+/* ---------- forgot.jsp and resetPage.jsp ---------- */
+/* the rotating picture is replaced by the teal background above */
+body.body-login-bg > .backstretch {
+	display: none;
+}
+
+body.body-login-bg #login-box {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(3, 30, 36, 0.35);
+}
+
+body.body-login-bg #login-box .controls input {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	color: #334155;
+}
+
+body.body-login-bg #login-box .controls input:focus {
+	border-color: #0d9488;
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+body.body-login-bg #login-box button.btn-custom {
+	background: #0d9488;
+	border-color: #0d9488;
+	border-radius: 10px;
+	color: #fff;
+}
+
+body.body-login-bg #login-box button.btn-custom:hover {
+	background: #0f766e;
+	border-color: #0f766e;
+}
+
+body.body-login-bg #login-box a {
+	color: #0f766e;
+}

@@ -1,0 +1,117 @@
+.scheduleVoyageTable th ,.scheduleVoyage th{ 
+background-color: #EEE;
+/* color: #222; */
+text-align: center;
+font-weight: bold;
+white-space: nowrap;
+}
+
+.scheduleVoyageTable .htAutocompleteArrow {
+float: right;
+font-size: 10px;
+/* color: #000000; */
+cursor: default;
+display: none;
+width: 16px;
+text-align: center;
+}
+/* .scheduleVoyageTable .control-label{
+color:#1a1a1a;
+} */
+
+.del_voyage{
+	float:left;
+	padding-top:3px;
+	padding-left:3px;
+}
+.add_voyage{
+	display: inline-block;
+	padding-left:5px;
+	padding-top:3px;
+	color:green;
+}
+.actual_voyage td{
+	/* background: #F39D9D !important; */
+	 color: blue !important;
+}
+.plan_voyage td{
+		/* background: #F0A36B !important; */
+		color: blue !important;
+}
+.scheduleVoyageTable thead th ,.scheduleVoyage thead th{
+padding: 0;
+color: #FFFFFF;
+background: #42a5f5;
+}
+.scheduleVoyageTable .well,.scheduleVoyage .well, pre {
+background-color: white;
+border-color: #dee5e7;
+}
+.scheduleVoyageTable .htDimmed,.scheduleVoyage .htDimmed{
+color: #1a1a1a;
+}
+ .scheduleVoyage .ht_clone_top .wtHolder{
+	height:auto !important;
+} 
+.scheduleVoyageTable .ht_master .wtHolder {
+overflow: hidden;
+height:auto !important;
+}
+.scheduleVoyageTable .wtHider{
+	height:auto !important;
+}
+.scheduleVoyageTable td:first-child{
+	vertical-align: middle;
+	text-align:right;
+	/* background:lightblue; */
+}
+ .handsontable tr:nth-child(odd) td{
+ background: #FFFFFF;
+}
+ .handsontable tr:nth-child(even) td{
+ background: #F5F9FC;
+}
+.handsontable tr:nth-child(even) td:hover{
+ background:  #abd4f7;
+}
+.scheduleVoyageTable td:nth-child(2){
+vertical-align: middle;
+}
+/* .selectivity-search-input-container{
+	position:relative;
+	bottom:33px;
+} */
+.remark{
+	max-width:300px;
+}
+.approve-btn{
+	display:none;
+}
+.ngdialog.ngdialog-theme-default .ngdialog-content{
+	background:white !important;
+	font-size:12px;
+}
+.mail-header{
+	background:rgb(51, 158, 176);
+	color: white;
+}
+.form-header{
+	padding: 0px 15px;
+border-bottom: 1px solid transparent;
+border-top-left-radius: 3px;
+border-top-right-radius: 3px;
+background-color: #f5f5f5;
+}
+.form-body{
+	padding: 2px;
+}
+#add_row{
+	display:none;
+}
+
+.nav-justified>li, .nav-tabs.nav-justified>li{background-color:#3B8A8A;}
+.textareath{resize:vertical;max-height:124px;}
+
+.loaded_port td{
+	color:#0f766e !important;
+}

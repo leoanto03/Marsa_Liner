@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="MARSALINER">
+ <Resource
+  name="jdbc/MARSAdatasource"
+  factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+  auth="Container"
+  type="javax.sql.DataSource"
+  driverClassName="org.postgresql.Driver"
+  url="jdbc:postgresql://192.168.5.25:5432/MARSA_LINER"  
+  username="postgres" 
+  password="Paragon@01"
+  initialSize="1"
+  minIdle="2"
+  maxIdle="3"
+  maxActive="5"
+  maxWait="10000"
+  removeAbandoned="true"
+  removeAbandonedTimeout="40000"
+  logAbandoned="true" />
+  <Resource
+  name="jdbc/MARSAreportdatasource"
+  factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+  auth="Container"
+  type="javax.sql.DataSource"
+  driverClassName="org.postgresql.Driver"
+   url="jdbc:postgresql://192.168.5.25:5432/MARSA_LINER"  
+  username="postgres" 
+  password="Paragon@01"
+  initialSize="1"
+  minIdle="2"
+  maxIdle="3"
+  maxActive="5"
+  maxWait="10000"
+  removeAbandoned="true"
+  removeAbandonedTimeout="40000"
+  logAbandoned="true" />
+  
+  <!-- Ocean -> Express invoice sync (read only by Ocean's Express sync). UAT while testing: at go-live change
+       marsa_liner_uat to marsa_liner. Type the real password only in the server's own context.xml, never commit it. -->
+  <Resource
+  name="jdbc/EXPRESSsyncdatasource"
+  factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+  auth="Container"
+  type="javax.sql.DataSource"
+  driverClassName="org.postgresql.Driver"
+  url="jdbc:postgresql://192.168.2.43:5432/marsa_liner?connectTimeout=10&amp;socketTimeout=180&amp;ApplicationName=ocean-express-sync"
+  username="postgres"
+  password="Paragon@01"
+  initialSize="0"
+  minIdle="0"
+  maxIdle="2"
+  maxActive="3"
+  maxWait="10000"
+  testOnBorrow="true"
+  validationQuery="select 1" />
+</Context>
+
+<!-- 
+
+  url="jdbc:postgresql://80.227.247.14:5441/marsa" 
+
+ url="jdbc:postgresql://192.168.5.25:5432/marsa-18082025" 
+  username="postgres" 
+  password="Paragon@01" -->

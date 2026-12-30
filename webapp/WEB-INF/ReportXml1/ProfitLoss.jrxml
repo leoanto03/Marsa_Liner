@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.0.final using JasperReports Library version 6.0.0  -->
+<!-- 2015-05-11T17:32:33 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="prlo" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="69d19ba3-9a15-4088-ba56-ed3cf90e85d4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FeederDataAdapter"/>
+	<parameter name="companyId" class="java.lang.String"/>
+	<parameter name="fromDate" class="java.sql.Date"/>
+	<parameter name="toDate" class="java.sql.Date"/>
+	<parameter name="realPath" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT  'INCOME' as type,group_head_mstr.GROUP_HEAD_CODE  , group_head_mstr.GROUP_HEAD_NAME ,  group_head_mstr.ACCT_CODE , 
+  nvl(sum(general_ledgr.CREDIT),0)- nvl(sum(general_ledgr.DEBIT),0)
+   as amount,nvl(sum(general_ledgr.CREDIT),0)- nvl(sum(general_ledgr.DEBIT),0)
+   as Iamount ,nvl(0,0)
+   as Eamount FROM (GROUP_HEAD_MASTER group_head_mstr JOIN  
+ SUB_GROUP_ACCT_MASTER sub_group_account on group_head_mstr.GROUP_HEAD_CODE = sub_group_account.GROUP_HEAD_CODE) join
+ GENERAL_LEDGER general_ledgr on general_ledgr.SUB_GROUP_CODE = sub_group_account.SUB_GROUP_ACCT_CODE 
+ where group_head_mstr.ACCT_CODE  ='I'
+ and general_ledgr.LEDGER_DT >=$P{fromDate} AND general_ledgr.LEDGER_DT <  $P{toDate} AND general_ledgr.COMPANY_CODE = $P{companyId}
+ group by group_head_mstr.GROUP_HEAD_CODE,group_head_mstr.GROUP_HEAD_NAME,group_head_mstr.ACCT_CODE
+ union all 
+   SELECT  'EXPENSES' as type,group_head_mstr.GROUP_HEAD_CODE  , group_head_mstr.GROUP_HEAD_NAME ,  group_head_mstr.ACCT_CODE , 
+   nvl(sum(general_ledgr.DEBIT),0)- nvl(sum(general_ledgr.CREDIT),0)
+   as amount, nvl(0,0)
+   as Iamount,nvl(sum(general_ledgr.DEBIT),0)- nvl(sum(general_ledgr.CREDIT),0)
+   as eamount FROM (GROUP_HEAD_MASTER group_head_mstr JOIN  
+ SUB_GROUP_ACCT_MASTER sub_group_account on group_head_mstr.GROUP_HEAD_CODE = sub_group_account.GROUP_HEAD_CODE) join
+ GENERAL_LEDGER general_ledgr on general_ledgr.SUB_GROUP_CODE = sub_group_account.SUB_GROUP_ACCT_CODE 
+ where group_head_mstr.ACCT_CODE  ='E'
+ and general_ledgr.LEDGER_DT >= $P{fromDate} AND general_ledgr.LEDGER_DT < $P{toDate} AND general_ledgr.COMPANY_CODE = $P{companyId}
+ group by group_head_mstr.GROUP_HEAD_CODE,group_head_mstr.GROUP_HEAD_NAME,group_head_mstr.ACCT_CODE]]>
+	</queryString>
+	<field name="GROUP_HEAD_CODE" class="java.lang.String"/>
+	<field name="GROUP_HEAD_NAME" class="java.lang.String"/>
+	<field name="ACCT_CODE" class="java.lang.String"/>
+	<field name="EAMOUNT" class="java.lang.Double"/>
+	<field name="type" class="java.lang.String"/>
+	<field name="amount" class="java.lang.Double"/>
+	<field name="IAMOUNT" class="java.lang.Double"/>
+	<variable name="Variable_1" class="java.lang.Double" resetType="Group" resetGroup="Group2" calculation="Sum">
+		<variableExpression><![CDATA[$F{amount}]]></variableExpression>
+	</variable>
+	<variable name="Variable_2" class="java.lang.Double" resetType="Group" resetGroup="Group2" incrementType="Group" incrementGroup="Group2" calculation="Sum">
+		<variableExpression><![CDATA[($F{ACCT_CODE} == "I") ? 0.0 : $F{IAMOUNT}]]></variableExpression>
+	</variable>
+	<variable name="Variable_3" class="java.lang.Double" resetType="Group" resetGroup="Group2" incrementType="Group" incrementGroup="Group2" calculation="Sum">
+		<variableExpression><![CDATA[($F{ACCT_CODE} == "E") ? 0.0 : $F{EAMOUNT}]]></variableExpression>
+	</variable>
+	<variable name="Variable_4" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[($V{Variable_2} - $V{Variable_3})]]></variableExpression>
+	</variable>
+	<group name="Group2">
+		<groupExpression><![CDATA[$F{type}]]></groupExpression>
+		<groupHeader>
+			<band height="38">
+				<line>
+					<reportElement x="0" y="36" width="554" height="2" uuid="c5c57e03-f5e6-4a6c-8334-a6ada8c8348d"/>
+				</line>
+				<textField>
+					<reportElement x="10" y="10" width="100" height="20" uuid="de5eaa22-b7d4-4bb3-9b3b-b9db58034bb1"/>
+					<textFieldExpression><![CDATA[$F{type}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="39">
+				<textField pattern="#,###.###">
+					<reportElement positionType="FixRelativeToBottom" x="399" y="0" width="146" height="34" uuid="c94dd62d-04b5-4684-a8e1-3c146996e138"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{Variable_1}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="317" y="0" width="60" height="28" uuid="01dce679-6072-4db6-a789-d4c5b64688aa"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total"]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="0" y="0" width="554" height="1" uuid="3bb40b77-c755-41d0-9458-2c9aa5d7d82f"/>
+				</line>
+				<line>
+					<reportElement x="-1" y="35" width="556" height="1" uuid="e54da7a0-6ca0-41d9-85c6-1461aeab6f86"/>
+				</line>
+				<line>
+					<reportElement x="554" y="0" width="1" height="34" uuid="075fb772-5c86-41de-b788-2c36d55c7c5f"/>
+				</line>
+				<line>
+					<reportElement x="380" y="0" width="1" height="34" uuid="1ca5e4b1-fe48-423e-8e67-cb789790cb02"/>
+				</line>
+				<line>
+					<reportElement x="0" y="0" width="1" height="35" uuid="164e2cb9-c63d-4b2c-9055-b6ed4d31134f"/>
+				</line>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="41" splitType="Stretch">
+			<textField>
+				<reportElement x="207" y="14" width="163" height="17" uuid="5e5b3234-75e2-4a6d-a6c4-d4cc4ef127bc"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PROFIT AND LOSS"]]></textFieldExpression>
+			</textField>
+			<image hAlign="Center" onErrorType="Blank">
+				<reportElement x="1" y="10" width="133" height="30" />				
+				<imageExpression><![CDATA[$P{realPath}+"/marsalogo.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="44" splitType="Stretch">
+			<textField pattern="MM/dd/yyyy">
+				<reportElement x="169" y="19" width="100" height="20" uuid="eedc20b4-aa71-4cec-9301-c394bae20b44"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fromDate}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy">
+				<reportElement x="350" y="19" width="100" height="17" uuid="c7dc4687-035f-4f49-a20a-cfb5822fdf44">
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{toDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="89" y="19" width="81" height="20" uuid="8718d1cf-7237-4dab-b9ef-4e89f6dd0071"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["From Date:"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="284" y="21" width="66" height="18" uuid="9c76d071-1955-45a2-875c-634acc739eb7"/>
+				<textElement>
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["To Date:"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="45" splitType="Stretch">
+			<line>
+				<reportElement x="554" y="-2" width="1" height="47" uuid="35a09d9b-990e-4b9f-bac0-da7ef7992ef8">
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="0" y="-2" width="1" height="47" uuid="a5893a0d-ab2c-42a1-8cb8-6698a74d843b">
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<textField>
+				<reportElement x="34" y="9" width="100" height="30" uuid="28263623-180f-4310-8a51-b59a86e02077"/>
+				<textFieldExpression><![CDATA[$F{GROUP_HEAD_CODE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="13" width="100" height="30" uuid="11988993-e16f-4847-b02e-f995df53ba95"/>
+				<textFieldExpression><![CDATA[$F{GROUP_HEAD_NAME}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,###.###;#,###.###-" isBlankWhenNull="true">
+				<reportElement x="399" y="7" width="146" height="30" printWhenGroupChanges="Group2" uuid="89154373-9925-4a45-a369-9228f9e94dff"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{amount}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="187" y="-2" width="1" height="47" uuid="17d5239c-d83a-4b6a-af13-882885c871fe">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="local_mesure_unitx" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="380" y="-2" width="1" height="47" uuid="e332a5f1-af38-46b5-8e6d-932d547a55ce">
+					<property name="local_mesure_unitwidth" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="local_mesure_unitx" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="local_mesure_unity" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="34" splitType="Prevent">
+			<textField>
+				<reportElement x="220" y="6" width="161" height="24" uuid="00b8b818-867c-497c-bea4-b2fcb09351b7"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<lastPageFooter>
+		<band height="40">
+			<textField>
+				<reportElement positionType="FixRelativeToBottom" x="267" y="6" width="111" height="25" uuid="026ed8c5-53f6-4f0f-b2a8-a199dc4e30b2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Grand Total"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.###;(-#,##0.###)">
+				<reportElement x="400" y="6" width="146" height="30" printWhenGroupChanges="Group2" uuid="57c9c142-c9de-4aaf-b286-020ba4c27805"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{Variable_4}]]></textFieldExpression>
+			</textField>
+		</band>
+	</lastPageFooter>
+</jasperReport>

@@ -1,0 +1,53 @@
+D/DfMlo////
+D/OneOffDirectRate////
+/PortTariffCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/THCDetailCtrl.js/1.2/Mon May 25 05:36:27 2026//
+/TransQuotAddNewCtrl.js/1.3/Mon May 11 14:30:54 2026//
+/TransQuotAddNewIsoCtrl.js/1.2/Tue Feb 24 08:54:07 2026//
+/TransQuotEditCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/TransQuotListCtrl.js/1.2/Mon May 25 05:36:27 2026//
+/TransQuotViewCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+D/allQutation////
+D/averagerate////
+/bookingvsratereq.js/1.2/Mon May 25 05:36:27 2026//
+/chargeTypeMaster.js/1.1/Mon Aug 18 06:28:54 2025//
+D/customerRateRequest////
+D/databank////
+/deadFreightProvisionCtrl.js/1.3/Mon May 25 05:36:27 2026//
+/deadFreightQuotationCtrl.js/1.3/Mon May 25 05:36:27 2026//
+D/debitQuotation////
+/dfDocumentLibe.js/1.3/Mon May 25 05:36:27 2026//
+/dfProformainvoiceCtrl.js/1.3/Mon May 25 05:36:27 2026//
+/dfrobquote.js/1.2/Mon May 25 05:36:27 2026//
+/dfrobquoteaddCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/flsQuotesReportCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/griCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+D/invoiceDelay////
+/mloWiseQuotationCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/modifyQuotSurchargeCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+D/portIso////
+/portTariffDetailCtrl.js/1.2/Tue Feb 24 08:54:07 2026//
+/purchaseQuoteCtrl.js/1.3/Mon May 25 05:36:27 2026//
+/quotationCtrl.js/1.10/Wed Oct  7 10:03:35 2026//
+/quotationForMLOsCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/quoteinvAddCtrl.js/1.2/Mon Aug 25 09:00:22 2025//
+/rateCheckCtrl.js/1.2/Mon May 25 05:36:27 2026//
+/rateControlAddCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+/rateControlListCtrl.js/1.2/Mon May 25 05:36:27 2026//
+D/sfsRate////
+D/slotswapaccounting////
+D/stackUsageCa////
+/stackcostCtrl.js/1.2/Mon May 25 05:36:27 2026//
+/stackusageCtrl.js/1.2/Mon May 25 05:36:27 2026//
+D/swapExcessReport////
+/swapdeclarationCtrl.js/1.3/Mon Sep  8 10:34:24 2025//
+/swapdeclarationReportCtrl.js/1.1/Mon Aug 18 06:28:54 2025//
+D/swapmaster////
+/swaprobquote.js/1.2/Mon May 25 05:36:27 2026//
+/swaprobquoteadd.js/1.1/Mon Aug 18 06:28:54 2025//
+D/tariff////
+D/tendercalendar////
+/tradeNoticeList.js/1.5/Mon Jun 15 11:05:58 2026//
+/tradenotice.js/1.6/Mon Jun 15 19:04:19 2026//
+/tradenoticedraft.js/1.6/Mon Jun 15 19:04:19 2026//
+/transquot.js/1.2/Mon May 25 05:36:27 2026//

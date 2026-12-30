@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+	<Headerdef>
+		<id>quotationNo</id>
+		<title>Quotation</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>mloshtname</id>
+		<title>Customer</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>sector</id>
+		<title>Sector</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>pol</id>
+		<title>POL</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>fpod</id>
+		<title>FPOD</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	 
+	<Headerdef>
+		<id>shipment</id>
+		<title>Shipment</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>validFrom</id>
+		<title>Valid From</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>validTo</id>
+		<title>Valid To</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+<!-- 	<Headerdef> -->
+<!-- 		<id>vessel</id> -->
+<!-- 		<title>Vessel</title> -->
+<!-- 		<directive>column</directive> -->
+<!-- 		<visible>true</visible> -->
+<!-- 		<isdefault>false</isdefault> -->
+<!-- 		<isdraggable>true</isdraggable> -->
+<!-- 		<colspan>1</colspan> -->
+<!-- 		<rowspan>2</rowspan> -->
+<!-- 	</Headerdef> -->
+	
+	<Headerdef>
+		<id>ofm20</id>
+		<title>OF-M20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ofm40</id>
+		<title> OF-M40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ofd20</id>
+		<title> OF-D20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ofd40</id>
+		<title> OF-D40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ofr20</id>
+		<title> OF-R20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>ofr40</id>
+		<title> OF-R40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>imcod20</id>
+		<title> IMCO-D20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+		<Headerdef>
+		<id>imcod40</id>
+		<title> IMCO-D40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>bafm20</id>
+		<title> BAF -M20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>bafm40</id>
+		<title> BAF -M40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>bafd20</id>
+		<title> BAF -D20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>bafd40</id>
+		<title> BAF -D40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>ewrim20</id>
+		<title> EWRI -M20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>ewrim40</id>
+		<title> EWRI -M40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>ewrid20</id>
+		<title> EWRI -D20</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>ewrid40</id>
+		<title> EWRI -D40</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>quotType</id>
+		<title>Status</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>pot</id>
+		<title>POT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>2</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>action</id>
+		<title>Action</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>2</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	
+</Rootheader>

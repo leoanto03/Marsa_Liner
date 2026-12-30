@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.0.final using JasperReports Library version 6.0.0  -->
+<!-- 2016-09-28T13:09:57 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="BunkerConfirmation" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="cf7295f3-107e-4a53-adb4-00818e1a90cb">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Feeder"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="BunkConfSubDataSet" uuid="e1df4d67-2eed-42ce-98d6-4e2ce9010284">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FEEDER_DA"/>
+		<parameter name="pDtlBunkQuotNo" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[select BUNKER_TYPE_ID AS bunkerTypeId,bunker_desc AS bunkerTypeName, quantity, 
+rate_local_cur AS bunkerTypeRate,total from bunkerConfirmcalc where BUNKER_QUOT_ID=  $P{pDtlBunkQuotNo}]]>
+		</queryString>
+		<field name="BUNKERTYPEID" class="java.lang.String"/>
+		<field name="BUNKERTYPENAME" class="java.lang.String"/>
+		
+		<field name="QUANTITY" class="java.lang.Double"/>
+		<field name="BUNKERTYPERATE" class="java.lang.Double"/>
+		<field name="TOTAL" class="java.lang.Double"/>
+		<variable name="grandTotal" class="java.lang.Double" calculation="Sum">
+			<variableExpression><![CDATA[$F{TOTAL}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<parameter name="pBunkRequestNo" class="java.lang.String"/>
+	<parameter name="pBunkQuotNo" class="java.lang.String"/>
+	<parameter name="logoRealPath" class="java.lang.String"/>
+	<parameter name="signatureRealPath" class="java.lang.String"/>
+	<parameter name="compAddress" class="java.lang.String"/>
+	<parameter name="compPhoneNo" class="java.lang.String"/>
+	<parameter name="compFaxNo" class="java.lang.String"/>
+	<parameter name="compEmail" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select BQ.BUNKER_QUOT_ID as quotationId,	s.vendor_name as supplierName, 
+s.vendor_email as vendorEmail,s.VENDOR_CONTACT_PERSON as vendorContPerson,v.VESSEL_NAME as vesselName, 
+concat(p.PORT_DESC,' - ',upper(cm.country_name)) as portName,to_char(BQ.APPROVED_DT,'dd/mm/yyyy') as bunkerApprovedDate,bq.supply_dt as supplyDate,
+bq.company_wise as companyLocation, Bq.Supply_Date_To as supplyToDate, 
+(select BUN_REF_NO from bunkerconfirm_approve where bun_quo_no= $P{pBunkQuotNo}  
+	and bun_req_no = $P{pBunkRequestNo} limit 1) as bunkerConfirmRefNo,
+to_char(bq.bunker_quot_dt,'DD/MM/YYYY') as currentDate,comp.Address,comp.ph_no,comp.Fax_no,comp.email,comp.location 
+from vendor_master s,port_master p,bunker_request br ,bunker_quotation bq ,vessel_master v,COMPANY_MASTER comp, country_master cm
+where cm.country_id=p.country_id and bq.SUPPLIER_ID=s.vendor_code and bq.REQUEST_NO=br.REQUEST_ID and br.VESSEL_ID=v.VESSEL_CODE and bq.APPROVE_PORT=p.PORT_CODE 
+and comp.company_code=bq.company_wise and bq.BUNKER_QUOT_ID= $P{pBunkQuotNo}]]>
+	</queryString>
+	<field name="QUOTATIONID" class="java.lang.String"/>
+	<field name="SUPPLIERNAME" class="java.lang.String"/>
+	<field name="VENDOREMAIL" class="java.lang.String"/>
+	<field name="VENDORCONTPERSON" class="java.lang.String"/>
+	<field name="VESSELNAME" class="java.lang.String"/>
+	<field name="PORTNAME" class="java.lang.String"/>
+	<field name="BUNKERAPPROVEDDATE" class="java.lang.String"/>
+	<field name="SUPPLYDATE" class="java.lang.String"/>
+	<field name="COMPANYLOCATION" class="java.lang.String"/>
+	<field name="SUPPLYTODATE" class="java.lang.String"/>
+	<field name="BUNKERCONFIRMREFNO" class="java.lang.String"/>
+	<field name="CURRENTDATE" class="java.lang.String"/>
+	<field name="ADDRESS" class="java.lang.String"/>
+	<field name="PH_NO" class="java.lang.String"/>
+	<field name="FAX_NO" class="java.lang.String"/>
+	<field name="EMAIL" class="java.lang.String"/>
+	<field name="LOCATION" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="179" splitType="Stretch">
+			<image onErrorType="Blank">
+				<reportElement x="6" y="4" width="274" height="85" uuid="5316b791-8e6c-4304-8e64-45d58fd622bf">
+					<printWhenExpression><![CDATA[$F{COMPANYLOCATION}.equals("C0021")?  false : true]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logoRealPath}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="145" y="102" width="260" height="30" uuid="afd919a7-12d2-4e1a-9403-1dfecdfb6fef"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[BUNKER CONFIRMATION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="156" y="137" width="168" height="18" uuid="bfabbce3-ffb7-427e-a24e-b8bdb7c81d71"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Bunker Confirmation No.: ]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="330" y="138" width="225" height="17" uuid="c60b1ae8-3490-4486-b375-30255a3024ce"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{BUNKERCONFIRMREFNO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="424" y="162" width="52" height="17" uuid="6e664ac9-7343-44f0-931e-30ceaa690553"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Date :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="477" y="162" width="70" height="17" uuid="8ed0a8cd-870c-4970-be93-06dea33e8b26"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CURRENTDATE}]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement x="4" y="0" width="548" height="60" uuid="086cab60-4da9-4876-9a3b-bc9f47e2c855">
+					<printWhenExpression><![CDATA[$F{COMPANYLOCATION}.equals("C0021")?  true :  false]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0" lineColor="#1A87ED"/>
+				</box>
+				<staticText>
+					<reportElement positionType="FixRelativeToBottom" mode="Transparent" x="77" y="0" width="400" height="24" forecolor="#2D39E3" uuid="e6d38770-f4f8-48ac-b38a-6a318d1c7492"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="16" isBold="true"/>
+					</textElement>
+					<text><![CDATA[MARSALINER SHIPPING 
+]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="5" y="23" width="539" height="35" uuid="f685450f-a923-4e6b-ae00-7c2b6b3cb9fe"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9"/>
+					</textElement>
+					<text><![CDATA[40-1B 1st Floor, Pusat Perniagaan Raya Barat, Jalan Raya Barat, 41100, Klang, Selangor, Malaysia]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="143" splitType="Stretch">
+			<staticText>
+				<reportElement x="16" y="0" width="130" height="20" uuid="ccb05f12-515f-4dbb-8bd6-7fab292af77f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="13" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[We hereby confirm]]></text>
+			</staticText>
+			<line>
+				<reportElement x="157" y="133" width="392" height="1" uuid="0182588d-1372-4a35-8302-6a078939ec8b">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+			</line>
+			<textField>
+				<reportElement x="10" y="23" width="136" height="20" uuid="be5a39bf-ee81-425f-9cce-6cc908b57b8c"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["To :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="44" width="135" height="18" uuid="312391cf-c86d-4158-b801-cc8dfe1174ed"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Attention :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="62" width="135" height="16" uuid="35225e9e-b36e-4040-ac33-3ec69f86e5c3"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Email :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="78" width="135" height="18" uuid="2410b085-6397-4aec-889f-5e253b71fcb4"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vessel Name :"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="116" width="135" height="19" uuid="1972a020-318f-4778-a92f-3178a27fcfaa"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Supply Date:"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="333" y="116" width="144" height="17" uuid="8bee8410-8f27-4931-aebf-5bd5911c635a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SUPPLYTODATE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="274" y="114" width="52" height="23" uuid="48a4768c-23f1-4eef-944e-3329587081b4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[-]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="23" width="391" height="20" uuid="b2fceb14-9d0c-4d4b-b552-c1ad15c43d64"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SUPPLIERNAME}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="43" width="391" height="17" uuid="f1c34f07-5686-4424-80fe-6c6a78901dda"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{VENDORCONTPERSON}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="61" width="391" height="16" uuid="e76068ab-cb5c-4a99-bbbd-ff2ad7d22201"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{VENDOREMAIL}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="78" width="391" height="18" uuid="4062afa0-75fe-4792-8d58-ab9972316006"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{VESSELNAME}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="97" width="391" height="19" uuid="ed2f55a0-5487-4d6d-9341-75a4d260699b"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PORTNAME}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="157" y="117" width="117" height="16" uuid="4e0e2214-a0ac-4796-919f-6067508356fc"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+					<paragraph leftIndent="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SUPPLYDATE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="97" width="135" height="19" uuid="e67c68a1-6248-4e8a-b581-c85bce7d8782"/>
+				<box>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Port :"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="93" splitType="Stretch">
+			<componentElement>
+				<reportElement x="0" y="0" width="552" height="90" uuid="318d945a-3208-4c3b-9da8-6921f5f3a40d"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="BunkConfSubDataSet" uuid="8cc61a13-69a2-427e-8681-62683597dd4a">
+						<datasetParameter name="pDtlBunkQuotNo">
+							<datasetParameterExpression><![CDATA[$P{pBunkQuotNo}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:columnGroup width="552" uuid="2c92b38d-54b5-4578-9306-78782ddef91e">
+						<jr:columnFooter height="25">
+							<box>
+								<leftPen lineWidth="1.0"/>
+								<bottomPen lineWidth="1.0"/>
+								<rightPen lineWidth="1.0"/>
+							</box>
+							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+								<reportElement x="0" y="1" width="380" height="24" uuid="769cbe04-9c20-44ad-ae85-ccab1285d014"/>
+								<box>
+									<rightPen lineWidth="1.0"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="11" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA["Total"]]></textFieldExpression>
+							</textField>
+							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+								<reportElement x="380" y="1" width="171" height="24" uuid="9852a36e-28b7-4483-9d10-a6a393c427b5"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<paragraph rightIndent="3"/>
+								</textElement>
+								<textFieldExpression><![CDATA["$ "+new java.text.DecimalFormat("#,###.00").format($V{grandTotal})]]></textFieldExpression>
+							</textField>
+						</jr:columnFooter>
+						<jr:column width="200" uuid="cc9ce1ca-2c60-4776-b927-cfa074280406">
+							<property name="local_mesure_unitheight" value="pixel"/>
+							<jr:columnHeader height="40">
+								<staticText>
+									<reportElement x="0" y="0" width="200" height="40" uuid="81517ff8-6189-44f7-8cbe-e11eba3e74b6"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[PRODUCT]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="25">
+								<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="200" height="25" uuid="5ca15d41-5de7-40ca-b1c0-0908ac02df0b"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{BUNKERTYPENAME}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="100" uuid="d7fc5de1-ef31-4e48-ab39-b8c933b3b560">
+							<jr:columnHeader height="40">
+								<staticText>
+									<reportElement x="0" y="0" width="100" height="40" uuid="75420b2c-e3c2-450b-80ef-8b17a79d12b7"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[QUANTITY (MT)]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="25">
+								<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="100" height="25" uuid="a4a206c5-ae4d-4e52-96b0-fcc1b25c9fc0"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{QUANTITY} == 0.0 ? "0.00" : new java.text.DecimalFormat("#,###.00").format($F{QUANTITY})]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="80" uuid="eb01b6bd-8772-4a02-8de8-0d57ac20da3e">
+							<jr:columnHeader height="40">
+								<staticText>
+									<reportElement x="0" y="0" width="80" height="40" uuid="bfa7e230-0f98-47d5-a947-fe4460272202"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[PRICE (USD/MT)]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="25">
+								<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="80" height="25" uuid="8805db25-a75b-4c62-aa19-60806697f2c3"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{BUNKERTYPERATE} == 0.0 ? "0.00" : new java.text.DecimalFormat("#,###.00").format($F{BUNKERTYPERATE})]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="172" uuid="0e2d2bf0-b3f2-44c5-9772-96382c2e974a">
+							<jr:columnHeader height="40">
+								<staticText>
+									<reportElement x="0" y="0" width="172" height="40" uuid="98d2bdde-416d-4956-9540-6ba8db22baf3"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL PURCHASE]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="25">
+								<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="172" height="25" uuid="1a6bc939-bb2c-480a-8580-2e6c8dc21367"/>
+									<box>
+										<topPen lineWidth="1.0"/>
+										<leftPen lineWidth="1.0"/>
+										<bottomPen lineWidth="1.0"/>
+										<rightPen lineWidth="1.0"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<paragraph firstLineIndent="5" leftIndent="5" rightIndent="5"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TOTAL} == 0.0 ? "0.00" : new java.text.DecimalFormat("#,###.00").format($F{TOTAL})]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="108" splitType="Stretch">
+			<frame>
+				<reportElement positionType="Float" x="0" y="2" width="552" height="50" isRemoveLineWhenBlank="true" uuid="ac65b2de-e830-43da-94f6-ee5cedfd8a8d">
+					<printWhenExpression><![CDATA[$F{COMPANYLOCATION}.equals("C0021")?  false : true]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement x="337" y="23" width="42" height="12" uuid="3b6c8b0f-eb62-4b95-a59b-15aae4b8547a"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[e-mail :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="59" y="23" width="26" height="12" uuid="ac6c3606-607a-4d18-8c6a-db50c25e0f02"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[Tel.:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="86" y="23" width="110" height="12" uuid="cff0c54a-33b1-473e-afb8-912b58a7b81a"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{compPhoneNo}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="226" y="23" width="111" height="12" uuid="8efe4a50-53b6-4aab-b04e-c3e265abb188"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{compFaxNo}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="382" y="23" width="162" height="12" uuid="e9480943-b9e4-4e7e-92ab-1d8dfd0d7e39"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{compEmail}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="197" y="23" width="28" height="12" uuid="1588e4cd-d1ad-49d4-959a-add2e629681a"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[FAX :]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="3" y="3" width="547" height="19" uuid="9cdf9eb8-4d26-45f3-9733-7daf0d14c32e"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{compAddress}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="176" y="35" width="54" height="12" uuid="73c28304-c1cf-4c6b-af2d-c78b9b44620c"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[Website :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="232" y="35" width="104" height="12" uuid="9d713f09-dfb9-4ffa-8587-e5e32ef8b196"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[www.marsaocean.com]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="55" width="552" height="50" isRemoveLineWhenBlank="true" uuid="805e0c3b-a04d-4e76-b6d5-826702372c79">
+					<printWhenExpression><![CDATA[$F{COMPANYLOCATION}.equals("C0021")?  true :  false]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement x="337" y="23" width="42" height="12" uuid="2340aa24-7830-4c76-b71f-2746dd325eca"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[e-mail :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="59" y="23" width="26" height="12" uuid="8d618480-ce69-4aa8-b5bf-b4dde1195440"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[Tel.:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="86" y="23" width="110" height="12" uuid="538ee6f6-06bd-454c-8f70-b093a6ae68d8"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA["+603 - 3325 2590"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="226" y="23" width="111" height="12" uuid="2a1ace46-f647-45d7-bc74-14e739f043c6"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA["+603 - 3325 2591"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="382" y="23" width="162" height="12" uuid="d675dee3-4d43-49e7-85ec-92874e543e07"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA["info@marsashipping.com"]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="197" y="23" width="28" height="12" uuid="ac478dbc-93ec-4479-8196-61290f410cd6"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[FAX :]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="257">
+			<staticText>
+				<reportElement x="6" y="10" width="100" height="20" uuid="c09fc59c-e129-4002-a12a-5a7ababf7822"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REMARKS:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="40" width="482" height="128" uuid="be75fc62-3677-4b73-b782-9bd53e0b2c18"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[1. We need the payment confirmation from the physical supplier before we can remit the funds (for trader).
+2. The bunker sample will be taken from the receiving vessel's manifold
+3. Any quality dispute, sample will be tested in any mutually agreed reputable lab. The bunker sample retained by our vessel will be tested (joint testing) or from barge sample but with receiving vessel's counterseal. The result will be final and binding.
+4. A competent surveyor will be supervising the bunker supply by checking the quantity and quality, will sound the supplying barge and the receiving vessel before and after the supply.
+5. All the samples to be mentioned in the BDN which has to be signed by both Chief Engineer.
+6. Supplier to comply with Marpol Annex VI regulation.
+7. Supplier to provide MSDS as per MARPOL Annex.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="345" y="180" width="204" height="36" uuid="9ee7de0a-fc9f-44c7-9466-a079673a6594"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Administrator
+Deputy Manager - Commercial]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

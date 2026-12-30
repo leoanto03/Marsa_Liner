@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mvc="http://www.springframework.org/schema/mvc"
+ xmlns:p="http://www.springframework.org/schema/p"
+ xsi:schemaLocation="
+  http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd
+  http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd">
+ <!-- Mvc Default -->
+ <mvc:annotation-driven />
+
+ <mvc:interceptors>
+  <bean id="webContentInterceptor" class="org.springframework.web.servlet.mvc.WebContentInterceptor">
+   <property name="cacheSeconds" value="0" />
+   <property name="useExpiresHeader" value="true" />
+   <property name="useCacheControlHeader" value="true" />
+   <property name="useCacheControlNoStore" value="true" />
+  </bean>
+ </mvc:interceptors>
+ <mvc:default-servlet-handler />
+ <!-- Assets -->
+ <mvc:resources mapping="/api/**" location="/api/" />
+ <mvc:resources mapping="/js/**" location="/js/" />
+ <mvc:resources mapping="/css/**" location="/css/" />
+ <mvc:resources mapping="/img/**" location="/img/" />
+ <mvc:resources mapping="/fonts/**" location="/fonts/" />
+ <mvc:resources mapping="/${file.upload.otherserverPath}/**" location="file://${file.upload.otherabsolutePath}/" />
+ <mvc:resources mapping="/${export.files.serverPath}/**" location="file://${export.files.absolutePath}/" />
+ <mvc:resources mapping="/${report.export.files.serverPath}/**" location="file://${report.export.files.absolutePath}" />
+ <mvc:resources mapping="/${files.tempfiles.serverPath}/**" location="file://${files.tempfiles.absolutePath}" />
+ <mvc:resources mapping="/${file.upload.serverPath}/**" location="file://${file.upload.absolutePath}"></mvc:resources>
+ <mvc:resources mapping="/${profileimg.upload.serverPath}/**" location="file://${profileimg.upload.absolutePath}"></mvc:resources>
+ <mvc:resources mapping="/${files.filePathSales.serverPath}/**" location="file://${files.filePathSales.absolutePath}" />
+ <mvc:resources mapping="/${file.upload.filebunkerUpload.serverPath}/**" location="file://${file.upload.filebunkerUpload.absolutePath}" />
+ <mvc:resources mapping="/${export.quotationfiles.serverPath}/**" location="file://${export.quotationfiles.serverPath}/" />
+<mvc:resources mapping="/${file.download.hmmedi.serverPath}/**" location="file://${file.upload.hmm.edi.absolutepath}/" />
+<!-- <mvc:resources mapping="/quotationfilePath/**" location="file:///root/MARSA1/MARSA1/MARSALINER/GeneratedFiles/Quotation/" /> -->
+<mvc:resources mapping="/quotationfilePath/**" location="file://${export.quotationfiles.serverPath}/" />
+<mvc:resources mapping="/${file.upload.vpaserverPath}/**" location="file://${file.upload.vpaabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.otherserverDebitPath}/**" location="file://${file.upload.otherabsoluteDebitPath}/" />
+<mvc:resources mapping="/${export.files.amfserverPath}/**" location="file://${export.files.amfabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.miscserverPath}/**" location="file://${file.upload.miscabsolutePath}/" />
+
+<mvc:resources mapping="/${file.upload.miscapproveserverPath}/**" location="file://${file.upload.miscapproveabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.coastalcommissionserverPath}/**" location="file://${file.upload.coastalcommissionabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.swapserverPath}/**" location="file://${file.upload.swapabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.dfserverPath}/**" location="file://${file.upload.dfabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.dfpurserverPath}/**" location="file://${file.upload.dfpurabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.jakartaserverPath}/**" location="file://${file.upload.jakartaabsolutePath}/" />
+<mvc:resources mapping="/${file.upload.purchaseOrderPath}/**" location="file://${file.upload.purchaseOrderPath}/" />
+<mvc:resources mapping="/${file.asset.serverPath}/**" location="file://${file.asset.absolutePath}/" />
+
+ <!-- View Controller -->
+ <mvc:view-controller path="/accessdenied" view-name="layout/accessdenied" />
+ <mvc:view-controller path="/page" view-name="layout/page" />
+ <mvc:view-controller path="/" view-name="layout/homepage" />
+ <mvc:view-controller path="/framed" view-name="layout/homepageframed" />
+ <mvc:view-controller path="/homepagelayout" view-name="layout/homepagelayout" />
+ <mvc:view-controller path="/homepagelayoutframed" view-name="layout/homepagelayoutframed" />
+ <!-- View Resolver -->
+ <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+  <property name="viewClass" value="org.springframework.web.servlet.view.JstlView" />
+  <property name="prefix" value="/views/" />
+  <property name="suffix" value=".jsp" />
+ </bean>
+ <!-- Upload -->
+ <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+  <property name="maxUploadSize" value="30000000" />
+ </bean>
+ 
+ <!-- WRO config -->  
+ <!-- <bean id="wroFilter" class="ro.isdc.wro.http.ConfigurableWroFilter">  
+  <property name="properties" ref="wroProperties"/>  
+ </bean>  
+   
+ <bean id="wroProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">   
+   <property name="location" value="classpath:wro.properties" />   
+ </bean> -->
+ 
+</beans>

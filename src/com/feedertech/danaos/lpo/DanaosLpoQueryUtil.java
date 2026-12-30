@@ -1,0 +1,17 @@
+package com.feedertech.danaos.lpo;
+
+public class DanaosLpoQueryUtil {
+	public static final String listLpo = "select  distinct TO_CHAR(req.DOCUMENT_DATE,'DD-MM-YYYY') as DOCUMENT_DATE,req.ORDER_CODE as  lpoNo ,req.VESSEL_CODE,ves.VESSEL_NAME as vessel,dep.NAME  as department ,TO_CHAR(req.ORDER_DATE,'DD-MM-YYYY') as ORDER_DATE,req.ORDER_PORT,TO_CHAR(req.DOCUMENT_DATE,'DD-MM-YYYY') as lpoDate,req.approved_Date,req.ORDER_DUE_DATE , "
+			+ "req.requisition_code,req.SHIPS_REQUISITION_NO,req.ORDER_AGENT,req.ORDER_SUPPLIER,"
+			+ "sup.SHORT_NAME as suplier, req.DELIVERY_PORT,TO_CHAR(req.DELIVERY_DATE,'DD-MM-YYYY') "
+			+ "as deliverydate,TO_CHAR(req.REQUISITION_ETA,'DD-MM-YYYY')  as EST_DATE, req.REFERENCE,req.LINE_TYPE  from DANAOS_SUPPLY_ITEMS si inner join DANAOS_REQUISITIONS req on  si.order_code=req.order_code inner join DANAOS_VESSEL_DATA ves on req.VESSEL_CODE = ves.VESSEL_CODE"
+			+ " inner join 	DANAOS_DEL_DEPARTMENTS dep on req.DEPARTMENT = dep.CODE inner join 	DANAOS_SUPPLIER_DETAILX2 sup on req.ORDER_SUPPLIER = sup.SUPPLIER where req.order_Code is not null and (req.LINE_TYPE='SO' or req.LINE_TYPE='O')  and req.DOCUMENT_DATE>=to_Date('01/01/2016','MM/DD/YYYY' ) and APPROVER is not null order by DOCUMENT_DATE desc";
+
+	public static final String viewQuery = "select  distinct TO_CHAR(req.DOCUMENT_DATE,'DD-MM-YYYY')  as lpoDate,req.ORDER_CODE as lpoNo,req.VESSEL_CODE,ves.VESSEL_NAME as vessel,dep.NAME as DEPARTMENT_NAME,req.DEPARTMENT,TO_CHAR(req.ORDER_DATE,'DD-MM-YYYY') as orderdate,req.ORDER_PORT as delivery,TO_CHAR(req.ORDER_DUE_DATE,'DD-MM-YYYY') as duedate,"
+			+ "req.ORDER_DUE_DATE ,req.requisition_code,req.SHIPS_REQUISITION_NO,req.ORDER_AGENT as agent,req.ORDER_SUPPLIER,sup.SHORT_NAME as SUPPLIER_short_NAME,sup.NAME as vendor,sup.ADDRESS_1 as a1,sup.ADDRESS_2 as a2,sup.COUNTRY as city,sup.CITY,req.DELIVERY_PORT,TO_CHAR(req.DELIVERY_DATE,'DD-MM-YYYY') as DELIVERY_DATE,TO_CHAR(req.REQUISITION_ETA,'DD-MM-YYYY')  as estdate,"
+			+ "req.REFERENCE as reference,req.APPROVER,emp.EMP_SURNAME,emp.EMP_NAME as ename,emp.MOBILE_NUMBER as tnumber,emp.JOB_DESCRIPTION as designation,drc.ADVANCE_PAYMENT_TXT 	from DANAOS_SUPPLY_ITEMS si "
+			+ "inner join DANAOS_REQUISITIONS req on  si.order_code=req.order_code left join   DANAOS_EMPLOYEES emp on req.APPROVER=emp.USER_LOGIN  left join DANAOS_VESSEL_DATA ves on req.VESSEL_CODE = ves.VESSEL_CODE  left join 	DANAOS_DEL_DEPARTMENTS dep on req.DEPARTMENT = dep.CODE  left join 	DANAOS_SUPPLIER_DETAILX2 sup on req.ORDER_SUPPLIER = sup.SUPPLIER  left join DANAOS_REQUISITIONS_CUSTOM drc on drc.DOCUMENT_CODE=si.DOCUMENT_CODE  where req.order_Code is not null and (req.LINE_TYPE='SO' or req.LINE_TYPE='O')  and req.order_code =?";
+
+	public static final String detailTableQuery = "select req.DOCUMENT_DATE,req.ORDER_CODE,si.ITEM_REF_CODE as item,SI.ITEM_FULL_DESC as full,si.ITEM_SHORT_DESC as short,si.ORDER_MARKED,si.ORDER_QTY as orderQty,si.ORDER_ABBREVIATION as packing, si.ORDER_PRICE  as unitPrice,si.ORDER_CURRENCY,si.ORDER_RATE,  si.ORDER_DISCOUNT  as discount,(order_discount/100)*(ORDER_QTY*ORDER_PRICE) as discountAmount  from DANAOS_SUPPLY_ITEMS si inner join DANAOS_REQUISITIONS req on  si.order_code=req.order_code  inner join DANAOS_VESSEL_DATA ves on req.VESSEL_CODE = ves.VESSEL_CODE  inner join 	DANAOS_DEL_DEPARTMENTS dep on req.DEPARTMENT = dep.CODE  inner join 	DANAOS_SUPPLIER_DETAILX2 sup on req.ORDER_SUPPLIER = sup.SUPPLIER where req.order_Code is not null and (req.LINE_TYPE='SO' or req.LINE_TYPE='O')  and  req.order_code= ?";
+
+}

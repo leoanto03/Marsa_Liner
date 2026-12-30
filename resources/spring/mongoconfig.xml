@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jdbc="http://www.springframework.org/schema/jdbc"
+ xsi:schemaLocation="http://www.springframework.org/schema/beans
+						   http://www.springframework.org/schema/beans/spring-beans-4.0.xsd">
+ <!-- Define the MongoTemplate which handles connectivity with MongoDB -->
+ <bean id="mongoTemplate" class="org.springframework.data.mongodb.core.MongoTemplate">
+  <constructor-arg name="mongo" ref="mongo" />
+  <constructor-arg name="databaseName" value="feedertech" />
+ </bean>
+ <!-- Factory bean that creates the Mongo instance -->
+ <bean id="mongo" class="org.springframework.data.mongodb.core.MongoFactoryBean">
+  <property name="host" value="192.168.5.61" />
+ </bean>
+ <!-- Use this post processor to translate any MongoExceptions thrown in @Repository annotated classes -->
+ <bean class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor" />
+</beans>

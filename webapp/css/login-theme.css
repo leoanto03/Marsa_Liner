@@ -1,0 +1,234 @@
+/* Teal theme for the sign-in pages (login, customer login, forgot and reset password).
+   Selectors are scoped to body.body-login-bg so no application screen is affected. */
+
+body.body-login-bg {
+	font-family: 'Poppins', sans-serif;
+	background: linear-gradient(180deg, #ffffff 0%, #e6f6f4 100%) fixed;
+	color: #334155;
+}
+
+/* ---------- login.jsp : centred card over waves ---------- */
+.lg-page {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 72px 20px 48px;
+	box-sizing: border-box;
+}
+
+.lg-waves {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 34vh;
+	pointer-events: none;
+}
+
+.lg-wave1 { fill: #99e0d8; opacity: 0.55; }
+.lg-wave2 { fill: #14a89c; opacity: 0.7; }
+.lg-wave3 { fill: #0b3d4a; }
+
+.lg-card {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 400px;
+	padding: 64px 36px 24px;
+	background: #fff;
+	border-radius: 24px;
+	box-shadow: 0 20px 50px rgba(11, 61, 74, 0.18);
+	text-align: center;
+}
+
+.lg-logo {
+	position: absolute;
+	top: -46px;
+	left: 50%;
+	margin-left: -46px;
+	width: 92px;
+	height: 92px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	border: 4px solid #0d9488;
+	border-radius: 50%;
+	overflow: hidden;
+}
+
+.lg-logo img {
+	max-width: 68px;
+	max-height: 68px;
+}
+
+.lg-card h1 {
+	color: #0b3d4a;
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	margin: 0 0 4px;
+}
+
+.lg-sub {
+	font-size: 13px;
+	color: #64748b;
+	margin-bottom: 20px;
+}
+
+.lg-card form {
+	text-align: left;
+}
+
+/* floating label field */
+.lg-field {
+	position: relative;
+	margin-top: 22px;
+}
+
+.lg-field > .fa {
+	position: absolute;
+	left: 2px;
+	top: 14px;
+	color: #0d9488;
+	font-size: 16px;
+}
+
+.lg-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 36px 8px 28px;
+	border: 0;
+	border-bottom: 2px solid #cbd5e1;
+	border-radius: 0;
+	background: transparent;
+	font-size: 14px;
+}
+
+.lg-input:focus {
+	outline: none;
+	border-bottom-color: #0d9488;
+}
+
+.lg-field label {
+	position: absolute;
+	left: 28px;
+	top: 10px;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 400;
+	color: #94a3b8;
+	pointer-events: none;
+	transition: all 0.2s ease;
+}
+
+.lg-input:focus ~ label,
+.lg-input:not(:placeholder-shown) ~ label {
+	top: -12px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #0f766e;
+}
+
+.lg-eye {
+	position: absolute;
+	right: 0;
+	top: 6px;
+	padding: 4px 6px;
+	border: 0;
+	background: transparent;
+	color: #64748b;
+}
+
+.lg-forgot {
+	text-align: right;
+	font-size: 13px;
+	margin: 12px 0 22px;
+}
+
+.body-login-bg .lg-forgot a {
+	color: #0f766e;
+	font-weight: 500;
+}
+
+.lg-button {
+	width: 100%;
+	padding: 12px;
+	border: 0;
+	border-radius: 30px;
+	background: #0b3d4a;
+	color: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 1px;
+}
+
+.lg-button:hover, .lg-button:focus {
+	background: #0f766e;
+}
+
+.lg-copy {
+	text-align: center;
+	font-size: 12px;
+	color: #94a3b8;
+	margin: 22px 0 0;
+}
+
+/* ---------- customerlogin.jsp ---------- */
+.body-login-bg .container.well {
+	background: #fff;
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(3, 30, 36, 0.35);
+}
+
+.body-login-bg .container.well .btn-success {
+	background: #0d9488;
+	border-color: #0d9488;
+}
+
+.body-login-bg .container.well a {
+	color: #0f766e;
+}
+
+/* ---------- forgot.jsp and resetPage.jsp ---------- */
+/* the rotating picture is replaced by the teal background above */
+body.body-login-bg > .backstretch {
+	display: none;
+}
+
+body.body-login-bg #login-box {
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(3, 30, 36, 0.35);
+}
+
+body.body-login-bg #login-box .controls input {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	color: #334155;
+}
+
+body.body-login-bg #login-box .controls input:focus {
+	border-color: #0d9488;
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+body.body-login-bg #login-box button.btn-custom {
+	background: #0d9488;
+	border-color: #0d9488;
+	border-radius: 10px;
+	color: #fff;
+}
+
+body.body-login-bg #login-box button.btn-custom:hover {
+	background: #0f766e;
+	border-color: #0f766e;
+}
+
+body.body-login-bg #login-box a {
+	color: #0f766e;
+}

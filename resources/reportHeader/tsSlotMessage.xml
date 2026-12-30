@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+    <Headerdef>
+     <id>select</id>
+     <title>Checkbox</title>
+     <directive>column</directive>
+     <visible>true</visible>
+     <isdefault>true</isdefault>
+     <type>checkbox</type>
+    </Headerdef>
+	<Headerdef>
+		<id>serialNo</id>
+		<title>Sl.No.</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+	</Headerdef>    
+	<Headerdef>
+		<id>slot_dtl_id</id>
+		<title>Slot Msg Dtl Id</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>billladingNo</id>
+		<title>BILL OF LADING NO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>vessel</id>
+		<title>Vessel</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>voyage_id</id>
+		<title>Voyage</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<!-- <Headerdef>
+		<id>vesselName</id>
+		<title>Vessel Name</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	
+	<Headerdef>
+		<id>polSeqNumber</id>
+		<title>Pol Seq</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef> -->
+	<Headerdef>
+		<id>portCodeOfOrgin</id>
+		<title>PORT OF ORGIN</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>portCodeOfLoading</id>
+		<title>PORT OF Loading</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>portCodeOfDischarge</id>
+		<title>PORT OF DISCHARGE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>portCodeOfDestination</id>
+		<title>PORT OF DESTINATION	</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+
+	<Headerdef>
+		<id>dpwContainerSize</id>
+		<title>Size</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>shipname</id>
+		<title>Shipper Name</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>shippaddress</id>
+		<title>Shipper Address</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+</Rootheader>

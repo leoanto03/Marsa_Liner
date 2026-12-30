@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+	<Headerdef>	
+	<id>container_no</id>
+		<title>CONTAINER NO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>agent_code</id>
+		<title>AGENT CODE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>line</id>
+		<title>LINE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>size</id>
+		<title>SZ/TY</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>activity_type</id>
+		<title>ACTIVITY ( LOAD /DISCH)</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>cont_type</id>
+		<title>LADEN / EMPTY</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>rotation</id>
+		<title>ROTATION</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		<Headerdef>	
+	<id>weight</id>
+		<title>Weight</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	
+	
+	<Headerdef>	
+	<id>date</id>
+		<title>DATE</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>			
+	</Headerdef>
+	<Headerdef>	
+	<id>time</id>
+		<title>TIME</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>activity_log</id>
+		<title>ACTIVITY LOG</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>			
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>vessel</id>
+		<title>VESSEL</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>voyage</id>
+		<title>VOYAGE</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>pol</id>
+		<title>POL</title>
+		<directive>column</directive>
+	<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>			
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>pod</id>
+		<title>POD</title>
+		<directive>column</directive>
+		<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>fpod</id>
+		<title>FPOD</title>
+		<directive>column</directive>
+			<visible>false</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>		
+		<id>dischdt</id>
+		<title>DISC DT</title>
+		<directive>column</directive>
+			<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>loadt_dt</id>
+		<title>LOAD DT</title>
+		<directive>column</directive>
+			<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>diff</id>
+		<title>DATE DIFF</title>
+		<directive>column</directive>
+			<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>provision</id>
+		<title>PROVISION</title>
+		<directive>column</directive>
+			<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+		
+	
+	<Headerdef>	
+	<id>created_by</id>
+		<title>UPLOADED BY</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	
+	<Headerdef>	
+	<id>createdDt</id>
+		<title>UPLOADED DATE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>true</isdefault>
+		<isdraggable>false</isdraggable>		
+	</Headerdef>
+	</Rootheader>

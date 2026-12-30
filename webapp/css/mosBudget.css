@@ -1,0 +1,97 @@
+/* MOS Budget vs Actual (F3896): Budget vs Actual charts panel. */
+.mos-budget-period {
+	background: #dce6f2;
+	color: #1f3864;
+	border-radius: 3px;
+	padding: 7px 12px;
+	font-weight: bold;
+	text-align: center;
+	margin-bottom: 12px;
+}
+
+.mos-budget-kpi {
+	background: #f5f7fa;
+	border: 1px solid #e3e8ef;
+	border-radius: 3px;
+	padding: 8px 10px;
+	margin-bottom: 12px;
+}
+
+.mos-budget-kpi-title {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
+.mos-budget-kpi-values {
+	width: 100%;
+}
+
+.mos-budget-kpi-values td {
+	padding: 1px 0;
+	font-size: 12px;
+	color: #777777;
+}
+
+.mos-budget-kpi-values td.mos-budget-kpi-value {
+	text-align: right;
+	font-size: 14px;
+	font-weight: bold;
+	color: #333333;
+	white-space: nowrap;
+}
+
+.mos-budget-kpi-values td.mos-budget-good {
+	color: #2e7d32;
+}
+
+.mos-budget-kpi-values td.mos-budget-bad {
+	color: #c62828;
+}
+
+.mos-budget-chart-controls {
+	margin-bottom: 8px;
+}
+
+.mos-budget-chart-controls .btn-group {
+	margin-right: 10px;
+}
+
+.mos-budget-legend {
+	font-size: 12px;
+	color: #555555;
+	white-space: nowrap;
+}
+
+.mos-budget-swatch {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin: 0 4px 0 10px;
+	vertical-align: middle;
+}
+
+.mos-budget-swatch-budget {
+	background: #002060;
+}
+
+.mos-budget-swatch-above {
+	background: #a9d08e;
+}
+
+.mos-budget-swatch-below {
+	background: #f4b6c2;
+}
+
+.mos-budget-chart {
+	height: 320px;
+}
+
+.mos-budget-cover-note {
+	font-size: 11px;
+}
+
+.mos-budget-chart-note {
+	margin: 6px 0 0;
+	font-size: 11px;
+}

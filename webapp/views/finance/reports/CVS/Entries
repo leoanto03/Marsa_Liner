@@ -1,0 +1,33 @@
+D/Expense////
+D/Income////
+/Invoice.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/SOACustomernew.jsp/1.7/Wed Nov 11 17:32:25 2026//
+/SOACustomerproforma.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/accountPayableSettledInvoices.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/accountSettledInvoices.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/agentCollection.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/agentSoa.jsp/1.1/Sat Oct  3 06:16:29 2026//
+/alloctedinvoicelist.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/charterHireSOA.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/charterHireStatement.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/charterHireStatementView.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/charterHireStmtReport.jsp/1.2/Sun Jun 14 10:31:00 2026//
+D/collectionforecast////
+/compdatewiselist.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/corgBySectorList.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/corgBySectorQty.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/costflow.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/customerAnalysisReport.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/customerOutstandingReport.jsp/1.2/Sat Feb 14 16:35:05 2026//
+/jvcost.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/printCharterHireSOA.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/printCharterHireStmtReport.jsp/1.2/Sun Jun 14 10:31:00 2026//
+D/receivables////
+D/schedule////
+/soaCustomer.jsp/1.2/Sat Feb 14 16:35:05 2026//
+/soatobank.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/stackusagevsinvoice.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/stackutilization.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/vesselBudgetActualsFileDownload.jsp/1.1/Mon Aug 18 06:30:30 2025//
+/vesselBudgetActualsList.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/vesselBudgetActualsView.jsp/1.1/Mon Aug 18 06:30:30 2025//

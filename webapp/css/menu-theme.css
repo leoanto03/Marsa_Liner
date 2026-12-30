@@ -1,0 +1,141 @@
+/* Menu bar style: white top bar with pill-shaped module tabs, dark teal side menu.
+   Scoped to the default theme (body.custom-color-1); themes 2-5 keep their own look. */
+
+/* ---------- top bar ---------- */
+body.custom-color-1 .app-header,
+body.custom-color-1 .app-header .navbar-header,
+body.custom-color-1 .app-header .navbar-collapse {
+	background-color: #fff;
+}
+
+body.custom-color-1 .app-header {
+	border-top: 3px solid #0d9488;
+	border-bottom: 0;
+	box-shadow: 0 2px 12px rgba(11, 61, 74, 0.14);
+}
+
+body.custom-color-1 .app-header .navbar-collapse {
+	box-shadow: none;
+}
+
+body.custom-color-1 .app-header .navbar-header,
+body.custom-color-1 .app-header .navbar-collapse {
+	height: 47px;
+}
+
+@media (max-width: 767px) {
+	body.custom-color-1 .app-header .navbar-collapse {
+		height: auto;
+	}
+}
+
+body.custom-color-1 .app-header .navbar-brand {
+	line-height: 44px;
+}
+
+body.custom-color-1 .app-header .navbar-brand img {
+	max-height: 40px !important;
+	height: 40px !important;
+}
+
+body.custom-color-1 .app-header .nav > li > a,
+body.custom-color-1 .app-header .navbar-btn {
+	color: #0b3d4a !important;
+}
+
+body.custom-color-1 .app-header .nav > li > a .caret {
+	border-top-color: #0d9488;
+	border-bottom-color: #0d9488;
+}
+
+/* module tabs */
+body.custom-color-1 .app-header .navbar-nav-custom > li > a {
+	margin: 7px 2px;
+	padding: 6px 12px !important;
+	border-radius: 20px;
+	font-weight: 500;
+}
+
+body.custom-color-1 .app-header .navbar-nav-custom > li:hover > a,
+body.custom-color-1 .app-header .navbar-nav-custom > li:focus > a,
+body.custom-color-1 .app-header .navbar-nav-custom > li.active > a,
+body.custom-color-1 .app-header .navbar-nav-custom > li.open > a,
+body.custom-color-1 .app-header .navbar-nav-custom > li > a.highlighted {
+	background: #0d9488;
+	color: #fff !important;
+	font-weight: 500;
+}
+
+body.custom-color-1 .app-header .navbar-nav-custom > li:hover > a .caret,
+body.custom-color-1 .app-header .navbar-nav-custom > li.open > a .caret,
+body.custom-color-1 .app-header .navbar-nav-custom > li > a.highlighted .caret {
+	border-top-color: #fff;
+	border-bottom-color: #fff;
+}
+
+/* icons and profile on the right */
+body.custom-color-1 .app-header .navbar-right > li:hover > a,
+body.custom-color-1 .app-header .navbar-right > li > a:focus,
+body.custom-color-1 .app-header .navbar-right > li.open > a {
+	background: #e6f6f4;
+	color: #0f766e !important;
+}
+
+/* drop-down panels */
+body.custom-color-1 .app-header .dropdown-menu {
+	padding: 6px;
+	background: #fff;
+	border: 1px solid #d7ecea;
+	border-radius: 12px;
+	box-shadow: 0 14px 30px rgba(11, 61, 74, 0.18);
+}
+
+body.custom-color-1 .app-header .dropdown-menu > li > a {
+	border-radius: 8px;
+	color: #1f2937;
+}
+
+body.custom-color-1 .app-header .dropdown-menu > li > a:hover,
+body.custom-color-1 .app-header .dropdown-menu > li > a:focus,
+body.custom-color-1 .app-header .dropdown-menu > li.open > a,
+body.custom-color-1 .app-header .dropdown-menu > li.active > a,
+body.custom-color-1 .app-header .dropdown-menu > li > a.highlighted {
+	background: #e6f6f4 !important;
+	color: #0f766e !important;
+	box-shadow: inset 3px 0 0 #0d9488;
+	font-weight: 600;
+}
+
+/* ---------- side menu ---------- */
+body.custom-color-1 .app-aside-custom .aside-wrap,
+body.custom-color-1 .app-aside-custom .app-aside {
+	background-color: #0b3d4a !important;
+	border-right: 0;
+}
+
+body.custom-color-1 .app-aside nav.navi ul li a {
+	color: #cfe9e6;
+}
+
+body.custom-color-1 .app-aside nav.navi > ul > li > a {
+	margin: 2px 8px;
+	padding: 9px 10px;
+	border-radius: 8px;
+}
+
+body.custom-color-1 .app-aside nav.navi ul li a:hover,
+body.custom-color-1 .app-aside nav.navi ul li.open > a {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+body.custom-color-1 .app-aside nav.navi ul li.active > a {
+	background: #0d9488;
+	color: #fff;
+	border-radius: 8px;
+}
+
+body.custom-color-1 .app-aside nav.navi ul::before,
+body.custom-color-1 .app-aside nav.navi ul li::before {
+	border-color: rgba(153, 224, 216, 0.35);
+}

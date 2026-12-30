@@ -1,0 +1,261 @@
+/*'use strict';*/
+app.controller('flsSlotVarianceCtrl', function($scope, $timeout, $stateParams, $filter, $rootScope, $http, $location, logger, utilsService, $state, sharedProperties, $window, FLSVARIANCE, ngDialog, LoadingSummaryErrorService) {
+
+    $scope.activity;
+    $scope.service;
+    $scope.hideAddIcon = true;
+    $scope.hideUploadIcon = true;
+    $scope.hideEditIcon = true;
+    $scope.hideBreadcrumb = true;
+    $scope.pageCounters = [ 10, 25, 50, 100, 500, 1000 ];
+    $scope.itemsByPage = 150;
+    $scope.offsetCount = 0;
+    $scope.limitCount = 1000;
+
+    $scope.flsSlotVarianceList = {
+        vessel : '',
+        voyage : '',
+        pol : '',
+        pod : '',
+        slot : 'BA1000',
+        mlo : ''
+    }
+    $scope.defaultvesselist = [];
+    $scope.defaultvoyageList = [];
+
+    $("#pol").multiselect({
+        maxHeight: 200,
+        width: 412,
+        includeSelectAllOption: true,
+        disableIfEmpty: true,
+      });
+    $(".multiselect").addClass("width_100 input-sm line-height-5");
+    
+    $scope.getVesselList = function() {
+        var formCode = $('#form_code_id').val();
+        $http.post('portCosting/vessel', formCode).success(function(data) {
+            $scope.defaultvesselist = data.vesselList;
+            $scope.vesselist = data.vesselList;
+        });
+
+        $http.get('app/flsSlotVariance/mlomaster').success(function(data) {
+            if (data.success) {
+                $scope.mloList = data.commonUtilityBean;
+            }
+        });
+    };
+
+    $scope.getVesselList();
+
+    FLSVARIANCE.dropDownList().then(function(result) {
+        $scope.slotList = result.data.slotList;
+    });
+
+    $scope.$watch('flsSlotVarianceList.vessel', function(newValue, oldValue) {
+        if (newValue != '' && newValue != undefined) {
+            $scope.getVoyage(newValue.id);
+            $scope.voyage = '';
+        } else {
+            $scope.voyageList = $scope.defaultvoyageList;
+            $scope.voyage = '';
+            $scope.flsSlotVarianceList.voyage = ''
+        }
+    });
+    $scope.$watch('voyage', function(newValue, oldValue) {
+        if (newValue != '' && newValue != undefined) {
+            $scope.getVoyagePort(newValue.id);
+            $scope.getActivityList(newValue.id);
+        } else {
+            $scope.vessel = '';
+            $scope.flsSlotVarianceList.vessel = '';
+            $scope.voyageList = [];
+            $scope.activity = '';
+            $scope.service = '';
+        }
+    });
+
+    $scope.getActivityList = function(data) {
+        var url1 = 'invoiceGenerate/activityList?voyageId=' + data;
+        $http.post(url1).success(function(data) {
+            $scope.activity = data.activity;
+            $scope.service = data.service;
+        }).error(function(data) {
+            logger.logError("Please Try Again");
+        });
+
+    }
+
+    $scope.getVoyage = function(vesselCode) {
+        FLSVARIANCE.voyageList(vesselCode).then(function(result) {
+            $scope.voyageList = result.data;
+        });
+
+    }
+    $scope.getVoyagePort = function(voyageCode) {
+        FLSVARIANCE.port(voyageCode).then(function(result) {
+            $scope.voyagePolList = result.data.listPolList;
+            $scope.voyagePodList = result.data.listPodList;
+            $timeout(function() {
+                $('#pol').multiselect('deselectAll', false);
+                $('#pol').multiselect('updateButtonText');
+                $("#pol").multiselect('rebuild');
+            }, 2, false);
+        });
+    }
+
+    $('.LoadingIndicator').hide();
+    $scope.flsSlotVariance = function(values, methdName) {
+        if (values.vessel === "") {
+            logger.logError("Please select Vessel!");
+        } else if (values.voyage === "") {
+            logger.logError("Please select Voyage!");
+        } else if ((values.pol === values.pod) && (values.pol != "" && values.pod != "")) {
+            logger.logError("Pol and Pod Should Not Be Same!");
+        } else {
+            var vessel = values.vessel.id;
+            var voyage = values.voyage;
+            var pol = (values.pol === "") ? "%2%" : values.pol;
+            var pod = (values.pod === "") ? "%3%" : values.pod;
+            var slot = (values.slot === "") ? "%4%" : values.slot;
+            var mlo = (values.mlo === "") ? "%5%" : values.mlo;
+            console.log($location.hash());
+            switch (methdName) {
+            case 'FinalView':
+                $state.go('app.operations.loading.flsSlotVarianceView', ({
+                    voyage : voyage,
+                    pol : pol,
+                    pod : pod,
+                    slot : slot,
+                    mlo : mlo
+                }));
+                break;
+            }
+        }
+    }
+
+    $scope.refreshVariance = function() {
+        $('#refreshVariance').attr('disabled', true);
+        $('.LoadingIndicator').show();
+        var url = 'app/flsSlotVariance/refreshVariance';
+        $http.get(url).success(function(data) {
+            if (data.success) {
+                $timeout(function() {
+                    logger.logSuccess("Variance refreshed successfully!");
+                    $('#refreshVariance').attr('disabled', false);
+                    $('.LoadingIndicator').hide();
+                }, 2000);
+
+            } else {
+                $timeout(function() {
+                    logger.log("Please Wait For Sometime,Already Process is Going!");
+                    $('#refreshVariance').attr('disabled', false);
+                    $('.LoadingIndicator').hide();
+                }, 5000);
+
+            }
+        }).error(function(data) {
+            logger.logError("Error Please Try Again");
+        });
+    };
+
+});
+'use strict';
+app.factory('FLSVARIANCE', function($http) {
+
+    return {
+        dropDownList : function() {
+            return $http.get('app/loadingSummary/dropDownList').then(function(result) {
+                return result;
+            });
+        },
+        voyageList : function(vesselCode) {
+            var url = 'app/commonUtility/voyageList?vesselCode='+ vesselCode;
+            return $http.get(url).then(function(result) {
+                return result;
+            });
+        },
+        port : function(voyageCode) {
+            var url = 'app/loadingSummary/voyagePort?voyageCode=' + voyageCode;
+            return $http.get(url).then(function(result) {
+                return result;
+            });
+        }
+    }
+
+});
+'use strict';
+app.controller('flsSlotVarianceViewCtrl', function($scope, $stateParams, $filter, $interval, $rootScope, $http, $location, logger, utilsService, $state, sharedProperties, $window, $timeout, ngDialog) {
+    $scope.globalLoadingSummary = {
+        vessel : '',
+        voyage : '',
+        pol : '',
+        pod : '',
+        slot : '',
+        mlo : ''
+    }
+
+    $scope.globalLoadingSummary = $stateParams;
+
+    $scope.loadingSummaryView = {
+        vessel : '',
+        voyage : '',
+    }
+    $scope.rows = [];
+
+    $scope.getViewLoadingSummary = function(loadingSummary) {
+        var addloadingSummaryData = {
+            'voyage' : loadingSummary.voyage,
+            'pol' : (loadingSummary.pol == "%2%") ? '' : loadingSummary.pol,
+            'pod' : (loadingSummary.pod == "%3%") ? '' : loadingSummary.pod,
+            'slot' : (loadingSummary.slot == "%4%") ? '' : loadingSummary.slot,
+            'mlo' : (loadingSummary.mlo == "%5%") ? '' : loadingSummary.mlo
+        }
+        $http.post('app/flsSlotVariance/viewLoadingSummary', addloadingSummaryData).success(function(result) {
+            if (result.success) {
+                $scope.lastRefreshed = new Date().toLocaleString();//result.lastUserDtls;
+                $scope.loadingSummaryView.vessel = result.vessel;
+                $scope.loadingSummaryView.voyage = result.voyage;
+                $scope.rows = $scope.rows.concat(result.slotLoadingSummary);
+            } else {
+                $scope.errorValue = result.errors[0];
+                $scope.openErrorDialog($scope.errorValue);
+            }
+        }).error(function(data) {
+            console.log("data" + data);
+        });
+
+    }
+
+    $scope.getLastestRefreshedLog = function() {
+        $http.get('app/flsSlotVariance/refrshlog').success(function(data) {
+            if (data.success) {
+                $scope.lastRefreshed = new Date().toLocaleString();//data.lastUserDtls;
+            }
+        }).error(function(data) {
+            console.log("data" + data);
+        });
+    };
+
+    $scope.openErrorDialog = function(errorValue) {
+        $scope.errorName = errorValue;
+        ngDialog.open({
+            template : 'myModalContentl',
+            scope : $scope,
+
+        });
+    }
+    $scope.closeErrorDialog = function() {
+        ngDialog.close();
+        $state.go("app.operations.loading.flsSlotVariance");
+    }
+
+    /*$interval(function() {
+        $scope.getLastestRefreshedLog();
+    }, 60000);*/
+
+    $scope.getViewLoadingSummary($scope.globalLoadingSummary);
+
+    $scope.cancelloadingsummary = function() {
+        $state.go("app.operations.loading.flsSlotVariance");
+    }
+});

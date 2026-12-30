@@ -1,0 +1,48 @@
+/collectionforcastlistCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/compdatewiselistCtrl.js/1.2/Wed Mar 18 13:15:23 2026//
+D/deadfreight////
+D/debitInvoice////
+D/df////
+D/dfExLoadingReport////
+D/dfExcessInvoice////
+D/dfInvoice////
+D/drydock////
+D/einvoice////
+D/expressSync////
+/exrateAddCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/exrateCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/generalInvoiceCtrl.js/1.8/Wed Jul  1 09:43:24 2026//
+/generalInvoiceDraftListCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+D/hapGroupInvoice////
+/invoiceAddCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/invoiceConsolidationCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/invoiceCtrl.js/1.6/Sat Aug  8 13:38:39 2026//
+D/invoiceForOwner////
+/invoiceGenerate.js/1.8/Wed Jul  1 09:20:06 2026//
+/invoiceList.js/1.1/Mon Aug 18 06:27:05 2025//
+/invoiceListCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/invoiceReasonCheck.js/1.1/Sat Jun 13 06:25:16 2026//
+/invoiceSummary.js/1.1/Mon Aug 18 06:27:05 2025//
+/invoiceView.js/1.2/Mon May 11 13:28:35 2026//
+D/lpo////
+D/maerskGroupInvoice////
+D/miscRequest////
+/miscellaneousInvoiceCtrl.js/1.3/Mon May 25 05:36:28 2026//
+/myrinvoiceInvoiceCtrl.js/1.2/Mon May 25 05:36:28 2026//
+D/offInvoice////
+D/pcsInvoice////
+/pendingapprovalCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+D/phcinvoice////
+D/proformaInvoice////
+D/provisionalinvoice////
+D/purchaseinvoice////
+/rfoogInvoiceCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/safeenGeneralSinInvoiceCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/safeenInvoiceCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/safeenSINInvoiceCtrl.js/1.2/Mon May 25 05:36:28 2026//
+D/safeenphcinvoice////
+/splitInvoiceCtrl.js/1.1/Mon Aug 18 06:27:05 2025//
+/stackInvoice.js/1.2/Mon May 25 05:36:28 2026//
+D/storageInvoice////
+D/swapExcess////
+D/swapPurchaseExcess////

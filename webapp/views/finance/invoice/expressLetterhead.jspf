@@ -1,0 +1,14 @@
+<%-- Marsa Express letterhead, shown instead of the Marsa Ocean logo/name header when the issuer profile is EXPRESS. Expects ${issuerProfile}. --%>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+	<tr>
+		<td align="center" style="padding-top: 10px;"><img
+			src="${pageContext.request.contextPath}/img/marsaExpressLetterhead.png"
+			style="height: 100px;"></td>
+	</tr>
+	<tr>
+		<td align="center" style="line-height: 14px; padding-top: 4px;">
+			<div style="font-size: 11px; font-weight: bold; white-space: nowrap;">${issuerProfile.headerAddress}</div>
+			<div style="font-size: 10px; font-weight: bold;">${issuerProfile.headerSubTitle}</div>
+		</td>
+	</tr>
+</table>

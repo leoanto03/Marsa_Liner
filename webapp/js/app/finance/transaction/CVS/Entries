@@ -1,0 +1,37 @@
+/ContraEntryCtrl.js/1.3/Tue Jun 23 13:25:43 2026//
+/FreightManifestCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/FreightManifestIndCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/FreightManifestNewCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/RevenuereportCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+D/accountpayables////
+D/approvals////
+/cashbankPaymentCtrl.js/1.47/Sun Dec 27 09:17:35 2026//
+D/cashbankreceipt////
+D/cashflowLedger////
+/charterOutApproval.js/1.2/Mon May 25 05:36:28 2026//
+/chqPresentationCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/chqRealisationCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/creditNoteCtrl.js/1.8/Thu Dec 10 03:48:47 2026//
+/debitNoteAddCtrl.js/1.4/Tue Jun 23 13:25:43 2026//
+/debitNoteListCtrl.js/1.2/Mon May 25 05:36:28 2026//
+/freightManifeststockCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/freightmanifeststocknewCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/journalVoucherCtrl.js/1.6/Mon May 25 05:36:28 2026//
+/journalVoucherCtrlAdd.js/1.10/Wed Nov  4 09:09:53 2026//
+D/jvaccounts////
+D/openingBalance////
+/paymentInformationCtrl.js/1.6/Wed Aug 26 12:48:25 2026//
+/paymentOrderAddCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/paymentOrderListCtrl.js/1.2/Sat Mar  7 06:49:16 2026//
+/pendingBLCtrl.js/1.5/Sat Jun 20 05:49:06 2026//
+/pendingBlViewctrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/pendingproformaSummaryCtrl.js/1.1/Mon Aug 18 06:27:02 2025//
+/purchaseCreditNoteCtrl.js/1.9/Thu Jun 25 14:27:19 2026//
+/rebateFreightRefundCtrl.js/1.2/Mon May 25 05:36:28 2026//
+D/remittancepaid////
+D/remittancercpt////
+/setOffCtrl.js/1.4/Tue Jun 23 13:25:22 2026//
+D/slotswapacct////
+/stackrebilled.js/1.2/Mon May 25 05:36:28 2026//
+D/vesselDisbursementAccount////
+/voyageClosingCtrl.js/1.2/Mon May 25 05:36:28 2026//

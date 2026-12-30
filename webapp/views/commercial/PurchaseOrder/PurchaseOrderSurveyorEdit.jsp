@@ -1,0 +1,406 @@
+<div class="wrapper-md">
+	<div class="panel panel-default panel-default-form"
+		style="border: 0px solid Red">
+		<%@include file="/views/layout/panel-header-form.jsp"%>
+		<div class="panel-body" style="border: 0px solid Red">
+			<form class="form-horizontal" name="purchaseOrderForm" role="form"
+				novalidate>
+				<div class="row">
+					<div class="col-sm-12 col-md-12 col-lg-12">
+						<div class="col-sm-4 col-md-4 col-lg-4">
+							<fieldset>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Purchase Order
+										No. </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm"
+											id="purchaseOrderNo" ng-model="purchaseOrder.purchaseOrderNo"
+											readonly>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Voyage </label>
+									<div class="col-md-7 inputGroupContainer">
+										<!--	<input type="text" class="form-control input-sm" id="voyage" ng-model="purchaseOrder.voyage" readonly>  -->
+										<selectivity list="voyageList" property="purchaseOrder.voyage"
+											id="voyage" disabled="true"></selectivity>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Supplier Name </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm"
+											id="supplierName" ng-model="purchaseOrder.supplierName"
+											readonly>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Supplied Date</label>
+									<div class="col-md-7 inputGroupContainer">
+										<div class="input-group date nominateddatetimepick"
+											id="NomDate">
+											<input type="text" class="form-control input-sm"
+												name="supplierDate" id="supplierDate"
+												ng-model="purchaseOrder.supplierDate"
+												placeholder='dd/mm/yyyy' readonly /> <span
+												class="input-group-addon add-on"> <span
+												class="glyphicon glyphicon-calendar"></span>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label">Date of Survey</label>
+									<div class="col-md-7 inputGroupContainer">
+										<div class="input-group date nominateddatetimepick"
+											id="NomDate">
+											<input type="text" class="form-control input-sm"
+												name="nominationDate" id="nominationDate"
+												ng-model="purchaseOrder.nominationDate"
+												placeholder='dd/mm/yyyy' /> <span
+												class="input-group-addon add-on"> <span
+												class="glyphicon glyphicon-calendar"></span>
+											</span>
+										</div>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Bunker
+										ConfirmationNo </label>
+									<div class="col-md-7 inputGroupContainer">
+
+										<input type="text" class="form-control input-sm" id="bunkerNo"
+											ng-model="purchaseOrder.bunkerNo" readonly>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Quantity </label>
+									<div class="col-md-7 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1"
+											style="resize: none" id="quantity"
+											ng-model="purchaseOrder.quantity"></textarea>
+									</div>
+								</div>
+								<!-- <div class="form-group">
+									<label class="col-md-5 control-label"> Physical Supplier </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm" id="supplierName" ng-model="purchaseOrder.supplierName" readonly>
+										<div class="input-group">
+											<selectivity list="physicalSupplierList" property="purchaseOrder.physicalSupplier" id="txtPhysicalSupplier"></selectivity>										
+											<input type="text" class="form-control input-sm" id="txtPhysicalSupplier" ng-model="purchaseOrder.physicalSupplier" ng-keyup="physicalSuppAutoComplete()" />
+											
+											<input type="text" class="form-control input-sm" id="txtPhysicalSupplier" name="Physical Supplier"  
+											ng-model="purchaseOrder.physicalSupplier"  	ng-if="!accountHeadData.edit"												
+												typeahead="ac.id as ac.text for ac in physicalSupplierList| filter:$viewValue |limitTo:10"  
+												typeahead-min-length='1' typeahead-input-formatter="fetchSelectedPhysicalSupplier($model,purchaseOrder)" />	
+											
+								          	<span class="input-group-addon add-on input-sm" ng-click="addPhysicalSupplier(purchaseOrder.physicalSupplier)" >
+								           		<span class="fa fa-plus"></span>
+								          	</span>
+								        </div> 
+										
+									</div>
+								</div> -->
+
+								<!-- 	<div class="form-group">
+							<label class="col-md-4 control-label"> Credit Terms <span class="red">*</span>
+							</label>
+							<div class="col-md-5" style="padding-left: 48px;">
+								  <select class="form-control input-sm"
+										ng-model="purchaseOrder.dueDays"
+										ng-options="yr.id as yr.text for yr in sDays"
+										name="dueDays" friendly-name="Due Days"
+										validation="required">
+										<option value="">Select</option>
+									</select> 
+							</div>(Days)
+							 
+						</div> -->
+							</fieldset>
+						</div>
+						<div class="col-sm-4 col-md-4 col-lg-4">
+							<fieldset>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Vessel </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm" id="vesselId"
+											ng-model="purchaseOrder.vesselId" readonly>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Port Of Supply </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm" id="port"
+											ng-model="purchaseOrder.port" readonly>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Telephone No. </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm"
+											id="telephoneNo" ng-model="purchaseOrder.telephoneNo"
+											readonly>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Survey Code </label>
+									<div class="col-md-7 inputGroupContainer">
+										<input type="text" class="form-control input-sm"
+											id="bunkerConf" ng-model="purchaseOrder.bunkerConf" readonly>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label class="col-md-5 control-label"> Surveyor Fee </label>
+									<div class="col-md-7 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1"
+											style="resize: none" id="surveyorFee"
+											ng-model="purchaseOrder.surveyorFee"></textarea>
+									</div>
+								</div>
+							<div class="form-group">
+								<label class="col-md-5 control-label"> FO Quantity </label>
+								<div class="col-md-7 inputGroupContainer">
+									<textarea class="form-control input-sm" rows="1"
+										style="resize: none" id="foquantity"
+										ng-model="purchaseOrder.foquantity"></textarea>
+								</div>
+							</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> VLSFO Quantity </label>
+									<div class="col-md-7 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1"
+											style="resize: none" id="vlsfoquantity"
+											ng-model="purchaseOrder.vlsfoquantity"></textarea>
+									</div>
+								</div>
+
+
+							</fieldset>
+						</div>
+						<div class="col-sm-4 col-md-4 col-lg-4">
+							<div class="form-group">
+								<label class="col-md-5 control-label"> Contact Person </label>
+								<div class="col-md-7 inputGroupContainer">
+									<input type="text" class="form-control input-sm"
+										id="contactPerson" ng-model="purchaseOrder.contactPerson"
+										readonly>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-md-5 control-label"> Fax No. </label>
+								<div class="col-md-7 inputGroupContainer">
+									<input type="text" class="form-control input-sm" id="faxNo"
+										ng-model="purchaseOrder.faxNo" readonly>
+								</div>
+							</div>
+
+
+							<div class="form-group">
+								<label class="col-md-5 control-label"> Address </label>
+								<div class="col-md-7 inputGroupContainer">
+									<textarea class="form-control input-sm" rows="3" id="address"
+										ng-model="purchaseOrder.address" style="resize: none" readonly></textarea>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-md-5 control-label"> Invoice No </label>
+								<div class="col-md-7 inputGroupContainer">
+									<textarea class="form-control input-sm" rows="1"
+										style="resize: none" id="invoiceNo"
+										ng-model="purchaseOrder.invoiceNo"></textarea>
+								</div>
+							</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> GO Quantity </label>
+									<div class="col-md-7 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1"
+											style="resize: none" id="goquantity"
+											ng-model="purchaseOrder.goquantity"></textarea>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-md-5 control-label"> LSMGO Quantity </label>
+									<div class="col-md-7 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1"
+											style="resize: none" id="lsmgoquantity"
+											ng-model="purchaseOrder.lsmgoquantity"></textarea>
+									</div>
+								</div>
+							<div class="form-group">
+								<label class="col-md-5 control-label"> Remarks </label>
+								<div class="col-md-7 inputGroupContainer">
+									<textarea class="form-control input-sm" rows="2" id="remarks"
+										ng-model="purchaseOrder.remarks" style="resize: none"></textarea>
+								</div>
+							</div>
+						</div>
+
+					</div>
+					<!-- <div class="col-sm-12 col-md-12 col-lg-12 padding-top-10">
+						<div class="table-responsive">
+							<table class="table table-striped b-t b-light">
+								<thead>
+									<tr>
+										<th colspan=1 class="width_1"></th>
+										<th colspan=1 class="width_10 text-center">Type of Fuel</th>
+										<th colspan=1 class="width_10 text-center">Qty Req(Mt)</th>
+										<th colspan=1 class="width_10 text-center">Grade</th>								
+										<th colspan=1 class="width_10 text-center">Amount/unit</th>
+										<th colspan=1 class="width_11 text-center">Qty Supplied(Mt)</th>
+										<th colspan=1 class="width_11 text-center">Amount</th>
+									</tr>
+								</thead>								
+								<tbody ng-repeat="(trIndex, row) in purchaseOrder.purchaseTable">
+									<tr>
+										<td>
+											<label class="i-checks m-b-none"> 
+											<input type="checkbox" ng-model="row.section" id="section{{$index}}"><i></i>
+											</label>										
+										</td>
+										<td>
+											<span ng-if="row.tableAdd == 'Y'">
+												<select class="form-control input-sm" data-ng-model="row.typeOfFuel" ng-options="f for f in fuelType" id="typeOfFuel{{trIndex}}" ng-blur="setbunkerid(row)" friendly-name="{{ 'row' + $index + 'typeOfFuel)'}}"></select>
+												
+											</span>
+											<span ng-if="row.tableAdd != 'Y'">
+												<input class="form-control input-sm" type="text" ng-model="row.typeOfFuel" name="typeOfFuel{{$index}}" disabled>
+											</span>
+										</td>
+										<td><input class="form-control input-sm" type="text" ng-model="row.qtyReq"
+										name="qtyReq{{$index}}" disabled></td>
+										<td><input class="form-control input-sm" type="text"
+											ng-model="row.grade" id="grade{{$index}}" disabled></td>
+										<td>
+											<span ng-if="row.tableAdd == 'Y'">
+												<input class="form-control input-sm" type="text" ng-model="row.amountUnit" id="amountUnit{{$index}}" ng-keyup="calculateTotalAmt(row,row.qtySupplied,$index,row)">
+											</span>
+											<span ng-if="row.tableAdd != 'Y'">
+												<input class="form-control input-sm" type="text" ng-model="row.amountUnit" id="amountUnit{{$index}}" disabled>
+											</span>
+										</td>
+											
+										<td ng-if="row.bunkerId=='BT001'"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" ng-keyup="calculateQty(row.qtySupplied,$index,row)"  ng-pattern-restrict="^\d+(?:\.\d{0,4})?$" ng-disabled=" (purchaseOrder.eStatus) ?  true : flase" readonly></td>
+										<td ng-if="row.bunkerId=='BT002'"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" ng-keyup="calculateQty(row.qtySupplied,$index,row)" ng-pattern-restrict="^\d+(?:\.\d{0,4})?$" ng-disabled=" (purchaseOrder.eStatus) ?  true : flase" readonly></td>
+										<td ng-if="row.bunkerId=='BT004'"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" disabled></td>
+										<td ng-if="row.bunkerId=='BT005'"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" disabled></td>
+										<td ng-if="row.bunkerId=='BT006'"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" disabled></td>
+										<td ng-if="row.bunkerId==''"><input class="form-control input-sm" type="text" ng-model="row.qtySupplied" disabled></td>
+										<td><input class="form-control input-sm" type="text"
+											ng-model="row.amount" id="amount{{$index}}" name="amount{{$index}}" disabled>
+										</td>
+									</tr>									
+								</tbody>		
+							</table>
+							
+							<div class="col-md-4">
+					        <button ng-click="addRow(purchaseOrder.purchaseTable)" class="btn btn-sm btn-info" tooltip="Add Row" type="button">
+					         <i class="fa fa-plus"></i>
+					        </button>
+					        <button ng-click="removeRow(purchaseOrder.purchaseTable)" class="btn btn-sm btn-danger" type="button" tooltip="Delete">
+					         <i class="fa  fa-trash-o"></i>
+					        </button>
+					       </div>
+					       
+						</div> /table-responsive
+					</div> -->
+					<!-- 	<div class="col-sm-12 col-md-12 col-lg-12">
+						<div class="form-group">
+							<label class="col-md-2 col-md-offset-6 text-right control-label">Total</label>
+							<div class="col-md-2">
+								<input type="text" class="form-control input-sm"
+									id="quantity" name="quantity"
+									ng-model="purchaseOrder.totalBunkerQty" readonly>
+							</div>
+							<div class="col-md-2">
+								<input type="text" class="form-control input-sm"
+									id="totalAmount" name="totalAmount"
+									ng-model="purchaseOrder.totalBunkerValue" readonly>
+							</div>
+						</div> 
+					</div> -->
+					<div class="col-sm-12 col-md-12 col-lg-12 padding-top-10">
+						<!-- 	<div class="col-sm-6 col-md-6 col-lg-6">
+							<fieldset>
+								<div class="form-group">
+									<label class="col-md-6 control-label"> Supplied  Date </label>
+									<div class="col-md-5 inputGroupContainer">
+										<div class="input-group date datetimepick" id="supDate">
+								          <input type="text" class="form-control input-sm" name="Supplier Date" id="supplierDate" 
+								          ng-model="purchaseOrder.supplierDate" placeholder='dd/mm/yyyy' readonly/>
+								          <span class="input-group-addon add-on">
+								           <span class="glyphicon glyphicon-calendar" ></span>
+								          </span>
+								        </div>
+									</div>
+								</div>
+							</fieldset>
+						</div> -->
+						<!-- 	<div class="col-sm-6 col-md-6 col-lg-6">
+							<fieldset>
+								<div class="form-group">
+									<label class="col-md-3 control-label"> Invoice No </label>
+									<div class="col-md-5 inputGroupContainer">
+										<textarea class="form-control input-sm" rows="1" style="resize:none" id="remarks" ng-model="purchaseOrder.remarks"></textarea> 
+									</div>
+								</div>
+							</fieldset>
+						</div>	 -->
+					</div>
+
+					<div class="col-sm-12 col-md-12 col-lg-12 padding-top-10">
+						<!-- 	<div class="col-sm-6 col-md-6 col-lg-6">
+							<fieldset>
+								<div class="form-group">
+									<label class="col-md-6 control-label"> Date of Survey </label>
+									<div class="col-md-5 inputGroupContainer">
+										<div class="input-group date nominateddatetimepick" id="NomDate">
+								          <input type="text" class="form-control input-sm" name="nominationDate" id="nominationDate" 
+								          ng-model="purchaseOrder.nominationDate" placeholder='dd/mm/yyyy'/>
+								          <span class="input-group-addon add-on">
+								           <span class="glyphicon glyphicon-calendar"></span>
+								          </span>
+								        </div>
+									</div>
+								</div>
+							</fieldset>
+						</div> -->
+						<div class="col-sm-6 col-md-6 col-lg-6">
+							<fieldset>
+								<!-- <div class="form-group">
+									<label class="col-md-3 control-label"> Platts Bunkerwire</label>
+									<div class="col-md-5 inputGroupContainer">
+										<input type="text" class="form-control input-sm"    id="marketRate"   ng-model="purchaseOrder.marketRate"/>  
+									</div>
+								</div> -->
+							</fieldset>
+						</div>
+					</div>
+				</div>
+				<!-- /row -->
+				<div class="form-actions">
+					<div class="row">
+						<div class="col-md-12">
+							<button class="btn btn-success"
+								ng-click="update(purchaseOrderForm,purchaseOrder)">
+								<i class="fa fa-save"></i> Update
+							</button>
+
+							<button class="btn btn-info" type="button" ng-click="reset()">
+								<i class="fa fa-undo"></i> Reset
+							</button>
+
+							<button class="btn btn-danger" ng-click="cancel()" type="button">
+								<i class="fa fa-close"></i> Cancel
+							</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+

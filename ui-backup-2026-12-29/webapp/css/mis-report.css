@@ -1,0 +1,483 @@
+/* ============================================================================
+   MIS Report — Finance > Reports > MIS Report (form F3855)
+
+   Moved out of webapp/views/reports/finance/misReport.jsp on 2026-10-09, where
+   it sat as an inline <style> block against the project rule, and extended for
+   the tabbed View screen (client requirement 1).
+
+   IMPORTANT: this file must stay registered in BOTH
+     - webapp/views/layout/styles.jsp   (what the running app loads)
+     - Gruntfile.js concat_css.dist     (what builds webapp/css/styles.css)
+   The two lists have drifted before; a stylesheet in only the Gruntfile never
+   loads.
+
+   The sheet colours below mirror the POI/iText constants in
+   MisReportServiceImpl so the screen and the exported workbook look the same:
+     month band   #1F497D  C_DARK_BLUE
+     section      #BDD7EE  C_LIGHT_BLUE
+     vessel band  #C6EFCE  C_LIGHT_GREEN  (was #00B050 before 2026-10-09)
+     total/gross  #C6EFCE  C_LIGHT_GREEN  (was #FFFF00 before 2026-10-09)
+     provision    #FFFF00  C_YELLOW       (sheets 7+, unchanged)
+   ========================================================================== */
+
+/* ---- filter panel -------------------------------------------------------- */
+.mis-panel {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+    padding: 24px 28px 18px;
+    margin-top: 10px;
+}
+
+.mis-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f497d;
+    border-bottom: 2px solid #1f497d;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.mis-btn-group {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.form-label-mis {
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.required-star { color: red; }
+
+.error-msg {
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* Date filters.
+   These are bootstrap datetimepickers bound to the wrapping div, the same
+   convention as the General Ledger screen — not native <input type="date">.
+   The model holds a plain DD/MM/YYYY string. */
+.mis-panel .input-group.date {
+    width: 100%;
+}
+
+.mis-panel .input-group.date .input-group-addon {
+    cursor: pointer;
+    background: #f2f5f9;
+    color: #1f497d;
+}
+
+/* ---- loading overlay ----------------------------------------------------- */
+.mis-loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, .35);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+}
+
+.mis-loading-overlay.show { display: flex; }
+
+.mis-loading-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px 48px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .18);
+}
+
+.mis-spinner {
+    border: 4px solid #e0e0e0;
+    border-top: 4px solid #1f497d;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    animation: misSpin .85s linear infinite;
+    margin: 0 auto 12px;
+}
+
+@keyframes misSpin { to { transform: rotate(360deg); } }
+
+.mis-loading-box p {
+    color: #1f497d;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ---- tab strip ----------------------------------------------------------- */
+.mis-tabs {
+    margin-top: 16px;
+}
+
+.mis-tabs > .nav-tabs > li > a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f497d;
+    padding: 8px 10px;
+}
+
+.mis-tabs > .nav-tabs > li.active > a,
+.mis-tabs > .nav-tabs > li.active > a:hover,
+.mis-tabs > .nav-tabs > li.active > a:focus {
+    background: #1f497d;
+    color: #fff;
+    border-color: #1f497d;
+}
+
+.mis-tab-body {
+    border: 1px solid #ddd;
+    border-top: 0;
+    background: #fff;
+    padding: 14px;
+    overflow-x: auto;
+}
+
+.mis-sheet-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f497d;
+    margin-bottom: 10px;
+}
+
+.mis-sheet-head small {
+    display: block;
+    font-weight: 400;
+    color: #777;
+}
+
+/* ---- sheet grid ---------------------------------------------------------- */
+.mis-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.mis-grid th {
+    background: #1f497d;
+    color: #fff;
+    font-weight: 700;
+    padding: 6px 8px;
+    border: 1px solid #c9c9c9;
+    white-space: nowrap;
+}
+
+.mis-grid td {
+    padding: 4px 8px;
+    border: 1px solid #e3e3e3;
+    vertical-align: middle;
+}
+
+/* number columns right-aligned, per project convention */
+.mis-grid td.num,
+.mis-grid th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.mis-grid td.neg { color: #c0392b; }
+
+/* row styles, keyed off the _style the service returns */
+.mis-grid tr.mis-month > td {
+    background: #1f497d;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+.mis-grid tr.mis-section > td {
+    background: #bdd7ee;
+    color: #1f497d;
+    font-weight: 700;
+}
+
+.mis-grid tr.mis-vessel > td {
+    background: #c6efce;
+    color: #375623;
+    font-weight: 700;
+}
+
+.mis-grid tr.mis-total > td,
+.mis-grid tr.mis-gross > td {
+    background: #c6efce;
+    color: #1f497d;
+    font-weight: 700;
+}
+
+.mis-grid tr.mis-provision > td {
+    background: #ffff00;
+    color: #000;
+    font-weight: 700;
+}
+
+.mis-grid tr.mis-note > td {
+    background: #fff;
+    color: #555;
+    font-style: italic;
+    border: 0;
+}
+
+/* ---- Vessel/Voyage list + statuses -------------------------------------- */
+.mis-vv-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f497d;
+    margin: 4px 0 10px;
+}
+
+.mis-vv-row.active > td { background: #eaf2fb !important; }
+.mis-vv-row { cursor: pointer; }
+
+.mis-status {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mis-status-completed {
+    background: #c6efce;
+    color: #1f6b33;
+}
+
+.mis-status-pending {
+    background: #ffe0b2;
+    color: #8a4b00;
+}
+
+.mis-status-na {
+    background: #e8eaed;
+    color: #6b7a8d;
+}
+
+.mis-status-note {
+    display: block;
+    font-size: 10px;
+    color: #888;
+    font-weight: 400;
+}
+
+.mis-all-done {
+    color: #1f6b33;
+    font-size: 14px;
+}
+
+.mis-empty {
+    padding: 18px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
+
+/* Centre-aligned columns (Port Calls). */
+.mis-grid th.ctr,
+.mis-grid td.ctr { text-align: center; }
+
+/* Synthesized caption row on sheets 4/5 (REVENUE / COST OF REVENUE).
+   Styled like a section but it is a label-only band — real 'section' rows on
+   sheets 1/2/3/6 carry amounts and must render every column. */
+.mis-grid tr.mis-group > td {
+    background: #bdd7ee;
+    color: #1f497d;
+    font-weight: 700;
+}
+
+/* Port rotation, revealed from the Port Calls cell. */
+.mis-rot-link {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #1f497d;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.mis-rot-link:hover { color: #0d2d52; }
+
+.mis-rot {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #44505f;
+    background: #eef4fb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+/* IMR cycle badge, beside the vessel name on the Vessel/Voyage list. */
+.mis-cycle {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 9px;
+    background: #e3ecf8;
+    color: #1f497d;
+    border: 1px solid #c3d6ee;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Third-party voyages folded into a cycle row. */
+.mis-combined {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    color: #6b7a8d;
+    font-style: italic;
+}
+
+/* ---- sheet 1 drill-down (2026-10-23) ------------------------------------
+   A vessel line under Revenue - Voyage / Less :Cost of Revenue opens a popup
+   listing that vessel's voyages. The sheet itself is unchanged — the voyages
+   are not inlined — so the screen still matches the exported workbook. */
+.mis-grid tr.mis-drill { cursor: pointer; }
+
+.mis-grid tr.mis-drill:hover > td {
+    background: #eaf2fb;
+}
+
+/* the little chevron that marks a drillable line */
+.mis-grid tr.mis-drill > td:nth-child(2)::after {
+    content: '\203A';
+    margin-left: 7px;
+    color: #1f497d;
+    font-weight: 700;
+}
+
+.mis-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, .40);
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.mis-modal {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, .28);
+    width: 560px;
+    max-width: 100%;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mis-modal-head {
+    position: relative;
+    padding: 12px 38px 10px 16px;
+    border-bottom: 2px solid #1f497d;
+}
+
+.mis-modal-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f497d;
+}
+
+.mis-modal-sub {
+    display: block;
+    font-size: 11px;
+    color: #777;
+    margin-top: 2px;
+}
+
+.mis-modal-x {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 22px;
+    line-height: 1;
+    color: #888;
+    text-decoration: none;
+}
+
+.mis-modal-x:hover { color: #c0392b; text-decoration: none; }
+
+.mis-modal-body {
+    padding: 12px 16px 16px;
+    overflow: auto;
+}
+
+/* First line of each voyage when tab 7 reports a whole IMR cycle (2026-10-23).
+   The rows stay one flat list so the columns line up and the totals read
+   straight down; this just rules off where one voyage ends and the next
+   begins. */
+.mis-grid tr.mis-voy-start > td {
+    border-top: 2px solid #1f497d;
+}
+
+/* Per-voyage serial, beside the running one, when tab 7 reports a cycle. Muted
+   so the overall Sl.No stays the primary number. */
+.mis-grid td.mis-sl-voy {
+    color: #6b7a8d;
+    font-size: 11px;
+}
+
+/* The BL list is eight columns and can run to a few hundred rows. */
+.mis-modal-wide { width: 880px; }
+
+.mis-only-pending {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f497d;
+    margin: 0 0 8px;
+    cursor: pointer;
+}
+
+.mis-only-pending input { margin-right: 5px; vertical-align: middle; }
+
+/* Tab 7 reports the whole voyage regardless of the date filter; this note says
+   so, because sheet 1 is bounded by that filter and the two figures otherwise
+   look like they disagree. */
+.mis-sheet-head small.mis-scope-note {
+    color: #8a4b00;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* Voucher link on tab 7. Same idea as .vp-doclink on the main Voyage
+   Profitability Report, but defined here rather than inline in the JSP, per the
+   project rule about stylesheets. */
+.mis-doclink {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #4a4ab7;
+    font-weight: 600;
+}
+
+.mis-doclink:hover,
+.mis-doclink:focus {
+    color: #33338f;
+    text-decoration: underline;
+}
+
+.mis-doclink i {
+    font-size: 11px;
+    opacity: .75;
+}

@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.3.final using JasperReports Library version 6.0.3  -->
+<!-- 2015-04-22T20:54:36 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TB2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" uuid="45293f7d-d4a2-4fc5-9993-15b9c34378ad">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Dataset 2" uuid="fedda8fe-9f68-48de-a890-2afc7441be04">
+		<queryString language="SQL">
+			<![CDATA[SELECT SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE, SUB_GROUP_ACCT_MASTER.SUB_GROUP_ACCT_NAME, GROUP_HEAD_MASTER.GROUP_HEAD_NAME, VIEW_TRIAL_BALANCE.DEBIT, VIEW_TRIAL_BALANCE.CREDIT, VIEW_TRIAL_BALANCE.SUB_GROUP, VIEW_TRIAL_BALANCE.ACCOUNT_CODE, VIEW_TRIAL_BALANCE.LEDGER_DATE, GROUP_HEAD_MASTER.GROUP_HEAD_CODE, VIEW_ACCT_MASTER_SUB_GROUP.EMP_NAME, VIEW_TRIAL_BALANCE.COMPANY_ID
+ FROM   ((GROUP_HEAD_MASTER GROUP_HEAD_MASTER
+INNER JOIN SUB_GROUP_ACCT_MASTER SUB_GROUP_ACCT_MASTER ON GROUP_HEAD_MASTER.GROUP_HEAD_CODE=SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE) RIGHT OUTER JOIN VIEW_TMP_TRIALBALANCE VIEW_TRIAL_BALANCE ON SUB_GROUP_ACCT_MASTER.SUB_GROUP_ACCT_CODE=VIEW_TRIAL_BALANCE.SUB_GROUP) LEFT OUTER JOIN VIEW_ACCT_MASTER_SUB_GROUP VIEW_ACCT_MASTER_SUB_GROUP ON (VIEW_TRIAL_BALANCE.ACCOUNT_CODE=VIEW_ACCT_MASTER_SUB_GROUP.ACCT_HEAD_CODE) AND (VIEW_TRIAL_BALANCE.SUB_GROUP=VIEW_ACCT_MASTER_SUB_GROUP.SUB_GROUP_ACCT_CODE)  WHERE  ("VIEW_TRIAL_BALANCE"."LEDGER_DATE">=TO_DATE ('01-01-2015 00:00:00', 'DD-MM-YYYY HH24:MI:SS') AND "VIEW_TRIAL_BALANCE"."LEDGER_DATE"<TO_DATE ('01-02-2015 00:00:00', 'DD-MM-YYYY HH24:MI:SS')) and company_id='C0001' and SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE in('A03','A04')
+ ORDER BY SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE, VIEW_TRIAL_BALANCE.SUB_GROUP, VIEW_TRIAL_BALANCE.ACCOUNT_CODE]]>
+		</queryString>
+		<field name="GROUP_HEAD_CODE" class="java.lang.String"/>
+		<field name="SUB_GROUP_ACCT_NAME" class="java.lang.String"/>
+		<field name="GROUP_HEAD_NAME" class="java.lang.String"/>
+		<field name="DEBIT" class="java.math.BigDecimal"/>
+		<field name="CREDIT" class="java.math.BigDecimal"/>
+		<field name="SUB_GROUP" class="java.lang.String"/>
+		<field name="ACCOUNT_CODE" class="java.lang.String"/>
+		<field name="LEDGER_DATE" class="java.sql.Timestamp"/>
+		<field name="EMP_NAME" class="java.lang.String"/>
+		<field name="COMPANY_ID" class="java.lang.String"/>
+		<variable name="accHeadDebit" class="java.lang.Double" resetType="Group" resetGroup="ACCOUNT_CODE" calculation="Sum">
+			<variableExpression><![CDATA[$F{DEBIT}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="subgroupDebit" class="java.lang.Double" resetType="Group" resetGroup="SUB_GROUP" calculation="Sum">
+			<variableExpression><![CDATA[$F{DEBIT}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="groupDebit" class="java.lang.Double" resetType="Group" resetGroup="GROUP_HEAD_CODE" calculation="Sum">
+			<variableExpression><![CDATA[$F{DEBIT}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="groupCredit" class="java.lang.Double" resetType="Group" resetGroup="GROUP_HEAD_CODE" calculation="Sum">
+			<variableExpression><![CDATA[$F{CREDIT}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="subgroupCredit" class="java.lang.Double" resetType="Group" resetGroup="SUB_GROUP" calculation="Sum">
+			<variableExpression><![CDATA[$F{CREDIT}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="accHeadCredit" class="java.lang.Double" resetType="Group" resetGroup="ACCOUNT_CODE" calculation="Sum">
+			<variableExpression><![CDATA[$F{CREDIT}]]></variableExpression>
+		</variable>
+		<variable name="groupBalance" class="java.lang.Double" resetType="Group" resetGroup="ACCOUNT_CODE">
+			<variableExpression><![CDATA[new Double($V{groupDebit}.doubleValue() -$V{groupCredit}.doubleValue() )]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="subgroupBalance" class="java.lang.Double" resetType="Group" resetGroup="SUB_GROUP">
+			<variableExpression><![CDATA[new Double($V{subgroupDebit}.doubleValue() -$V{subgroupCredit}.doubleValue() )]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="accHeadBalance" class="java.lang.Double" resetType="Group" resetGroup="ACCOUNT_CODE">
+			<variableExpression><![CDATA[new Double($V{accHeadDebit}.doubleValue() -$V{accHeadCredit}.doubleValue() )]]></variableExpression>
+		</variable>
+		<variable name="variable1" class="java.lang.Double" resetType="Group" resetGroup="ACCOUNT_CODE" calculation="Sum">
+			<variableExpression><![CDATA[$F{DEBIT}]]></variableExpression>
+		</variable>
+		<group name="GROUP_HEAD_CODE">
+			<groupExpression><![CDATA[$F{GROUP_HEAD_CODE}]]></groupExpression>
+		</group>
+		<group name="SUB_GROUP">
+			<groupExpression><![CDATA[$F{SUB_GROUP}]]></groupExpression>
+		</group>
+		<group name="ACCOUNT_CODE">
+			<groupExpression><![CDATA[$F{ACCOUNT_CODE}]]></groupExpression>
+		</group>
+	</subDataset>
+	<parameter name="fromDate" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="toDate" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select 1 from dual]]>
+	</queryString>
+	<field name="1" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="62" y="10" width="84" height="20" uuid="c486372a-32eb-4b6c-937d-4d62ef60e0e4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Trial Balance]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="166" y="10" width="66" height="20" uuid="f3f05022-0886-46f6-9b38-8da9858606fe"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fromDate}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="260" y="10" width="67" height="20" uuid="5b98ffcf-c08c-4024-b342-014b83e6ecf3"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{toDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="234" y="10" width="20" height="20" uuid="32e5509a-d0b1-4a50-815a-a243bd37ce7a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[to]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="101" splitType="Stretch">
+			<componentElement>
+				<reportElement key="table 3" style="table 3" x="0" y="0" width="555" height="98" uuid="04400339-1880-4926-9cb5-b0c4a496d7b0"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset 2" uuid="c6cca8e6-7f3c-4ddc-add1-49ce82acc9de">
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="95" uuid="31419d48-0d00-49fc-bfad-335fd3774f6a">
+						<jr:groupHeader groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField>
+									<reportElement x="5" y="0" width="90" height="30" uuid="e8f63727-66fc-4c49-a33a-48fe862f1fda">
+										<propertyExpression name="net.sf.jasperreports.export.html.class"><![CDATA["groupHeadClass"+$F{GROUP_HEAD_CODE}]]></propertyExpression>
+										<propertyExpression name="net.sf.jasperreports.export.html.id"><![CDATA["groupHeadId"+$F{GROUP_HEAD_CODE}+$V{GROUP_HEAD_CODE_COUNT}]]></propertyExpression>
+									</reportElement>
+									<textElement verticalAlignment="Middle" markup="html">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{GROUP_HEAD_CODE}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField>
+									<reportElement x="5" y="0" width="90" height="30" uuid="e69641c2-073c-453b-a1ca-59e8f07f5c0a">
+										<propertyExpression name="net.sf.jasperreports.export.html.class"><![CDATA["subGroupHeadClass"+$F{SUB_GROUP}]]></propertyExpression>
+										<propertyExpression name="net.sf.jasperreports.export.html.id"><![CDATA["subGroupHeadId"+$F{SUB_GROUP}+$V{SUB_GROUP_COUNT}]]></propertyExpression>
+									</reportElement>
+									<textElement verticalAlignment="Middle" markup="html">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{SUB_GROUP}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="ACCOUNT_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField hyperlinkType="LocalAnchor">
+									<reportElement x="5" y="0" width="90" height="30" uuid="c8b4cb72-758c-443b-97bc-0665b025675a">
+										<propertyExpression name="net.sf.jasperreports.export.html.class"><![CDATA["accHeadClass"+$F{ACCOUNT_CODE}]]></propertyExpression>
+										<propertyExpression name="net.sf.jasperreports.export.html.id"><![CDATA["accHeadId"+$F{ACCOUNT_CODE}+$V{SUB_GROUP_COUNT}]]></propertyExpression>
+									</reportElement>
+									<textElement verticalAlignment="Middle" markup="html">
+										<font size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ACCOUNT_CODE}]]></textFieldExpression>
+									<anchorNameExpression><![CDATA[$F{ACCOUNT_CODE}]]></anchorNameExpression>
+									<hyperlinkAnchorExpression><![CDATA["onclick:view('"+$F{ACCOUNT_CODE}+"')"]]></hyperlinkAnchorExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupFooter groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupFooter>
+						<jr:groupFooter groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupFooter>
+						<jr:columnHeader style="table 3_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="95" height="30" uuid="cbabd4f0-c3a9-4384-962e-a4e65fd5a573"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Ctrl.Account]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table 3_CH" height="30" rowSpan="1"/>
+						<jr:detailCell style="table 3_TD" height="36" rowSpan="1">
+							<textField isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="95" height="36" uuid="2b6fdee3-d4f8-4ab4-97b6-d1bd61225c0d">
+									<propertyExpression name="net.sf.jasperreports.export.html.id"><![CDATA["accountClass"+$F{ACCOUNT_CODE}+$V{ACCOUNT_CODE_COUNT}]]></propertyExpression>
+									<propertyExpression name="net.sf.jasperreports.export.html.class"><![CDATA["accountClass"+$F{ACCOUNT_CODE}]]></propertyExpression>
+								</reportElement>
+								<textElement markup="html"/>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="191" uuid="03d33f1d-2e85-4265-a9c7-fa21e9453786">
+						<jr:groupHeader groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField>
+									<reportElement x="5" y="0" width="180" height="30" uuid="033827f5-404c-4251-b018-9f06d465b94d"/>
+									<textElement verticalAlignment="Middle">
+										<font size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{GROUP_HEAD_NAME}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField>
+									<reportElement x="5" y="0" width="180" height="30" uuid="dabc7c35-852f-4b0a-aa5c-ec85dc8148a6"/>
+									<textElement verticalAlignment="Middle">
+										<font size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{SUB_GROUP_ACCT_NAME}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="ACCOUNT_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField>
+									<reportElement x="5" y="0" width="180" height="30" uuid="cd872c54-be28-4fb4-8ce5-5523fac278c0"/>
+									<textElement verticalAlignment="Middle">
+										<font size="12" isBold="false"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{EMP_NAME}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupFooter groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="5" y="0" width="180" height="30" uuid="f25db70b-7dbd-4293-b729-4a0ba3775e0a"/>
+									<textElement verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Category's Total]]></text>
+								</staticText>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:groupFooter groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<staticText>
+									<reportElement x="5" y="0" width="180" height="30" uuid="a2f361d1-68bb-48fa-819d-cfdf105e1ca3"/>
+									<textElement verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Group Account's Total]]></text>
+								</staticText>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:columnHeader style="table 3_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="191" height="30" uuid="6c5eedcf-df37-4cdd-af51-c57e23f576b1"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Description]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table 3_CH" height="30" rowSpan="1"/>
+						<jr:detailCell style="table 3_TD" height="36" rowSpan="1"/>
+					</jr:column>
+					<jr:column width="85" uuid="efd09116-4112-418d-b8ab-106341535ed5">
+						<jr:groupHeader groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="ACCOUNT_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField evaluationTime="Group" evaluationGroup="ACCOUNT_CODE" pattern="#,##0.00">
+									<reportElement x="0" y="0" width="79" height="30" uuid="c682dfd0-6b0c-4f3a-8443-fb860376e582"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="false"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{accHeadDebit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupFooter groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="81" height="30" uuid="4feb77bc-a6c6-4ed6-b811-4ecf658378c8"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{groupDebit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:groupFooter groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="81" height="30" uuid="17d9f696-3782-4a1b-a718-5e5a25d92de9"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{subgroupDebit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:columnHeader style="table 3_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="4" y="0" width="81" height="30" uuid="622b00ab-ac93-471f-ba0f-a57b4c036c79"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Debit(USD)]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table 3_CH" height="30" rowSpan="1"/>
+						<jr:detailCell style="table 3_TD" height="36" rowSpan="1">
+							<textField pattern="#,##0.00;(-#,##0.00)" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="81" height="35" printWhenGroupChanges="ACCOUNT_CODE" uuid="ccc52c27-8628-4bc4-976e-cc2a164cf9a8"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{DEBIT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="87" uuid="efb80c2f-24fd-47bd-aff2-0d25bba66f2a">
+						<jr:groupHeader groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="ACCOUNT_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField evaluationTime="Group" evaluationGroup="ACCOUNT_CODE">
+									<reportElement x="0" y="0" width="83" height="30" uuid="7c45b5e8-033e-4e51-bb69-ccc509c68183"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{accHeadCredit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupFooter groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="83" height="30" uuid="0b85a635-46cc-438c-b6a7-24c1dabf1132"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{groupCredit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:groupFooter groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="83" height="30" uuid="9d680cd0-50fd-4146-b341-0282cdce6a77"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{subgroupCredit}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:columnHeader style="table 3_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="87" height="30" uuid="27c36d9a-0062-4cb9-9ee0-93fc0c7fec16"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Credit(USD)]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table 3_CH" height="30" rowSpan="1"/>
+						<jr:detailCell style="table 3_TD" height="36" rowSpan="1">
+							<textField pattern="#,##0.00;(-#,##0.00)">
+								<reportElement x="0" y="0" width="83" height="35" uuid="666c271f-dc74-47b3-a82b-35361befb1e1"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{CREDIT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="101" uuid="5ba93904-bc61-4bcb-bd49-62329f940411">
+						<jr:groupHeader groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1"/>
+						</jr:groupHeader>
+						<jr:groupHeader groupName="ACCOUNT_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField evaluationTime="Group" evaluationGroup="ACCOUNT_CODE">
+									<reportElement x="0" y="0" width="80" height="30" uuid="c66bcfce-615b-4671-a8bc-061664b61045"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{accHeadBalance}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:groupFooter groupName="GROUP_HEAD_CODE">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="80" height="30" uuid="3d4c8ee2-00e6-47c4-8bd0-d7d5c8446172"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{groupBalance}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:groupFooter groupName="SUB_GROUP">
+							<jr:cell style="table 3_TH" height="30" rowSpan="1">
+								<textField pattern="#,##0.00;(-#,##0.00)">
+									<reportElement x="0" y="0" width="80" height="30" uuid="10deeedd-7221-4e2b-98a0-7188555bf5c2"/>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font size="12" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{subgroupBalance}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupFooter>
+						<jr:columnHeader style="table 3_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="101" height="30" uuid="1e646622-c3da-4f32-b411-ba512aebe3e2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="12" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Balance(USD)]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table 3_CH" height="30" rowSpan="1"/>
+						<jr:detailCell style="table 3_TD" height="36" rowSpan="1">
+							<textField pattern="#,##0.00;(-#,##0.00)">
+								<reportElement x="0" y="0" width="80" height="36" uuid="dda86128-ce3c-4f82-8727-32bccc2bc8bb"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font size="12"/>
+								</textElement>
+								<textFieldExpression><![CDATA[new Double($F{DEBIT}.doubleValue() -$F{CREDIT}.doubleValue() )]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement x="203" y="5" width="72" height="20" uuid="4f756d41-9cb8-424f-84e4-6e7f2094f434"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="283" y="5" width="32" height="20" uuid="c2b635d9-820b-4971-a5ea-e38fbab455a5"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

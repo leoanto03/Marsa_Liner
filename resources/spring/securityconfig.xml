@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<b:beans xmlns:b="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.springframework.org/schema/security"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+	http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security.xsd">
+	<http pattern="/js/**" security="none"></http>
+	<http pattern="/css/**" security="none"></http>
+	<http pattern="/img/**" security="none"></http>
+	<http pattern="/fonts/**" security="none"></http>
+	<http pattern="/feederhelpvideos/**" security="none"></http>
+	<http disable-url-rewriting="false">
+		<headers disabled="true" />
+		<csrf disabled="true" />
+		<anonymous enabled="true" />
+		<intercept-url pattern="/app/safeenmlomap/**" access="permitAll" /> 
+		<intercept-url pattern="/anonymous*" access="isAnonymous()" />
+		<intercept-url pattern="/login" access="permitAll" />
+		<intercept-url pattern="/resetpwd/**" access="permitAll" />
+		<!-- customerlogin -->
+		<intercept-url pattern="/customerlogin" access="permitAll" />
+		<intercept-url pattern="/logout" access="permitAll" />
+		<intercept-url pattern="/logout1" access="permitAll" />
+		<intercept-url pattern="/bunkerRequest/approveBunkerMail"
+			access="permitAll" />
+		<intercept-url pattern="/bunkerFeedback/**" access="permitAll" />
+			
+		<intercept-url pattern="/app/Quotation/**" access="permitAll" />
+		<intercept-url pattern="/submitMasterFeedback/**" access="permitAll" />
+		<intercept-url pattern="/feeder/mobileApp/**" access="permitAll" />
+				<intercept-url pattern="/app/purchaseinvoice/**" access="permitAll" />
+		
+		<intercept-url pattern="/profileimg/**" access="permitAll" />
+		<!-- <Plan Voyage User Rights> -->
+		<intercept-url pattern="/voyage/planVoyage/savePlanVoyage"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/savePlanVoyageCostal"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/saveVoyagePriority"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/editVoyagePriority"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/sendMail"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/sendMailForSeqChanges"
+			access="hasAnyRole('F0107_A','F0107_M')" />
+		<intercept-url pattern="/voyage/planVoyage/deletePlanVoyage"
+			access="hasRole('F0107_D')" />
+		<!-- saveVoyageCreation belongs to Voyage Creation-Accounts (F3487),
+			which is hosted on this controller -->
+		<intercept-url pattern="/voyage/planVoyage/saveVoyageCreation"
+			access="hasRole('F3487_A')" />
+		<!-- Remaining URLs are read-only lookups, shared with Third Party Voyage,
+			Swap Master, Cons Cycle Costs and Voyage Creation - logged-in users only -->
+		<intercept-url pattern="/voyage/planVoyage/**" access="hasRole('USER')" />
+		<!-- <Plan Voyage User Rights end> -->
+				<intercept-url pattern="/app/commonUtility/**" access="permitAll" />
+		
+		<intercept-url pattern="/app/dangerousGoods/approve"
+			access="permitAll" />
+			<intercept-url pattern="/app/dangerousGoods/reject"
+			access="permitAll" />
+		<intercept-url pattern="/app/empmaster/getCompany"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/empmaster/getDepartment"
+			access="permitAll" />
+			<intercept-url pattern="/app/empmaster/getDesignation"
+			access="permitAll" />
+			<intercept-url pattern="/app/userwiseSector/getPort"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/agent/approveLevel1"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/agent/rejectLevel1"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/invoice/costalservice/**" access="permitAll" />
+			<intercept-url pattern="/app/invoice/getcostalCustomer/**" access="permitAll" />
+						<intercept-url pattern="/app/accounthead/**" access="permitAll" />
+			
+			
+				<intercept-url pattern="/app/agent/approveLevel2"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/agent/rejectLevel2"
+			access="permitAll" />
+			
+			<intercept-url pattern="/app/balanceSheet/generateconsolBS"
+			access="permitAll" />
+			<intercept-url pattern="/app/tariffs/list"
+			access="permitAll" />
+			<intercept-url pattern="/app/distance/getPort"
+			access="permitAll" />
+			<intercept-url pattern="/app/dangerousGoods/updatecloseTktDG"
+			access="permitAll" />
+			<intercept-url pattern="/app/dangerousGoods/updateopenTktDG"
+			access="permitAll" />
+			<intercept-url pattern="/app/dangerousGoods/deleteTktDG"
+			access="permitAll" />
+			<intercept-url pattern="/app/dangerousGoods/openTktDG/**" access="permitAll" />
+            <intercept-url pattern="/app/dangerousGoods/closeTktDG/**" access="permitAll" />
+            
+            <intercept-url pattern="/app/safeenInvoice/syncList/**" access="permitAll" />
+            
+             <intercept-url pattern="/app/gfsIntegration/safeenCountryMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenVoyageSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenActivityMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenPortMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenDistanceMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenSectorMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenSectorPortMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenVesselMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenCompanyMasterSync/**" access="permitAll" />
+             <intercept-url pattern="/app/gfsIntegration/safeenVendorMasterSync/**" access="permitAll" />
+            
+            <intercept-url pattern="/app/bunkerplats/uploadpdffile/**" access="permitAll" />
+            
+            <intercept-url pattern="/app/dangerousGoods/changeStatus/**" access="permitAll" />
+            
+            <intercept-url pattern="/app/vendorPortMapping/downloadFile/**" access="permitAll" />
+		    <intercept-url pattern="/fileRVCPath/**" access="permitAll" />
+
+            		
+		<!-- Tariff Update Request Mail Approval Rights -->
+		<intercept-url pattern="/app/tariffticketmailapproval/approveRequest" access="hasRole('F3816_AU')" />
+		<intercept-url pattern="/views/finance/controlscreen/tariffticket/tariffUpdateMailApproval" access="hasRole('F3816_AU')" />
+            
+            <!--  Bunker page  -->
+		
+		<intercept-url pattern="/bunkerPortAlert/bunkerAcknowledge/**"
+			access="permitAll" />
+		<intercept-url pattern="/views/master/bunkerAlert/bunkerAcknowledgeView"
+			access="permintAll" />
+            
+
+		<intercept-url pattern="/forgotpwd" access="permitAll" />
+		<intercept-url pattern="/resetLink" access="permitAll" />
+		<intercept-url pattern="/loginRedirect" access="permitAll" />
+		<intercept-url pattern="/resetpwd/***" access="permitAll" />
+		<intercept-url pattern="/pswdUpdate" access="permitAll" />
+		
+		
+		<!-- Tds Nature user rights -->
+		<intercept-url pattern="/app/tdsnature/list" access="hasRole('F0248_V')" />
+		<intercept-url pattern="/app/tdsnature/save" access="hasRole('F0248_A')" />
+		<intercept-url pattern="/views/finance/tax/tds/TdsNatureAdd"
+			access="hasRole('F0248_A')" />
+		<!-- Tds Nature user rights end -->
+
+		<!-- Vendor Nature user rights -->
+		<intercept-url pattern="/app/vendornature/list" access="hasRole('F0250_V')" />
+		<intercept-url pattern="/app/vendornature/save" access="hasRole('F0250_A')" />
+		<intercept-url pattern="/views/finance/tax/tds/VendorNatureAdd"
+			access="hasRole('F0250_A')" />
+		<!-- Vendor Natureuser rights end -->
+
+		<!-- Tds Tax user rights -->
+		<intercept-url pattern="/app/tdstax/list" access="hasRole('F0251_V')" />
+		<intercept-url pattern="/app/tdstax/save" access="hasRole('F0251_A')" />
+		<intercept-url pattern="/views/finance/tax/tds/TdsTaxAdd"
+			access="hasRole('F0251_A')" />
+		<!-- Tds Tax user rights end -->
+
+		<!-- Freight Tax user rights -->
+		<intercept-url pattern="/app/freighttax/list" access="hasRole('F0262_V')" />
+		<intercept-url pattern="/app/freighttax/save" access="hasRole('F0262_A')" />
+		<intercept-url pattern="/views/finance/tax/vesselreturn/FreightTaxAdd"
+			access="hasRole('F0262_A')" />
+		<!-- Freight Tax user rights end -->
+
+
+		<!-- Spca Report user rights -->
+		<intercept-url pattern="/app/vesselinformation/list"
+			access="hasRole('F0228_V')" />
+		<!-- Spca Report rights end -->
+
+		<!-- Vessel Information user rights -->
+		<intercept-url pattern="/app/vesselinformation/list"
+			access="hasRole('F0216_V')" />
+		<intercept-url pattern="/app/vesselinformation/save"
+			access="hasRole('F0216_A')" />
+		<intercept-url pattern="/views/commercial/spca/vesselInformationAdd"
+			access="hasRole('F0216_A')" />
+		<!-- Vessel Information rights end -->
+
+		<!-- Captain Msg user rights -->
+		<intercept-url pattern="/app/captainmessage/list"
+			access="hasRole('F0131_V')" />
+		<!-- Captain Msg rights end -->
+
+		<!-- Disbursement account user rights -->
+		<intercept-url pattern="/app/disbursementaccounting/list"
+			access="hasRole('F0170_V')" />
+		<intercept-url pattern="/app/disbursementaccounting/save"
+			access="hasRole('F0170_A')" />
+		<intercept-url
+			pattern="/views/finance/transaction/accountpayables/disbursementAccountingAdd"
+			access="hasRole('F0170_A')" />
+		<!-- Disbursement account user rights end -->
+
+		<!-- Mgrated LPO user rights -->
+		<intercept-url pattern="/app/migratedlpo/list" access="hasRole('F0193_V')" />
+		<intercept-url pattern="/views/danaos/migratedlpoList/migratedlpoList"
+			access="hasRole('F0193_V')" />
+		<!-- Migrated LPO rights end -->
+		<!-- Mgrated PIN user rights -->
+		<intercept-url pattern="/app/migratedlpo/list" access="hasRole('F0194_V')" />
+		<intercept-url pattern="/views/danaos/migratedDanaosPurchaseInvoice"
+			access="hasRole('F0194_V')" />
+		<!-- Migrated PIN rights end -->
+		<!-- Danaos LPO user rights -->
+		<intercept-url pattern="/app/lpo/list" access="hasRole('F0208_V')" />
+		<intercept-url pattern="/views/danaos/lpo/lpoList"
+			access="hasRole('F0208_V')" />
+		<!-- Danaos LPO rights end -->
+		<!-- Danaos PIN user rights -->
+		<intercept-url pattern="/app/purchase/list" access="hasRole('F0209_V')" />
+		<intercept-url pattern="/views/danaos/purchaseinvoice/purchaseList"
+			access="hasRole('F0209_V')" />
+		<!-- Danaos PIN rights end -->
+		<!-- Danaos to simatech migrateion user rights -->
+		<intercept-url pattern="/app/danaostosimamigration/lpolist"
+			access="hasRole('F0195_V')" />
+		<intercept-url
+			pattern="/views/danaos/danaostosimamigration/danaosToSimaMigrationList"
+			access="hasRole('F0195_V')" />
+		<!-- Danaos to simatech migrateion rights end -->
+		<!-- Budget Allocation user rights -->
+		<intercept-url pattern="/app/budgetallocation/list"
+			access="hasRole('F0238_V')" />
+		<intercept-url pattern="/views/danaos/budgetAllocation"
+			access="hasRole('F0238_V')" />
+		<!-- Budget Allocation rights end -->
+		<!-- Budget Actuals user rights -->
+		<intercept-url pattern="/app/budgetactuals/list" access="hasRole('F0239_V')" />
+		<intercept-url pattern="/views/danaos/budgetActualsList"
+			access="hasRole('F0239_V')" />
+		<!-- Danaos Crew rights end -->
+		<!-- Budget Actuals user rights -->
+		<intercept-url pattern="/app/danaoscrew/allocationList"
+			access="hasRole('F0217_V')" />
+		<intercept-url pattern="/views/danaos/crewsAllocation"
+			access="hasRole('F0217_V')" />
+		<intercept-url pattern="/app/danaoscrew/allotmentList"
+			access="hasRole('F0231_V')" />
+		<intercept-url pattern="/views/danaos/crewAllotment"
+			access="hasRole('F0231_V')" />
+		<intercept-url pattern="/app/danaoscrew/remittanceList"
+			access="hasRole('F0232_V')" />
+		<intercept-url pattern="/views/danaos/crewRemittance"
+			access="hasRole('F0232_V')" />
+		<!-- Danaos Crew rights end -->
+
+		<!-- Sima to Danaos Mapping user rights -->
+		<intercept-url pattern="/app/danaos/listSupplierMapping"
+			access="hasRole('F0218_V')" />
+		<intercept-url pattern="/app/danaos/listAccMapping"
+			access="hasRole('F0218_V')" />
+		<intercept-url pattern="/app/danaos/addAccMapping"
+			access="hasRole('F0218_A')" />
+		<intercept-url pattern="/app/danaos/addSupplierMapping"
+			access="hasRole('F0218_A')" />
+		<!-- Sima to Danaos Mapping user rights -->
+		<!-- User Rights By Url -->
+
+		<intercept-url pattern="/app/vesselMaster/add" access="hasRole('F0046_V')" />
+		<intercept-url pattern="/views/master/vessel/vesselMasterPage"
+			access="hasRole('F0046_V')" />
+		<intercept-url pattern="/app/vesselMaster/add" access="hasRole('F0046_A')" />
+		<intercept-url pattern="/views/master/vessel/vesselMasterDetails"
+			access="hasRole('F0046_A')" />
+		<intercept-url pattern="/app/vesselMaster/edit" access="hasRole('F0046_M')" />
+		<intercept-url pattern="/views/master/vessel/vesselMasterDetails"
+			access="hasRole('F0046_M')" />
+
+		<intercept-url pattern="/app/portMaster/add" access="hasRole('F0039_A')" />
+		<intercept-url pattern="/app/portMaster/list" access="hasRole('F0039_V')" />
+
+		<intercept-url pattern="/app/department/add" access="hasRole('F0059_A')" />
+		<intercept-url pattern="/app/department/list" access="hasRole('F0059_V')" />
+
+
+		<intercept-url pattern="/app/designation/add" access="hasRole('F0060_A')" />
+		<intercept-url pattern="/app/designation/list" access="hasRole('F0060_V')" />
+
+
+		<intercept-url pattern="/app/serviceMaster/add" access="hasRole('F0043_A')" />
+		<intercept-url pattern="/app/serviceMaster/list" access="hasRole('F0043_V')" />
+
+
+		<intercept-url pattern="/portagency/request/add" access="hasRole('F0040_A')" />
+		<intercept-url pattern="/portagency/request/list"
+			access="hasRole('F0040_V')" />
+
+		<intercept-url pattern="/app/customer/add" access="hasRole('F0200_A')" />
+		<intercept-url pattern="/app/customer/list" access="hasRole('F0200_V')" />
+
+
+		<intercept-url pattern="/booking/request/add" access="hasRole('F0140_A')" />
+		<intercept-url pattern="/booking/request/list" access="hasRole('F0140_V')" />
+
+		<intercept-url pattern="/app/surcharge/add" access="hasRole('F0037_A')" />
+		<intercept-url pattern="/app/surcharge/list" access="hasRole('F0037_V')" />
+
+		<intercept-url pattern="/app/userwiseSector/add" access="hasRole('F0042_A')" />
+		<intercept-url pattern="/app/userwiseSector//viewlist"
+			access="hasRole('F0042_V')" />
+
+		<!-- Exchange Rate Starts -->
+
+		<intercept-url pattern="/app/controlscreen/exchangeRateList"
+			access="hasRole('F0008_v')" />
+		<intercept-url
+			pattern="/app/controlscreen/exchangeRateList/controlscreen/exchangeRateAdd"
+			access="hasRole('F0008_A')" />
+
+		<!-- Exchange Rate Ends -->
+
+		<intercept-url pattern="/app/agencyTariff/list" access="hasRole('F0201_V')" />
+		<intercept-url pattern="/app/agencyTariff/add" access="hasRole('F0201_A')" />
+
+		<!-- company details rights -->
+		<intercept-url pattern="/app/companydetails/add" access="hasRole('F0030_A')" />
+		<intercept-url pattern="/app/companydetails/list"
+			access="hasRole('F0030_V')" />
+		<!-- company details rights end -->
+
+		<!-- customer group rights -->
+		<intercept-url pattern="/app/customergroup/add" access="hasRole('F0207_A')" />
+		<intercept-url pattern="/app/customergroup/list" access="hasRole('F0207_V')" />
+		<!-- customer group rights end -->
+
+		<!-- Asset Master rights -->
+		<intercept-url pattern="/app/assetmaster/add" access="hasRole('F0006_A')" />
+		<intercept-url pattern="/app/assetmaster/list" access="hasRole('F0006_V')" />
+		<!-- Asset Master rights end -->
+
+		<!-- Average Rate Master rights -->
+		<intercept-url pattern="/app/averagerate/add" access="hasRole('F0187_A')" />
+		<intercept-url pattern="/app/averagerate/list" access="hasRole('F0187_V')" />
+		<!--Average Rate Master rights end -->
+
+
+		<intercept-url pattern="/app/accounthead/add" access="hasRole('F0004_A')" />
+		<intercept-url pattern="/app/accounthead/list" access="hasRole('F0004_V')" />
+
+		<intercept-url pattern="/app/subgroupacct/add" access="hasRole('F0161_A')" />
+		<intercept-url pattern="/app/subgroupacct/list" access="hasRole('F0161_V')" />
+
+
+		<!-- Container PHC Rates rights -->
+		<intercept-url pattern="/app/containerphcrates/add"
+			access="hasRole('F0051_A')" />
+		<intercept-url pattern="/app/containerphcrates/list"
+			access="hasRole('F0051_V')" />
+		<!--Container PHC Rates rights end -->
+
+		<!-- Credit Note rights -->
+		<!-- <intercept-url pattern="/app/creditNote/save" access="hasRole('F0166_A')" 
+			/> <intercept-url pattern="/app/creditNote/cnlist" access="hasRole('F0166_V')" 
+			/> -->
+
+		<!-- Account Closing rights -->
+		<intercept-url pattern="/accountingYearClose/save"
+			access="hasRole('F0005_A')" />
+		<intercept-url pattern="/app/purchaseinvoice/getCompanyList"
+			access="hasRole('F0005_V')" />
+
+
+		<!-- Closing Account rights -->
+		<intercept-url pattern="/closingAccount/save" access="hasRole('F0254_A')" />
+		<intercept-url pattern="/closingAccount/list" access="hasRole('F0254_V')" />
+
+		<!-- General Invoice -->
+		<intercept-url pattern="/app/generalinvoice/list"
+			access="hasRole('F0191_V')" />
+		<intercept-url pattern="/app/generalinvoice/save"
+			access="hasRole('F0191_A')" />
+
+
+		<!-- Debit Note rights -->
+		<intercept-url pattern="/app/debitnote/save" access="hasRole('F0188_A')" />
+		<intercept-url pattern="/app/debitnote/list" access="hasRole('F0188_V')" />
+
+		<!-- Purchase Invoice rights -->
+		<intercept-url pattern="/app/purchaseinvoice/savePurInv"
+			access="hasRole('F0186_A')" />
+		<intercept-url pattern="/app/purchaseinvoice/list"
+			access="hasRole('F0186_V')" />
+
+		<!-- CBPayment rights -->
+		<intercept-url pattern="/app/cashbankPayment/save"
+			access="hasRole('F0196_A')" />
+		<intercept-url pattern="/app/cashbankPayment/cbplist"
+			access="hasRole('F0196_V')" />
+
+		<!-- CBReceipt rights -->
+		<intercept-url pattern="/app/cashbankreceipt/saveCashBankReceiptData"
+			access="hasRole('F0197_A')" />
+		<intercept-url pattern="/app/cashbankreceipt/cbrList"
+			access="hasRole('F0197_V')" />
+
+		<!-- Presentation rights -->
+		<intercept-url pattern="/app/chqPresentation/save"
+			access="hasRole('F0252_A')" />
+		<intercept-url pattern="/app/chqPresentation/list"
+			access="hasRole('F0252_V')" />
+
+		<!-- Realisation rights -->
+		<intercept-url pattern="/app/chqPresentation/saveRealisation"
+			access="hasRole('F0256_A')" />
+		<intercept-url pattern="/app/chqPresentation/realisationList"
+			access="hasRole('F0256_V')" />
+
+		<!-- JV Agreement rights -->
+		<intercept-url pattern="/app/jvAgreement/save" access="hasRole('F0211_A')" />
+		<intercept-url pattern="/app/jvAgreement/jvalist"
+			access="hasRole('F0211_V')" />
+
+		<!-- JV Accounting rights -->
+		<intercept-url pattern="/app/jvAccount/save" access="hasRole('F0214_A')" />
+		<intercept-url pattern="/app/jvAccount/list" access="hasRole('F0214_V')" />
+
+		<!-- JV Swap rights -->
+		<intercept-url pattern="/app/jvSwapAcc/save" access="hasRole('F0215_A')" />
+		<intercept-url pattern="/app/jvSwapAcc/swaplist" access="hasRole('F0215_V')" />
+
+
+		<!-- PHc container -->
+
+		<intercept-url pattern="/app/phcContainer/list" access="hasRole('F0050_V')" />
+		<intercept-url pattern="/app/phcContainer/save" access="hasRole('F0050_A')" />
+
+		<!-- Bunker Request -->
+
+		<intercept-url pattern="/bunkerRequest/list" access="hasRole('F0128_V')" />
+		<intercept-url pattern="/bunkerRequest/add" access="hasRole('F0128_A')" />
+		<intercept-url pattern="/bunkerRequest/unlock" access="hasRole('F0128_U')" />
+		<!-- <intercept-url pattern="/bunkerRequest/approve" access="hasRole('F0128_CA')" 
+			/> -->
+		<!-- Credit Group -->
+
+		<intercept-url pattern="/finance/creditgrp/list" access="hasRole('F0213_V')" />
+		<intercept-url pattern="/finance/creditgrp/save" access="hasRole('F0213_A')" />
+
+
+
+		<!-- Rate Control Starts -->
+
+		<intercept-url pattern="/app/rateControlList/list"
+			access="hasRole('F0162_v')" />
+		<intercept-url pattern="/app/rateControlList/rateControlAdd"
+			access="hasRole('F0162_A')" />
+
+		<!-- Rate Control Ends -->
+
+		<!-- Vessel Allocation Starts -->
+
+		<intercept-url pattern="/app/customerservicedepartment/vesselallocation"
+			access="hasRole('F0142_v')" />
+		<intercept-url pattern="/app/customerservicedepartment/vesselAllocationAdd"
+			access="hasRole('F0142_A')" />
+
+		<!-- Vessel Allocation Ends -->
+
+		<!-- Vessel Request Starts -->
+
+		<intercept-url pattern="/app/operations/vesselrequest/request"
+			access="hasRole('F0235_v')" />
+		<intercept-url pattern="/app/operations/vesselrequest/add"
+			access="hasRole('F0235_A')" />
+
+		<!-- Vessel Request Ends -->
+
+		<!-- Vessel Approval Starts -->
+
+		<intercept-url pattern="/app/operations/vesselapproval/list"
+			access="hasRole('F0234_v')" />
+		<intercept-url pattern="/app/operations/vesselapproval/add"
+			access="hasRole('F0234_A')" />
+
+		<!-- Vessel Approval Ends -->
+
+		<!-- Journal Voucher Starts -->
+
+		<intercept-url pattern="/app/journalVoucher/list"
+			access="hasRole('F0015_v')" />
+		<intercept-url pattern="/app/journalVoucher/add" access="hasRole('F0015_A')" />
+
+		<!-- Lead Master rights -->
+		<intercept-url pattern="app/lead/leadList" access="hasRole('F0241_V')" />
+		<intercept-url pattern="app/lead/saveLead" access="hasRole('F0241_A')" />
+		<intercept-url pattern="app/lead/deleteLead" access="hasRole('F0241_D')" />
+		<!-- Lead Master rights -->
+
+		<!-- <On Hire User Rights> -->
+		<intercept-url pattern="app/offHire/offList" access="hasRole('F0097_V')" />
+		<intercept-url pattern="app/offHire/saveOffHire" access="hasRole('F0097_A')" />
+		<intercept-url pattern="app/offHire/updateOffHire"
+			access="hasRole('F0097_M')" />
+		<intercept-url pattern="app/offHire/deleteOffHire"
+			access="hasRole('F0097_D')" />
+		<!-- <On Hire User Rights> -->
+
+		<!-- <Off Hire User Rights> -->
+		<intercept-url pattern="app/onHire/list" access="hasRole('F0099_V')" />
+		<intercept-url pattern="app/onHire/saveOnHire" access="hasRole('F0099_A')" />
+		<intercept-url pattern="app/onHire/updateOnHire" access="hasRole('F0099_M')" />
+		<intercept-url pattern="app/onHire/deleteOnHire" access="hasRole('F0099_D')" />
+		<!-- <Off Hire User Rights> -->
+
+		<!-- <Vessel Arrival Report User Rights> -->
+		<intercept-url pattern="app/operations/arrivalreport/arrivalReportList"
+			access="hasRole('F0117_V')" />
+		<intercept-url pattern="app/operations/arrivalreport/save"
+			access="hasRole('F0117_A')" />
+		<intercept-url pattern="app/operations/arrivalreport/update"
+			access="hasRole('F0117_M')" />
+		<intercept-url pattern="app/operations/arrivalreport/delete"
+			access="hasRole('F0117_D')" />
+		<!-- <Vessel Arrival Report User Rights> -->
+
+		<!-- Survey Report Entry - Commercial -->
+		<intercept-url pattern="/app/surveyreportentry/save"
+			access="hasRole('F0339_A')" />
+		<intercept-url pattern="/app/surveyreportentry/update"
+			access="hasRole('F0339_M')" />
+		<intercept-url pattern="/app/surveyreportentry/delete"
+			access="hasRole('F0339_D')" />
+
+		<!-- <Vessel Departure Report User Rights> -->
+		<intercept-url pattern="app/operations/departurereport/departureReportList"
+			access="hasRole('F0122_V')" />
+		<intercept-url pattern="app/operations/departurereport/save"
+			access="hasRole('F0122_A')" />
+		<intercept-url pattern="app/operations/departurereport/update"
+			access="hasRole('F0122_M')" />
+		<intercept-url pattern="app/operations/departurereport/delete"
+			access="hasRole('F0122_D')" />
+		<!-- <Vessel Departure Report User Rights> -->
+
+		<!-- <Mlo Slot Mapping User Rights> -->
+		<intercept-url pattern="app/mloslotmapping/saveMloSlotMapping"
+			access="hasAnyRole('F0085_A','F0085_M')" />
+		<intercept-url pattern="app/mloslotmapping/deleteMloSlotMapping"
+			access="hasRole('F0085_D')" />
+			
+		<!-- <Mlo Slot Mapping User Rights> -->
+		<!-- User Rights By Url -->
+		
+		<intercept-url pattern="/app/unsubscribe/**" access="permitAll" />
+
+		<!-- Audit Log / Error Log consoles (com.feedertech.common.audit).
+		     Authenticated only: the kit's per-screen right check is switched off in
+		     AuditAccess, because these are the administrator's own screens and the Error
+		     Log has no menu row of its own at all (it is reached by a button on the Audit
+		     Log). NOTE that this means any signed-in user who knows these URLs can read
+		     the trail - narrow these five lines to hasRole('<role>') to stop that.  -->
+		  <intercept-url pattern="/app/activitylog/track" access="isAuthenticated()" />
+		  <intercept-url pattern="/app/activitylog/**" access="isAuthenticated()" />
+		  <intercept-url pattern="/app/errorlog/**" access="isAuthenticated()" />
+		  <intercept-url pattern="/views/master/auditlog/activityLogList" access="isAuthenticated()" />
+		  <intercept-url pattern="/views/master/auditlog/errorLogList" access="isAuthenticated()" />
+		<!-- Audit Log / Error Log end -->
+		<intercept-url pattern="/**" access="hasRole('USER')" />
+		<access-denied-handler error-page="/accessdenied" />
+		<!-- <form-login login-page='/login' login-processing-url="/j_perform_login"
+			username-parameter="j_username" password-parameter="j_password"
+			default-target-url="/" authentication-failure-url="/login?error=true"
+			always-use-default-target="false" authentication-success-handler-ref="userLoginSuccessHandler" /> -->
+			
+		<form-login login-page='/login' login-processing-url="/j_perform_login" 
+		    username-parameter="j_username" password-parameter="j_password"
+			default-target-url="/" authentication-failure-handler-ref="userLoginFailureHandler"
+			always-use-default-target="false" authentication-success-handler-ref="userLoginSuccessHandler" />	
+			
+		<!-- <logout logout-url="/logout" logout-success-url="/login?error=false" 
+			delete-cookies="SESSION" invalidate-session="true" /> -->
+		<logout logout-url="/logout1" delete-cookies="SESSION"
+			invalidate-session="true" success-handler-ref="userLogoutSuccessHandler" />
+		<session-management invalid-session-url="/logout" />
+	</http>
+	<b:bean id="userLoginFailureHandler" class="com.feedertech.master.user.UserLoginFailureHandler" />
+	<b:bean id="userLoginSuccessHandler" class="com.feedertech.master.user.UserLoginSuccessHandler" />
+	<b:bean id="userLogoutSuccessHandler" class="com.feedertech.master.user.UserLogoutSuccessHandler" />
+	<!-- Authentication Manager -->
+	<authentication-manager>
+		<authentication-provider ref="userProvider" />
+	</authentication-manager>
+	<global-method-security pre-post-annotations="enabled" />
+</b:beans>

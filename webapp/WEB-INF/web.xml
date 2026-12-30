@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd" metadata-complete="true" version="3.1">
+  <display-name>feedertech</display-name>
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>classpath:spring/contextconfig.xml</param-value>
+  </context-param>
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener
+  </listener-class>
+  </listener>
+ <!-- Audit Log: sign-in / sign-out rows and the session index. The kit relies on
+      Spring Boot registering its AuditSessionListener bean with the container; this
+      WAR is metadata-complete, so the listener has to be named here and the container
+      builds it. AuditSessionListenerBridge is named instead of the bean itself because
+      a container-built AuditSessionListener would have null @Autowired fields - the
+      bridge looks the real bean up in the root context on first use. Declared after
+      ContextLoaderListener so that context exists.  -->
+ <listener>
+  <listener-class>com.feedertech.common.audit.AuditSessionListenerBridge</listener-class>
+ </listener>
+   <servlet>
+    <servlet-name>jsp</servlet-name>
+    <servlet-class>org.apache.jasper.servlet.JspServlet</servlet-class>
+    <init-param>
+        <param-name>mappedfile</param-name>
+        <param-value>false</param-value>
+    </init-param>
+</servlet>
+  <servlet>
+    <servlet-name>FileServlet</servlet-name>
+    <servlet-class>com.feedertech.common.util.FileServlet</servlet-class>
+    <init-param>
+      <param-name>basePath</param-name>
+<!--       <param-value>E:\FEEDERTECH\HelpVideos</param-value> -->
+      <param-value>/root/MARSA1/Documents/HelpVideos</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>FileServlet</servlet-name>
+    <url-pattern>/feederhelpvideos/*</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>EdiFileServlet</servlet-name>
+    <servlet-class>com.feedertech.common.util.EdiFileServlet</servlet-class>
+    <init-param>
+      <param-name>basePath</param-name>
+      <param-value>E:/FEEDERTECH/EDI/Invoice/GeneratedFiles</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>EdiFileServlet</servlet-name>
+    <url-pattern>/edi/*</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>DispatcherServlet</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value></param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DispatcherServlet</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+  <filter>
+    <filter-name>httpMethodFilter</filter-name>
+    <filter-class>org.springframework.web.filter.HiddenHttpMethodFilter</filter-class>
+  </filter>
+  <filter>
+    <filter-name>CORS</filter-name>
+    <filter-class>com.thetransactioncompany.cors.CORSFilter</filter-class>
+    <init-param>
+      <param-name>cors.allowOrigin</param-name>
+      <param-value>*</param-value>
+    </init-param>
+  </filter>
+  <filter>
+    <filter-name>loggingFilter</filter-name>
+    <filter-class>com.feedertech.master.user.LoggingFilter</filter-class>
+</filter>
+  <!-- <filter>  
+    <filter-name>WebResourceOptimizer</filter-name>  
+    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>  
+    <init-param>  
+       <param-name>targetBeanName</param-name>  
+       <param-value>wroFilter</param-value>  
+    </init-param>  
+    <init-param>  
+       <param-name>targetFilterLifecycle</param-name>  
+       <param-value>true</param-value>  
+    </init-param>  
+  </filter>   -->
+  <filter-mapping>
+    <filter-name>CORS</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <!-- <filter-mapping>  
+    <filter-name>WebResourceOptimizer</filter-name>  
+    <url-pattern>/wro/*</url-pattern>  
+  </filter-mapping>  -->
+  <filter-mapping>
+    <filter-name>httpMethodFilter</filter-name>
+    <servlet-name>Spring MVC Dispatcher Servlet</servlet-name>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>loggingFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+  <session-config>
+    <session-timeout>-1</session-timeout>
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+  <filter>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+ <!-- Audit Log: caches the request body so the trail can record what was sent.
+      The kit registers this as a Spring Boot FilterRegistrationBean; here the bean
+      lives in the root context and DelegatingFilterProxy (matching by filter-name)
+      hands requests to it. Mapped after springSecurityFilterChain so only
+      authenticated requests pay for the wrapping.  -->
+ <filter>
+  <filter-name>auditBodyCachingFilter</filter-name>
+  <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+ </filter>
+ <filter-mapping>
+  <filter-name>auditBodyCachingFilter</filter-name>
+  <url-pattern>/*</url-pattern>
+ </filter-mapping>
+  <error-page>
+    <error-code>400</error-code>
+    <location>/errorpages/503.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>401</error-code>
+    <location>/errorpages/503.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>403</error-code>
+    <location>/errorpages/503.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>404</error-code>
+    <location>/errorpages/503.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/errorpages/503.jsp</location>
+  </error-page>
+</web-app>

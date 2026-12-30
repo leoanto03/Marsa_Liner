@@ -1,0 +1,364 @@
+/* ============================================================================
+   VAT Return — Finance > Tax > VAT Return > List (form F3560)
+
+   UI port of the "vr" filter card from the MarsaHolidays VAT report spec.
+   Everything is scoped under .vr so nothing leaks into other screens.
+
+   IMPORTANT: this file must stay registered in ALL of
+     - webapp/views/layout/styles.jsp   (what the running app loads)
+     - webapp/WEB-INF/wro.xml           (production WAR bundle)
+     - Gruntfile.js concat_css.dist     (webapp/css/styles.css)
+   ========================================================================== */
+.vr {
+    --vr-ink: #14263a;
+    --vr-muted: #5d6b7a;
+    --vr-line: #dfe5ec;
+    --vr-soft: #f4f6f9;
+    --vr-brand: #0f4c81;
+    --vr-brand-dark: #0b3a63;
+    color: var(--vr-ink);
+    font-size: 13px;
+}
+
+.vr .vr-card {
+    background: #fff;
+    border: 1px solid var(--vr-line);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(20, 38, 58, .05);
+}
+
+/* ---- filter bar ---- */
+.vr .vr-filter {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(180px, 1fr);
+    gap: 12px 14px;
+    align-items: end;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+.vr .vr-field {
+    min-width: 0;
+}
+
+.vr .vr-field .input-group,
+.vr .vr-field input,
+.vr .vr-field select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.vr .vr-field label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--vr-muted);
+}
+
+.vr .vr-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.vr .vr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 12.5px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.vr .vr-btn-primary { background: var(--vr-brand); color: #fff; }
+.vr .vr-btn-primary:hover { background: var(--vr-brand-dark); color: #fff; }
+.vr .vr-btn-outline { background: #fff; color: var(--vr-brand); border-color: var(--vr-brand); }
+.vr .vr-btn-outline:hover { background: #eaf2f9; color: var(--vr-brand-dark); }
+.vr .vr-btn-ghost { background: transparent; color: var(--vr-muted); border-color: var(--vr-line); }
+.vr .vr-btn-ghost:hover { background: var(--vr-soft); color: var(--vr-ink); }
+.vr .vr-btn:focus { outline: 2px solid #8fb8dc; outline-offset: 2px; }
+
+/* ---- loading ---- */
+.vr .vr-loading {
+    padding: 28px;
+    text-align: center;
+    color: var(--vr-muted);
+    font-size: 14px;
+}
+
+/* ---- period strip + KPI cards ---- */
+.vr {
+    --vr-teal: #0e8a7d;
+    --vr-amber: #b86e00;
+    --vr-neg: #b3261e;
+    --vr-pos: #1b6e3c;
+}
+.vr .vr-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    align-items: baseline;
+    margin: 4px 2px 12px;
+    color: var(--vr-muted);
+}
+.vr .vr-period strong { color: var(--vr-ink); font-size: 15px; }
+.vr .vr-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.vr .vr-kpi {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border-left: 4px solid var(--vr-brand);
+}
+.vr .vr-kpi .ico {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--vr-brand);
+    background: #eaf2f9;
+}
+.vr .vr-kpi .lbl { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--vr-muted); }
+.vr .vr-kpi .val { font-size: 21px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.vr .vr-kpi .sub { font-size: 11.5px; color: var(--vr-muted); }
+.vr .vr-kpi.in { border-left-color: var(--vr-teal); }
+.vr .vr-kpi.in .ico { color: var(--vr-teal); background: #e3f4f2; }
+.vr .vr-kpi.net.due { border-left-color: var(--vr-neg); }
+.vr .vr-kpi.net.due .ico, .vr .vr-kpi.net.due .val { color: var(--vr-neg); }
+.vr .vr-kpi.net.due .ico { background: #fbeae9; }
+.vr .vr-kpi.net.refund { border-left-color: var(--vr-pos); }
+.vr .vr-kpi.net.refund .ico, .vr .vr-kpi.net.refund .val { color: var(--vr-pos); }
+.vr .vr-kpi.net.refund .ico { background: #e6f4ec; }
+.vr .vr-kpi.cn { border-left-color: var(--vr-amber); }
+.vr .vr-kpi.cn .ico { color: var(--vr-amber); background: #fdf0dc; }
+
+/* ---- tabs: oval pills, one colour per tab ---- */
+.vr .vr-tabbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--vr-line);
+}
+.vr .vr-tab.t1 { --tab: #0f4c81; --tab-soft: #e3eefb; --tab-mid: #c9ddf4; --tab-glow: rgba(15, 76, 129, .35); }
+.vr .vr-tab.t2 { --tab: #0e8a7d; --tab-soft: #def5f1; --tab-mid: #c0ebe4; --tab-glow: rgba(14, 138, 125, .35); }
+.vr .vr-tab.t3 { --tab: #6a43c2; --tab-soft: #ece6fa; --tab-mid: #dcd0f4; --tab-glow: rgba(106, 67, 194, .35); }
+.vr .vr-tab.t4 { --tab: #c2410c; --tab-soft: #fdebdc; --tab-mid: #f9d7bb; --tab-glow: rgba(194, 65, 12, .35); }
+.vr .vr-tab.t5 { --tab: #b3261e; --tab-soft: #fbeae9; --tab-mid: #f5cfcc; --tab-glow: rgba(179, 38, 30, .35); }
+.vr .vr-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 20px;
+    background: var(--tab-soft);
+    color: var(--tab);
+    border: 1.5px solid var(--tab-mid);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    line-height: 1.2;
+}
+.vr .vr-tab:hover { background: var(--tab-mid); }
+.vr .vr-tab:focus { outline: 2px solid var(--tab); outline-offset: 2px; }
+.vr .vr-tab.active {
+    background: var(--tab);
+    color: #fff;
+    border-color: var(--tab);
+    box-shadow: 0 3px 10px var(--tab-glow);
+}
+.vr .vr-count {
+    display: inline-block;
+    min-width: 22px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tab, var(--vr-brand));
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+.vr .vr-pane { padding: 18px 20px 20px; }
+.vr .vr-pane-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.vr .vr-pane-head h4 { margin: 0; font-size: 16px; font-weight: 700; }
+.vr .vr-pane-head .note { font-size: 12px; color: var(--vr-muted); }
+.vr .vr-chip {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #fdf0dc;
+    color: var(--vr-amber);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    vertical-align: 1px;
+}
+
+/* emirate filter chips on the Standard Rated tab */
+.vr .vr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.vr .vr-filter-chip {
+    padding: 5px 12px;
+    border: 1px solid var(--vr-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--vr-ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.vr .vr-filter-chip .vr-count { margin-left: 6px; padding: 0 6px; background: var(--vr-soft); color: var(--vr-muted); }
+.vr .vr-filter-chip:hover { background: var(--vr-soft); }
+.vr .vr-filter-chip.active { background: var(--vr-brand); border-color: var(--vr-brand); color: #fff; }
+.vr .vr-filter-chip.active .vr-count { background: rgba(255, 255, 255, .95); color: var(--vr-brand); }
+
+/* ---- data tables ---- */
+.vr .vr-scroll {
+    max-height: 62vh;
+    overflow: auto;
+    border: 1px solid var(--vr-line);
+    border-radius: 8px;
+}
+.vr .vr-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.vr .vr-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--vr-brand);
+    color: #fff;
+    padding: 9px 12px;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: .03em;
+    text-align: center;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 255, 255, .14);
+}
+.vr .vr-table thead th.left { text-align: left; }
+.vr .vr-table tbody td { padding: 8px 12px; border-bottom: 1px solid var(--vr-line); vertical-align: middle; color: var(--vr-ink); }
+.vr .vr-table tbody tr:nth-child(even) td { background: #fafbfd; }
+.vr .vr-table tbody tr:hover td { background: #eef4fa; }
+.vr .vr-table tbody tr.vr-cn td { background: #fff8ec; }
+.vr .vr-table tbody tr.vr-cn:hover td { background: #fdf0d8; }
+.vr .vr-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vr .vr-table td.ctr { text-align: center; color: var(--vr-muted); white-space: nowrap; }
+.vr .vr-table td.txt { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vr .vr-table td a { color: var(--vr-brand); font-weight: 600; cursor: pointer; text-decoration: none; }
+.vr .vr-table td a:hover { text-decoration: underline; }
+.vr .vr-table tbody td.vr-neg, .vr .vr-neg { color: var(--vr-neg); }
+.vr .vr-table tfoot td {
+    position: sticky;
+    bottom: 0;
+    background: #eaf0f6;
+    border-top: 2px solid var(--vr-brand);
+    padding: 10px 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--vr-ink);
+}
+.vr .vr-table tfoot td.num { text-align: right; }
+.vr .vr-table tbody td.vr-empty {
+    padding: 34px 12px;
+    text-align: center;
+    color: var(--vr-muted);
+    background: #fff;
+    font-size: 13px;
+}
+.vr .vr-table tbody td.vr-empty i { display: block; font-size: 26px; margin-bottom: 8px; color: #b9c4d0; }
+
+/* ---- return summary ---- */
+.vr .vr-sum-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.vr .vr-sum { border: 1px solid var(--vr-line); border-radius: 8px; overflow: hidden; }
+.vr .vr-sum-title {
+    padding: 10px 14px;
+    font-weight: 700;
+    background: var(--vr-soft);
+    border-bottom: 1px solid var(--vr-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.vr .vr-sum-title small { font-weight: 600; color: var(--vr-muted); }
+.vr .vr-sum table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.vr .vr-sum th:nth-child(1) { width: 56px; }
+.vr .vr-sum th:nth-child(n+3) { width: 170px; }
+.vr .vr-sum th {
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--vr-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom: 1px solid var(--vr-line);
+    text-align: right;
+}
+.vr .vr-sum th.l { text-align: left; }
+.vr .vr-sum td { padding: 8px 12px; border-bottom: 1px solid #edf1f5; font-variant-numeric: tabular-nums; color: var(--vr-ink); }
+.vr .vr-sum td.no { text-align: center; color: var(--vr-muted); }
+.vr .vr-sum td.n { text-align: right; }
+.vr .vr-sum td.vr-neg { color: var(--vr-neg); }
+.vr .vr-sum tr.total td { background: #eaf0f6; font-weight: 700; border-top: 1px solid var(--vr-line); }
+.vr .vr-sum tr.net td { background: #dbe8f5; font-weight: 700; font-size: 13.5px; }
+.vr .vr-sum td a { color: var(--vr-brand); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.vr .vr-net {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--vr-brand), var(--vr-brand-dark));
+}
+.vr .vr-net.due { background: linear-gradient(135deg, #b3261e, #86160f); }
+.vr .vr-net.refund { background: linear-gradient(135deg, #1b6e3c, #124c29); }
+.vr .vr-net .lbl { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; opacity: .9; }
+.vr .vr-net .val { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media print {
+    .vr .vr-tabbar, .vr .vr-chips { display: none !important; }
+    .vr .vr-scroll { max-height: none; overflow: visible; }
+}
+
+@media (max-width: 992px) {
+    .vr .vr-filter { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+    .vr .vr-filter { grid-template-columns: 1fr; }
+}
+
+@media print {
+    .vr .vr-filter, .vr .vr-actions { display: none !important; }
+}
+
+/* keep the date picker above the card */
+.bootstrap-datetimepicker-widget { z-index: 10000 !important; }

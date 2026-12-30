@@ -1,0 +1,465 @@
+/* Soft "English colour" status badges (pale fill + same-family dark text).
+   Used by the Actual Voyage list status column. Scoped to the .status-badge
+   class so it does NOT affect Bootstrap .label / .label-* elsewhere. */
+
+.status-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.status-scheduled {
+	background: #E6F1FB;
+	color: #0C447C;
+	border: 1px solid #85B7EB;
+}
+
+.status-ongoing {
+	background: #EAF3DE;
+	color: #27500A;
+	border: 1px solid #97C459;
+}
+
+.status-completed {
+	background: #FAEEDA;
+	color: #633806;
+	border: 1px solid #EF9F27;
+}
+
+.status-closed {
+	background: #FCEBEB;
+	color: #791F1F;
+	border: 1px solid #F09595;
+}
+
+/* ── Booking / Loading / BL progress ────────────────────────────────────────
+   Info icon in the Actual Voyage list Action column, plus the badges in the
+   port-wise popup it opens. */
+
+.voy-progress-icon {
+	cursor: pointer;
+	font-size: 15px;
+	vertical-align: middle;
+}
+
+/* At least one port still pending */
+.voy-progress-red {
+	color: #C9302C;
+}
+
+/* At least one port partly done, nothing pending */
+.voy-progress-amber {
+	color: #E08E0B;
+}
+
+/* Every port complete */
+.voy-progress-green {
+	color: #3C8E3C;
+}
+
+/* Roll-up not loaded yet */
+.voy-progress-idle {
+	color: #B0B0B0;
+}
+
+.status-progress-done {
+	background: #EAF3DE;
+	color: #27500A;
+	border: 1px solid #97C459;
+}
+
+.status-progress-partial {
+	background: #FAEEDA;
+	color: #633806;
+	border: 1px solid #EF9F27;
+}
+
+.status-progress-pending {
+	background: #FCEBEB;
+	color: #791F1F;
+	border: 1px solid #F09595;
+}
+
+.status-progress-na {
+	background: #F2F2F2;
+	color: #6B6B6B;
+	border: 1px solid #CFCFCF;
+}
+
+.voy-progress-table td {
+	vertical-align: middle;
+}
+
+.voy-progress-count {
+	font-size: 11px;
+	color: #6B6B6B;
+	margin-top: 2px;
+}
+
+.voy-progress-note {
+	font-size: 11px;
+	color: #8A8A8A;
+	font-style: italic;
+	margin-top: 2px;
+}
+
+.ngdialog-voyage-progress .ngdialog-content {
+	width: 760px !important;
+	max-width: 92%;
+}
+
+/* Voyage-level Ops. / Fin. Status summary at the top of the popup */
+.voy-progress-summary {
+	margin: 10px 10px 12px;
+	border-collapse: separate;
+	border-spacing: 0 6px;
+}
+
+.voy-progress-summary td {
+	padding: 0 12px 0 0;
+	vertical-align: middle;
+}
+
+.voy-progress-summary-label {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.voy-progress-detail {
+	font-size: 12px;
+	color: #555555;
+}
+
+/* Own / Third Party tabs above the Actual Voyage list (same look as the Voyage Financial Report tabs) */
+.voy-tabs {
+	margin: 8px 10px 0;
+	padding-left: 4px;
+	border-bottom: 2px solid #3f94b6;
+}
+
+.voy-tabs > li > a {
+	color: #333333 !important;
+	font-weight: 600;
+}
+
+.voy-tabs > li:not(.active) > a {
+	background-color: #eef3f7;
+	border: 1px solid #c8d1d9;
+	border-bottom-color: transparent;
+	margin-right: 4px;
+	border-radius: 4px 4px 0 0;
+}
+
+/* Active tab: soft blue tint instead of the bright global green - users found the bright colours harsh */
+.voy-tabs > li.active > a,
+.voy-tabs > li.active > a:hover,
+.voy-tabs > li.active > a:focus {
+	background-color: #dcebf2 !important;
+	background-image: none !important;
+	color: #263548 !important;
+	border: 1px solid #9fc3d4 !important;
+	border-bottom-color: transparent !important;
+	margin-right: 4px;
+	border-radius: 4px 4px 0 0;
+}
+
+.voy-tabs > li:not(.active) > a:hover {
+	background-color: #e4ecf2;
+}
+
+.voy-tabs .badge {
+	margin-left: 4px;
+	background-color: #c9d6e0 !important;
+	color: #3d4f60 !important;
+}
+
+.voy-tabs > li.active .badge {
+	background-color: #3f94b6 !important;
+	color: #ffffff !important;
+}
+
+/* Charter / Bunker posting detail popup on the Pending WPR view */
+.ngdialog-wpr-cost .ngdialog-content {
+	width: 640px !important;
+	max-width: 94%;
+}
+
+.wpr-cost-head {
+	font-size: 14px;
+	font-weight: 600;
+	color: #263548;
+	border-bottom: 2px solid #3f94b6;
+	padding-bottom: 8px;
+	margin-bottom: 10px;
+}
+
+.wpr-cost-body {
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.wpr-cost-table {
+	margin-bottom: 0;
+	font-size: 12px;
+}
+
+.wpr-cost-table > thead > tr > th {
+	background-color: #eef3f7;
+	border-bottom: 1px solid #c8d1d9;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.wpr-cost-table > thead > tr > th,
+.wpr-cost-table > tbody > tr > td,
+.wpr-cost-table > tfoot > tr > td {
+	padding: 5px 8px;
+}
+
+.wpr-cost-table > tfoot > tr > td {
+	border-top: 2px solid #c8d1d9;
+	font-weight: 700;
+}
+
+/* Charter popup: how the figure is worked out */
+.wpr-cost-split {
+	margin-top: 12px;
+	border-top: 1px solid #d3dee5;
+	padding-top: 10px;
+}
+
+.wpr-cost-split-head {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: #5a6b7d;
+	margin-bottom: 6px;
+}
+
+.wpr-cost-split-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 12px;
+	font-size: 13px;
+	padding: 3px 0;
+}
+
+.wpr-cost-split-row .calc {
+	font-weight: 600;
+	color: #263548;
+}
+
+.wpr-cost-split-row .amt {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpr-cost-split-row .per {
+	grid-column: 1 / -1;
+	font-size: 11.5px;
+	color: #7d8d99;
+}
+
+.wpr-cost-split-row.total {
+	border-top: 1px solid #e7eef2;
+	margin-top: 4px;
+	padding-top: 6px;
+}
+
+.wpr-cost-split-note {
+	font-size: 11.5px;
+	color: #8a6008;
+	margin-top: 6px;
+}
+
+/* Pending WPR grid: P&L reads green on a profit and red on a loss, as the Excel export does */
+.wpr-pl-profit {
+	color: #1f7a44;
+	font-weight: 600;
+}
+
+.wpr-pl-loss {
+	color: #b42318;
+	font-weight: 600;
+}
+
+/* Bunker popup: the breakdown sits above the posting lines, so it is ruled off below instead of above */
+.wpr-cost-split.wpr-cost-split-top {
+	margin-top: 0;
+	border-top: 0;
+	padding-top: 0;
+	margin-bottom: 12px;
+	border-bottom: 1px solid #d3dee5;
+	padding-bottom: 10px;
+}
+
+/* Bunker popup: per-fuel subtotal, the Voyage Costing check and a posting that does not match it */
+.wpr-cost-split-row.subtotal {
+	border-top: 1px dotted #d3dee5;
+	margin-bottom: 6px;
+}
+
+.wpr-cost-split-row.subtotal .calc {
+	color: #5a6b7d;
+}
+
+.wpr-cost-split-muted {
+	font-weight: 400;
+	font-style: italic;
+	color: #8A8A8A;
+}
+
+.wpr-cost-split-check {
+	margin-top: 8px;
+	border-top: 1px dashed #c8d1d9;
+	padding-top: 6px;
+}
+
+.wpr-cost-split-note.alert-diff {
+	color: #b42318;
+	font-weight: 600;
+}
+
+.wpr-cost-empty {
+	font-size: 12px;
+	color: #8A8A8A;
+	font-style: italic;
+	padding: 6px 2px;
+}
+
+/* Bunker popup: average bunker cost per voyage day */
+.wpr-cost-split-row.per-day .calc,
+.wpr-cost-split-row.per-day .amt {
+	font-weight: 700;
+	color: #1f497d;
+}
+
+/* Port Cost popup: one sub-total line per port call */
+.wpr-cost-table > tbody > tr.wpr-port-subtotal > td {
+	font-weight: 600;
+	background: #f4f7fb;
+}
+
+/* WPR view: IMR cycle, the same chip as the MIS report's Vessel/Voyage list */
+.wpr-cycle {
+	display: inline-block;
+	padding: 1px 7px;
+	border-radius: 9px;
+	background: #e3ecf8;
+	color: #1f497d;
+	border: 1px solid #c3d6ee;
+	font-size: 10px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.wpr-cycle-combined {
+	display: block;
+	margin-top: 2px;
+	font-size: 10px;
+	color: #6b7a8d;
+	font-style: italic;
+}
+
+/* Dashboard: TDR pending on the newest sailings */
+.tdr-pending-figures {
+	padding-top: 26px;
+}
+
+.tdr-pending-figure {
+	margin-bottom: 8px;
+}
+
+.tdr-pending-label {
+	display: inline-block;
+	min-width: 130px;
+	font-size: 13px;
+	color: #555555;
+}
+
+.tdr-pending-value {
+	font-size: 20px;
+	font-weight: 700;
+	color: #263548;
+}
+
+.tdr-pending-red {
+	color: #a8665b;
+}
+
+.tdr-pending-empty {
+	font-size: 12px;
+	color: #8A8A8A;
+	font-style: italic;
+}
+
+.ngdialog-tdr-pending .ngdialog-content {
+	width: 680px !important;
+	max-width: 94%;
+}
+
+.tdr-pending-head {
+	font-size: 14px;
+	font-weight: 600;
+	color: #263548;
+	border-bottom: 2px solid #3f94b6;
+	padding-bottom: 8px;
+	margin-bottom: 10px;
+}
+
+.tdr-pending-body {
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.tdr-pending-table {
+	margin-bottom: 0;
+	font-size: 12px;
+}
+
+.tdr-pending-table > thead > tr > th {
+	background-color: #eef3f7;
+	border-bottom: 1px solid #c8d1d9;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.tdr-pending-table > thead > tr > th,
+.tdr-pending-table > tbody > tr > td,
+.tdr-pending-table > tfoot > tr > td {
+	padding: 5px 8px;
+}
+
+.tdr-pending-table > tfoot > tr > td {
+	border-top: 2px solid #c8d1d9;
+	font-weight: 700;
+}
+
+/* Unit label down the left of the Chart.js dashboard charts - that library has no axis titles */
+.chart-with-y {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+}
+
+.chart-with-y > canvas {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.chart-y-label {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	align-self: center;
+	padding: 0 6px 0 2px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .3px;
+	color: #5a6b7d;
+	white-space: nowrap;
+}

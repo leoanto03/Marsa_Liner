@@ -1,0 +1,103 @@
+<style>
+.brk {
+	width: 120px;
+	display: block;
+	word-break: break-all;
+}
+
+.inactive {
+    color: red !important;
+    
+}
+</style>
+<%@ taglib prefix="security"
+	uri="http://www.springframework.org/security/tags"%>
+<div class="wrapper-md">
+	<div class="panel panel-default panel-default-list"
+		st-table="displayedCollection" st-safe-src="rowCollection">
+		<%@include file="/views/layout/panel-header.jsp"%>
+		<div class="panel-body padding-0">
+			<div class="table-responsive ">
+				<table
+					class="table table-striped b-t b-light table-hover dataTable no-footer">
+					<thead class="dataTables-Main-Head">
+						<tr>
+							<th class="width_1"><label class="i-checks m-b-none">
+									<input type="checkbox" name="post[]"> <i></i>
+							</label></th>
+							<th class="sorting width_15" st-sort="staffCode">Staff Code</th>
+							<th class="sorting width_11" st-sort="staffName">Staff Name</th>
+							<th class="sorting width_20" st-sort="dept">Department</th>
+							<th class="sorting width_20" st-sort="dept">Unit</th>
+							<th class="sorting width_20" st-sort="dsgn">Postion</th>
+							<th class="sorting width_20" st-sort="companyCode">Company
+								Code</th>
+							
+							<th class="sorting width_10" st-sort="doj">Date Of Joining</th>
+							<th class="sorting width_5 " st-sort="isActive">Status</th>
+							<th class="text-center">Action</th>
+						</tr>
+						<tr>
+							<th></th>
+							<th><input st-search="staffCode" placeholder="Staff Code"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="staffName" placeholder="Staff Name"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="dept" placeholder="Department"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="dept1" placeholder="Unit"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="dsgn" placeholder="Position"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="companyCode"
+								placeholder="Company Code" class="input-sm form-control"
+								type="search" /></th>							
+							<th><input st-search="doj" placeholder="DOJ"
+								class="input-sm form-control" type="search" /></th>
+							<th><input st-search="isActive" placeholder="Active"
+								class="input-sm form-control" type="search" /></th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody class="dataTables-Main-Body">
+						<tr data-ng-class="$index % 2 == 0? 'even' : 'odd'"
+							ng-repeat="objempmasterItem in displayedCollection">
+							<td class="width_1"><label class="i-checks m-b-none">
+									<input type="checkbox" name="post[]"> <i></i>
+							</label></td>
+
+							<td><a ng-click="view(objempmasterItem.staffCode)"> <span
+									tooltip="{{objempmasterItem.staffCode}}"
+									class="tool-tip-span font-blue" data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.staffCode}}</span>
+							</a></td>
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.staffName}}</td>
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.dept}}</td>
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.dept}}</td>
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.dsgn}}</td>
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.companyCode}}</td>							
+							<td data-ng-class="{inactive:objempmasterItem.isActive=='N'}">{{objempmasterItem.doj}}</td>
+							<td ng-if="objempmasterItem.isActive =='Y'" data-ng-class="{inactive:objempmasterItem.isActive=='N'}">True</td>
+							<td ng-if="objempmasterItem.isActive =='N'" data-ng-class="{inactive:objempmasterItem.isActive=='N'}">False</td>
+
+
+							<td class=" td-actions text-center"><security:authorize
+									access="hasRole('${form_code}_${modify}')">
+									<span> <i class="fa  fa-pencil text-success text"
+										data-ng-click="editRow(objempmasterItem.staffCode,$index)"></i>
+									</span>
+								</security:authorize> <security:authorize access="hasRole('${form_code}_${delete}')">
+									<span> <i class="fa fa-trash-o text-danger-dker text"
+										data-ng-click="deleteRow(objempmasterItem.staffCode,$index)"></i>
+									</span>
+								</security:authorize></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<footer class="panel-footer panel-footer-list">
+				<%@include file="/views/layout/panel-footer-pagination-custom.jsp"%>
+			</footer>
+		</div>
+		<!-- end widget content -->
+	</div>
+</div>

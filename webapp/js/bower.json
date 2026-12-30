@@ -1,0 +1,8 @@
+{
+  "name": "Feedertech",
+  "version": "1",
+  "dependencies": {
+    "ng-prettyjson": "~0.1.9"
+  },
+  "private": true
+}

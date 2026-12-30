@@ -1,0 +1,11 @@
+<table class="width_100" border="0" cellspacing="0" cellpadding="0">
+	<tr>
+		<td align="center"><span
+			style='font-family: "bookman old style"; border: 0; overflow: auto; font-weight: normal; font-size: x-small; line-height: 1.5em;'>
+				${issuerProfile.footerAddress}<br>
+				<c:if test="${not empty issuerProfile.footerTelephone}">Tel.:${issuerProfile.footerTelephone}&nbsp;</c:if>
+				<c:choose><c:when test="${creatorEmail == null}">e-mail : <span style="text-transform: lowercase; text-decoration: underline;">${issuerProfile.footerEmail}</span></c:when><c:when test="${not empty creatorEmail}">e-mail : <span style="text-transform: lowercase; text-decoration: underline;"><c:out value="${creatorEmail}"/></span></c:when></c:choose><br>
+				&nbsp;Website:${issuerProfile.website}&nbsp;
+		</span></td>
+	</tr>
+</table>

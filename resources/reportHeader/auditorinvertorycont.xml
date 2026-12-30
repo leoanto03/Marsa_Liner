@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+
+	<Headerdef>
+		<id>port_Code</id>
+		<title>PORT CODE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>terminal_Id</id>
+		<title>Terminal Id</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>agent_Code</id>
+		<title>Agent Code</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+<Headerdef>
+		<id>line_Code</id>
+		<title>Line Code</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>container_No</id>
+		<title>Container No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>iso_Code</id>
+		<title>ISO Code</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+<Headerdef>
+		<id>designation</id>
+		<title>Designation</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>category</id>
+		<title>Category</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>category_Status</id>
+		<title>Category Status</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>discharge_Date</id>
+		<title>Discharge Date</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>discharge_Rotation</id>
+		<title>Discharge Rotation</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>vessel_Name</id>
+		<title>Vessel Name</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>	
+ 
+<Headerdef>
+		<id>voyage_No</id>
+		<title>Voyage No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>return_Date</id>
+		<title>Return Date</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>current_Location</id>
+		<title>Current Location</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>days_Stored</id>
+		<title>Days Stored</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>stop_Flag</id>
+		<title>Stop Flag</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>stop_Reason</id>
+		<title>StopReason</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+<Headerdef>
+		<id>damaged</id>
+		<title>Damaged</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+	
+<Headerdef>
+		<id>damage_Reason</id>
+		<title>Damage Reason</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 	
+<Headerdef>
+		<id>load_Rotation</id>
+		<title>Load Rotation</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ 
+<Headerdef>
+		<id>load_Vessel</id>
+		<title>Load_Vessel</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ 
+<Headerdef>
+		<id>load_Voyage_No</id>
+		<title>Load Voyage No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ 
+   <Headerdef>
+		<id>discharge_Destination_Port</id>
+		<title>Discharge Destination Port</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ 
+  <Headerdef>
+		<id>status</id>
+		<title>Status</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+
+ <Headerdef>
+		<id>reefer</id>
+		<title>Reefer</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ <Headerdef>
+		<id>consg</id>
+		<title>Consg</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef> 
+ 
+ <Headerdef>
+		<id>leakg</id>
+		<title>Leakg</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+  
+<Headerdef>
+		<id>out_Of_List</id>
+		<title>Out Of List</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>doc_Type</id>
+		<title>Doc Type</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+
+<Headerdef>
+		<id>doc_No</id>
+		<title>Doc No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+<Headerdef>
+		<id>agent_Bkg_RefNo</id>
+		<title>Agent Bkg RefNo</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>seal_No</id>
+		<title>Seal No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>contr_Weight</id>
+		<title>Contr Weight</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>out_Of_Gaug</id>
+		<title>Out Of Gaug</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>imco</id>
+		<title>IMCO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>un_No</id>
+		<title>UN No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>imdg_PageNo</id>
+		<title>Imdg PageNo</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+<Headerdef>
+		<id>plan_Load_Rotation</id>
+		<title>Plan Load Rotation</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ 
+<Headerdef>
+		<id>heavy_Duty_Flag</id>
+		<title>Heavy Duty Flag</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+ <Headerdef>
+		<id>inspection_Status</id>
+		<title>Inspection Status</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+ <Headerdef>
+		<id>vgm_Weight</id>
+		<title>VGM Weight</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+</Rootheader>

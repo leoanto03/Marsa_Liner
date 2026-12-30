@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.0.3.final using JasperReports Library version 6.0.3  -->
+<!-- 2015-04-17T15:15:52 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TrialBalance" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a778d050-49ce-4bea-80e6-957f908838b7">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="dataset1" uuid="70a6b0a6-10da-495d-aadd-6e6a415ea732"/>
+	<parameter name="fromdate" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="toDate" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE, SUB_GROUP_ACCT_MASTER.SUB_GROUP_ACCT_NAME, GROUP_HEAD_MASTER.GROUP_HEAD_NAME, VIEW_TRIAL_BALANCE.DEBIT, VIEW_TRIAL_BALANCE.CREDIT, VIEW_TRIAL_BALANCE.SUB_GROUP, VIEW_TRIAL_BALANCE.ACCOUNT_CODE, VIEW_TRIAL_BALANCE.LEDGER_DATE, GROUP_HEAD_MASTER.GROUP_HEAD_CODE, VIEW_ACCT_MASTER_SUB_GROUP.EMP_NAME, VIEW_TRIAL_BALANCE.COMPANY_ID
+ FROM   ((GROUP_HEAD_MASTER GROUP_HEAD_MASTER
+INNER JOIN SUB_GROUP_ACCT_MASTER SUB_GROUP_ACCT_MASTER ON GROUP_HEAD_MASTER.GROUP_HEAD_CODE=SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE) RIGHT OUTER JOIN VIEW_TMP_TRIALBALANCE VIEW_TRIAL_BALANCE ON SUB_GROUP_ACCT_MASTER.SUB_GROUP_ACCT_CODE=VIEW_TRIAL_BALANCE.SUB_GROUP) LEFT OUTER JOIN VIEW_ACCT_MASTER_SUB_GROUP VIEW_ACCT_MASTER_SUB_GROUP ON (VIEW_TRIAL_BALANCE.ACCOUNT_CODE=VIEW_ACCT_MASTER_SUB_GROUP.ACCT_HEAD_CODE) AND (VIEW_TRIAL_BALANCE.SUB_GROUP=VIEW_ACCT_MASTER_SUB_GROUP.SUB_GROUP_ACCT_CODE)
+ WHERE  (VIEW_TRIAL_BALANCE.LEDGER_DATE>=$P{fromdate} AND VIEW_TRIAL_BALANCE.LEDGER_DATE<$P{toDate})
+ ORDER BY SUB_GROUP_ACCT_MASTER.GROUP_HEAD_CODE, VIEW_TRIAL_BALANCE.SUB_GROUP, VIEW_TRIAL_BALANCE.ACCOUNT_CODE]]>
+	</queryString>
+	<field name="GROUP_HEAD_CODE" class="java.lang.String"/>
+	<field name="SUB_GROUP_ACCT_NAME" class="java.lang.String"/>
+	<field name="GROUP_HEAD_NAME" class="java.lang.String"/>
+	<field name="DEBIT" class="java.math.BigDecimal"/>
+	<field name="CREDIT" class="java.math.BigDecimal"/>
+	<field name="SUB_GROUP" class="java.lang.String"/>
+	<field name="ACCOUNT_CODE" class="java.lang.String"/>
+	<field name="LEDGER_DATE" class="java.sql.Timestamp"/>
+	<field name="EMP_NAME" class="java.lang.String"/>
+	<field name="COMPANY_ID" class="java.lang.String"/>
+	<variable name="debit_total" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{DEBIT}]]></variableExpression>
+		<initialValueExpression><![CDATA[$F{DEBIT}]]></initialValueExpression>
+	</variable>
+	<variable name="credit_total" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{CREDIT}]]></variableExpression>
+		<initialValueExpression><![CDATA[$F{CREDIT}]]></initialValueExpression>
+	</variable>
+	<variable name="balance_total" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[new Double($F{DEBIT}.doubleValue() - $F{CREDIT}.doubleValue() )]]></variableExpression>
+		<initialValueExpression><![CDATA[new Double($F{DEBIT}.doubleValue() - $F{CREDIT}.doubleValue() )]]></initialValueExpression>
+	</variable>
+	<group name="group_head_code">
+		<groupExpression><![CDATA[$F{GROUP_HEAD_CODE}]]></groupExpression>
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band height="51">
+				<line>
+					<reportElement x="404" y="1" width="1" height="28" uuid="338ba4a8-b41e-48c5-b72e-79ca5fd35fd5"/>
+				</line>
+				<line>
+					<reportElement x="555" y="1" width="1" height="28" uuid="0151cd9b-2f95-453b-84bb-22b32cc6fc8a"/>
+				</line>
+				<line>
+					<reportElement x="320" y="1" width="1" height="28" uuid="c1078251-c2b7-476b-8d30-2b25c220aac6"/>
+				</line>
+				<line>
+					<reportElement x="476" y="1" width="1" height="28" uuid="c1f0ce9b-3fbf-4cfc-8907-3e2bbe06c372"/>
+				</line>
+				<line>
+					<reportElement x="0" y="29" width="555" height="1" uuid="94a380cf-c977-40d8-a59d-ed8d8a38c813"/>
+				</line>
+				<staticText>
+					<reportElement x="222" y="9" width="96" height="20" uuid="91199d67-bf53-4132-82ae-ba58ad59ff3c"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total]]></text>
+				</staticText>
+				<line>
+					<reportElement x="0" y="1" width="1" height="28" uuid="e049e633-3a8a-4aee-a855-b8377731da03"/>
+				</line>
+				<textField pattern="#,##0.00">
+					<reportElement x="335" y="9" width="67" height="20" uuid="35de4f7b-c6fc-4334-87f6-2028a597552a"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$V{debit_total}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00">
+					<reportElement x="407" y="9" width="59" height="20" uuid="fc28e05d-896a-4ad4-8f0e-a05c46ab1b6c"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$V{credit_total}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00">
+					<reportElement x="476" y="9" width="74" height="20" uuid="76c6a4e4-fed8-4692-9bf3-e635092c8637"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$V{balance_total}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="121" splitType="Stretch">
+			<image>
+				<reportElement x="5" y="5" width="165" height="42" uuid="221b54c4-72ef-439d-8440-ccea4a52d08b"/>
+				<imageExpression><![CDATA["C:\\Documents and Settings\\Admin\\Desktop\\marsalogo.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="188" y="0" width="329" height="49" uuid="69805fa7-b02a-4177-9589-2a150bf22242"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[            MARSALINER SHIPPING LLC,                   18 th Floor,       Regal Tower, Business Bay,
+P.O.Box 23743, Dubai - UAE.Tel: +971 4 - 3663838 ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="63" y="69" width="148" height="23" uuid="e64273e2-cf41-4580-9e53-0b2f64c3b1fa"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Trial Balance]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="229" y="71" width="78" height="20" uuid="e436b13c-c0f6-43a3-a78a-584c8ab87e23"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{fromdate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="346" y="71" width="100" height="20" uuid="17d71fac-824a-4670-a254-b2df2a61b850"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{toDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="320" y="70" width="14" height="18" uuid="57b35d79-ff4c-4001-a920-a27e517cf4ad"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[to]]></text>
+			</staticText>
+			<line>
+				<reportElement x="5" y="58" width="545" height="1" uuid="a531ce5d-9cd6-4996-bd87-256c86f372e1"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="1" width="555" height="1" uuid="410e0e7e-cfab-4256-ae85-ea319c6322f4"/>
+			</line>
+			<line>
+				<reportElement x="0" y="29" width="555" height="1" uuid="84499d2e-264c-4032-b7d1-2f7e54a2d11e"/>
+			</line>
+			<line>
+				<reportElement x="78" y="1" width="1" height="28" uuid="59275930-8e82-488c-8f72-f79aed255400"/>
+			</line>
+			<line>
+				<reportElement x="0" y="1" width="1" height="28" uuid="ba344fa4-a359-43fa-b83f-7193de46c32f"/>
+			</line>
+			<line>
+				<reportElement x="555" y="1" width="1" height="28" uuid="4befe72e-a427-469f-85dd-1aeb6099f393"/>
+			</line>
+			<line>
+				<reportElement x="320" y="1" width="1" height="28" uuid="108324f5-7e13-4d34-90ec-fe0a63c34a8e"/>
+			</line>
+			<line>
+				<reportElement x="402" y="1" width="1" height="28" uuid="613cf378-d536-4df5-9028-737c06131823"/>
+			</line>
+			<line>
+				<reportElement x="476" y="1" width="1" height="28" uuid="b210e3c9-4732-4ed6-8d2f-fa4c16d7a04f"/>
+			</line>
+			<staticText>
+				<reportElement x="80" y="3" width="240" height="25" uuid="dacf99c6-f68f-4499-a936-84e8ce1ba97b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Description]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="5" width="80" height="24" uuid="88ab5f25-107b-495e-b4ad-11fd81076c60"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Debit(INR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="407" y="3" width="70" height="26" uuid="7f2cae0c-fe7b-42bc-852b-f8a783094810"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Credit(INR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="479" y="4" width="78" height="25" uuid="a64cdf33-836f-43b4-8390-cd06847b7941"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Balance(INR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="1" width="78" height="27" uuid="19a114b4-fec8-4ad0-b7c7-97a5bc39046a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ctrl. Acct]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="71" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="70" width="555" height="1" uuid="f615706b-cabe-4003-915f-c931be3cf5e2"/>
+			</line>
+			<line>
+				<reportElement x="78" y="0" width="1" height="70" uuid="c7ab99a9-1e3b-46cb-b5e5-432c8361a4af"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="70" uuid="2381e67c-8ceb-4788-b705-748428dbe865"/>
+			</line>
+			<line>
+				<reportElement x="320" y="1" width="1" height="70" uuid="7cfde66f-ed49-49b1-938e-ddeb387dfed2"/>
+			</line>
+			<line>
+				<reportElement x="402" y="0" width="1" height="70" uuid="ad0a28f6-397b-487b-b59d-b6534b335bed"/>
+			</line>
+			<line>
+				<reportElement x="476" y="1" width="1" height="70" uuid="27a647cf-271e-4115-81bf-d846b25145a5"/>
+			</line>
+			<line>
+				<reportElement x="555" y="0" width="1" height="70" uuid="43053442-f1f6-42c5-a389-56544143c10c"/>
+			</line>
+			<textField>
+				<reportElement x="5" y="0" width="70" height="20" uuid="67a96745-9a0e-44d1-9ee2-635803b092b1"/>
+				<textFieldExpression><![CDATA[$F{GROUP_HEAD_CODE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="88" y="2" width="100" height="20" uuid="b1bedb20-2b82-49b9-8bce-cf7affeb8cf1"/>
+				<textFieldExpression><![CDATA[$F{GROUP_HEAD_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="88" y="25" width="100" height="20" uuid="adac0fec-76a6-40e6-948b-84052d08c4b4"/>
+				<textFieldExpression><![CDATA[$F{SUB_GROUP_ACCT_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="22" width="70" height="20" uuid="3db80e84-6705-4d08-863f-dad57c382b9f"/>
+				<textFieldExpression><![CDATA[$F{SUB_GROUP}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="48" width="58" height="16" uuid="63770167-1ace-4a5f-a56d-a5ef6ebaea14"/>
+				<textFieldExpression><![CDATA[$F{ACCOUNT_CODE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="88" y="49" width="100" height="20" uuid="3c21cbeb-9fcc-4a78-92ce-1eb2a83a9a2a"/>
+				<textFieldExpression><![CDATA[$F{EMP_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="323" y="44" width="75" height="20" uuid="66a42c33-d6fb-4cd4-8193-65202b7a0f5b"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{DEBIT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="407" y="44" width="66" height="20" uuid="6e41a579-25be-437b-9bd6-124bb40c6cdd"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{CREDIT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="479" y="44" width="73" height="20" uuid="afb87790-1391-43b2-8754-9940458c3bf6"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[new Double($F{DEBIT}.doubleValue() - $F{CREDIT}.doubleValue() )]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="47" splitType="Stretch">
+			<textField>
+				<reportElement x="272" y="27" width="100" height="20" uuid="1083bd7f-92aa-47a1-b565-53f8a0e6dc82"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

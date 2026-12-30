@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+    <!-- <Headerdef>
+     <id>select</id>
+     <title>Checkbox</title>
+     <directive>column</directive>
+     <visible>true</visible>
+     <isdefault>true</isdefault>
+     <type>checkbox</type>
+    </Headerdef> -->
+	<Headerdef>
+		<id>serialNo</id>
+		<title>Sl.No.</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>    
+	<Headerdef>
+		<id>slotMessageDetailId</id>
+		<title>Id</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<!-- <Headerdef>
+		<id>vesselCode</id>
+		<title>Vessel Code</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef> -->
+	<Headerdef>
+		<id>vesselName</id>
+		<title>Vessel Name</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>voyageCode</id>
+		<title>Voyage</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>mloName</id>
+		<title>Customer</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>mloIsoCode</id>
+		<title>Mlo ISO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>slot</id>
+		<title>Slot</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>subSlot</id>
+		<title>Sub Slot</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>stack</id>
+		<title>Stack</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>pol</id>
+		<title>POL</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>polSeqNumber</id>
+		<title>POL Seq</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>sailingSlotDt</id>
+		<title>Sailing Dt.</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>pod</id>
+		<title>POD</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>fpod</id>
+		<title>FPOD</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>weight</id>
+		<title>Weight</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>slotSize</id>
+		<title>Slot Size</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>containerType</id>
+		<title>Cont Type</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>containerNumber</id>
+		<title>Cont No.</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>stowage</id>
+		<title>Stowage</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>clas</id>
+		<title>Class</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>setting</id>
+		<title>Set Temp</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>slotLoss</id>
+		<title>Slot Loss</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>remarks</id>
+		<title>Remarks</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>vgm</id>
+		<title>VGM</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>signingParty </id>
+		<title>Signing Party </title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>weightMethod</id>
+		<title>Weight Method</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>refNumber</id>
+		<title>Ref Number</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>unNo</id>
+		<title>UN Number</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<!-- <Headerdef>
+		<id>portIsoCode</id>
+		<title>Port ISO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef> -->
+	<Headerdef>
+		<id>invoiceId</id>
+		<title>Invoice No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>blNo</id>
+		<title>BL No</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>bookDtlId</id>
+		<title>Book Detail ID</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	<Headerdef>
+		<id>podAgent</id>
+		<title>POD Agent</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+	</Headerdef>
+	
+	
+</Rootheader>

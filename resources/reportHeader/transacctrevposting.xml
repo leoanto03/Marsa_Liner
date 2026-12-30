@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Rootheader> 
+<Headerdef>
+		<id>journal_no</id>
+		<title>JOURNAL NO</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	
+	<Headerdef>
+		<id>journal_account_head</id>
+		<title>ACCOUNT HEAD</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	
+	<Headerdef>
+		<id>journal_account_head_name</id>
+		<title>ACCOUNT HEAD NAME</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>journal_currency</id>
+		<title>CURRENCY</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+		<Headerdef>
+		<id>journal_exchange_rate</id>
+		<title>Ex Rate</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+
+		<Headerdef>
+		<id>journal_vessel</id>
+		<title>VESSEL</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+	<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>journal_voyage</id>
+		<title>VOYAGE</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+
+	<Headerdef>
+		<id>journal_sector</id>
+		<title>SECTOR</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+
+	<Headerdef>
+		<id>sub_group_code</id>
+		<title>SUB GROUP CODE </title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>sub_group_acct_name</id>
+		<title>SUB GROUP NAME</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+		
+	<Headerdef>
+		<id>journal_debit</id>
+		<title>TC DEBIT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+
+	</Headerdef>
+	<Headerdef>
+		<id>journal_credit</id>
+		<title>TC CREDIT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>journal_debitusd</id>
+		<title> BC DEBIT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	<Headerdef>
+		<id>journal_creditusd</id>
+		<title> BC CREDIT</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+	<Headerdef>
+		<id>journal_narration</id>
+		<title> NARRATION</title>
+		<directive>column</directive>
+		<visible>true</visible>
+		<isdefault>false</isdefault>
+		<isdraggable>true</isdraggable>
+		<colspan>1</colspan>
+		<rowspan>1</rowspan>
+	</Headerdef>
+	
+</Rootheader>

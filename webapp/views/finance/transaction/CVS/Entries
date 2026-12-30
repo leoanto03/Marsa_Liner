@@ -1,0 +1,100 @@
+/BlPendingFreightManifestViewPendingWpr.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/BulkprintCreditNote.jsp/1.5/Sat Jun 13 18:30:05 2026//
+/BulkprintDebitNoteBoth.jsp/1.5/Sat Jun 13 18:30:05 2026//
+/FreightManifestSearch.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/FreightManifestSearchInd.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/FreightManifestSearchNew.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/FreightManifestView.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/FreightManifestViewNew.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/FreightManifestViewPendingWpr.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/PendingApprovalList.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/PurchaseCreditDraftEdittemp.jsp/1.2/Tue Dec  9 16:34:47 2025//
+/PurchaseCreditDraftList.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/PurchaseCreditNoteapprovalNew.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/RevenuereportSearch.jsp/1.1/Mon Aug 18 06:30:28 2025//
+D/accountpayables////
+/bankPaymentDraftList.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/bankPaymentForm.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/bankPaymentList.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/bankPaymentPetraSync.jsp/1.1/Fri Nov 20 10:49:45 2026//
+/bankPaymentView.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/cashBankPaymentDraftList.jsp/1.8/Tue Dec 29 07:08:34 2026//
+/cashBankPaymentInvoiceDialog.jsp/1.4/Wed Nov  4 09:09:53 2026//
+/cashBankPaymentPetraSync.jsp/1.1/Fri Nov 20 10:49:44 2026//
+/cashPaymentDraftList.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/cashPaymentForm.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/cashPaymentList.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/cashPaymentPetraSync.jsp/1.1/Fri Nov 20 10:49:44 2026//
+/cashPaymentView.jsp/1.1/Thu Jul  2 09:47:52 2026//
+/cashbankPaymentForm.jsp/1.22/Sun Dec 27 09:17:35 2026//
+/cashbankPaymentList.jsp/1.8/Fri Nov 20 10:49:45 2026//
+/cashbankPaymentView.jsp/1.12/Sun Dec 27 09:17:35 2026//
+D/cashbankreceipt////
+D/cashflowLedger////
+/cbpManualAllocation.jsp/1.2/Thu Jul  2 12:03:00 2026//
+/cbpUnAllocated.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/ccJournalVoucherApprovel.jsp/1.3/Sat Jun 13 15:38:09 2026//
+/chqPresentation.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/chqPresentationForm.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/chqRealisation.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/chqRealisationForm.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/closureConsolidateJV.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/closureJVApprovalList.jsp/1.2/Thu Jul 30 12:18:53 2026//
+D/contraEntry////
+/creditNoteForm.jsp/1.7/Thu Dec 10 10:33:32 2026//
+/creditNotePendingList.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/creditNoteView.jsp/1.4/Sat Aug 29 06:24:47 2026//
+/creditNotepage.jsp/1.4/Wed Jul  1 12:23:57 2026//
+/debitNoteAdd.jsp/1.4/Thu Jul  2 15:37:19 2026//
+/debitNoteList.jsp/1.2/Wed Jul  1 12:23:57 2026//
+/debitNoteView.jsp/1.2/Tue Dec  9 16:34:47 2025//
+/freightmanifeststock.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/freightmanifeststocknew.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/journalVoucherDFView.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/journalVoucherPopview.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/journalVoucherRecurrPopUp.jsp/1.1/Sun Dec  7 13:18:17 2025//
+/journalVoucherView.jsp/1.6/Wed Nov  4 09:09:53 2026//
+/journalVoucheradd.jsp/1.7/Wed Nov  4 09:09:53 2026//
+/journalVoucherpage.jsp/1.9/Wed Jul  1 12:23:57 2026//
+/journalVoucherpageDraft.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/journalvoucherApprovel.jsp/1.3/Thu Sep 10 14:07:30 2026//
+D/jvaccounts////
+/openingBalanceAdd.jsp/1.5/Thu Feb 12 05:10:11 2026//
+/openingBalanceGl.jsp/1.1/Sun Feb 15 16:39:58 2026//
+/openingBalanceUpload.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/openingBalanceUploadJv.jsp/1.1/Wed Jan  7 21:17:18 2026//
+/outStandingCustomerReport.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/paymentInformationAdd.jsp/1.4/Thu Jul 30 12:18:53 2026//
+/paymentInformationList.jsp/1.5/Wed Aug 26 12:48:25 2026//
+/paymentOrderEdit.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/paymentOrderForm.jsp/1.2/Sat Jun 13 15:38:09 2026//
+/paymentOrderList.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/paymentOrderView.jsp/1.5/Wed Aug 26 12:48:25 2026//
+/pendingBLListPage.jsp/1.4/Sat Jun 20 05:49:24 2026//
+/pendingBLView.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/pendingBLViewPendingWpr.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/pendingPHCView.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/pendingproformaSummarySearch.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/pinDtlsPopUp.jsp/1.2/Mon Aug 25 09:01:14 2025//
+/pinPapDtlsPopUp.jsp/1.1/Mon Aug 18 06:30:28 2025//
+D/print////
+/printCreditNote.jsp/1.16/Wed Jul 15 07:22:52 2026//
+/printPurchaseCreditNote.jsp/1.6/Thu Jun 18 13:45:32 2026//
+/profitandlossapprovepage.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/purchaseCreditNoteForm.jsp/1.4/Thu Jul  2 15:37:19 2026//
+/purchaseInvoiceRecurrPopUp.jsp/1.1/Wed Dec 10 05:23:06 2025//
+/purchasecreditNoteListPage.jsp/1.4/Wed Jul  1 12:23:57 2026//
+/purchasecreditNotePendingDraftPage.jsp/1.3/Thu Jul 30 12:18:53 2026//
+/purchasecreditNotePendingDraftView.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/purchasecreditNoteView.jsp/1.2/Tue Dec  9 16:34:47 2025//
+/rebateFreightRefundAdd.jsp/1.1/Mon Aug 18 06:30:28 2025//
+/rebateFreightRefundList.jsp/1.2/Thu Jul 30 12:18:53 2026//
+D/remittancepaid////
+D/remittancercpt////
+D/setOff////
+D/slotswapacct////
+D/stackrebilled////
+/transactionReverseDialog.jsp/1.2/Wed Nov 25 13:02:21 2026//
+D/vesselDisbursementAccount////
+/voyageClosing.jsp/1.2/Thu Jul 30 12:18:53 2026//
+/voyageCostingViewPendingWpr.jsp/1.1/Mon Aug 18 06:30:28 2025//

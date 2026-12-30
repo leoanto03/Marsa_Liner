@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+ xmlns="http://www.springframework.org/schema/beans"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:context="http://www.springframework.org/schema/context"
+ xmlns:util="http://www.springframework.org/schema/util"
+ xsi:schemaLocation="http://www.springframework.org/schema/beans
+						http://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/context
+						http://www.springframework.org/schema/context/spring-context.xsd
+            http://www.springframework.org/schema/util
+      http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+ <context:annotation-config />
+ <context:component-scan base-package="com.feedertech" />
+ <util:properties
+  id="propertyConfigurer"
+  location="classpath:user_rights_form.properties" />
+ <context:property-placeholder
+  location="classpath:application.properties,classpath:errorcode.properties,classpath:fileUpload.properties,classpath:mailconstants.properties"
+  ignore-unresolvable="true" />
+ <import resource="mvcconfig.xml" />
+ <import resource="dbconfig.xml" />
+<!--  <import resource="mongoconfig.xml" /> -->
+ <!-- <import resource="redisconfig.xml" /> -->
+ <import resource="securityconfig.xml" />
+   <!-- <import resource="jobconfig.xml" />  --> 
+ <bean id="taskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+     <property name="corePoolSize" value="1" />
+     <property name="maxPoolSize" value="5" />
+     <property name="queueCapacity" value="1" />
+</bean>
+<!-- To increase the uploading File size -->
+<!-- <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">     -->
+   <!--  the maximum size of an uploaded file in bytes -->
+   <!-- <property name="maxUploadSize" value="20000000"/> -->
+<!--    <property name="maxUploadSize" value="20000000"/> -->
+<!-- </bean> -->
+</beans>

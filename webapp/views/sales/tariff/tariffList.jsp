@@ -1,0 +1,86 @@
+<%@ taglib prefix="security"
+	uri="http://www.springframework.org/security/tags"%>
+<div class="wrapper-md">
+
+	<div class="panel panel-default panel-default-list"
+		st-table="displayedCollection" st-safe-src="rowCollection">
+
+		<%@include file="/views/templates/panel-header.jsp"%>
+
+		<div class="panel-body float-left padding-0" style="width: 100%;">
+			<div class="table-responsive ">
+
+				<table class="table table-striped table-hover dataTable no-footer">
+					<thead class="dataTables-Main-Head">
+					<thead>
+						<tr>
+							<th class="sorting width_8" st-sort="tariff">tariff</th>
+							<th class="sorting width_8" st-sort="dataOfIssues">tariff
+								Date</th>
+							<th class="sorting width_8" st-sort="customer">Customer</th>
+							<th class="sorting width_8" st-sort="customer">AOL</th>
+							<th class="sorting width_8" st-sort="customer">AOD</th>
+							<th class="sorting width_8" st-sort="tariffType">Origin</th>
+							<th class="sorting width_8" st-sort="tariffType">Destination</th>
+							<th class="sorting width_8" st-sort="tariffType">Created
+								By</th>
+							<th class="sorting width_8" st-sort="tariffType">Created
+								Date</th>
+								<th class="sorting width_8" st-sort="tariffType">Modified
+								By</th>
+							<th class="sorting width_8" st-sort="tariffType">Modified
+								Date</th>
+							<!-- <th class="sorting width_20" st-sort="tripNo">Trip No</th> -->
+							<th class="text-center">Action</th>
+
+						</tr>
+					</thead>
+					<tbody class="dataTables-Main-Body">
+						<tr data-ng-class="$index % 2 == 0? 'even' : 'odd'"
+							ng-repeat="row in displayedCollection">
+							<td class="sorting"><a ng-click="view(row.tariff)"> <security:authorize
+										access="hasRole('${form_code}_${view}')">
+
+										<span tooltip="{{row.tariff}}"
+											class="tool-tip-span font-blue">{{row.tariff}}</span>
+									</security:authorize></a></td>
+
+							<td class="">{{row.dataOfIssues}}</td>
+							<td class="sorting">{{row.customer}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							<td class="sorting">{{row.tariffType}}</td>
+							
+							<!-- 	<td class="sorting">{{row.tripNo}}</td> -->
+
+							<td class=" td-actions text-center"><%--<security:authorize
+									access="hasRole('${form_code}_${modify}')"> --%>
+									<span> <i class="fa fa-pencil text-success text"
+										data-ng-click="editRow(row.tariff)"></i>
+									</span>
+								<%--</security:authorize> --%> <security:authorize access="hasRole('${form_code}_${delete}')">
+									<span> <i class="fa fa-trash-o text-danger-dker text"
+										data-ng-click="deleteRow(row.tariff)"></i>
+									</span>
+								</security:authorize> <security:authorize access="hasRole('${form_code}_${approve}')">
+									<span> <i class="fa fa-trash-o text-warning text"
+										data-ng-click="approveRow(row.tariff)"></i>
+									</span>
+								</security:authorize></td>
+						</tr>
+					</tbody>
+
+				</table>
+			</div>
+			<footer class="panel-footer panel-footer-list">
+				<%@include file="/views/templates/panel-footer-static.jsp"%>
+			</footer>
+		</div>
+		<!-- end widget content -->
+	</div>
+</div>

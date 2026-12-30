@@ -1,0 +1,121 @@
+/* Deployment Alert banner + admin screen.
+   The banner is a full-width strip at the top of the content area (homepagelayout.jsp);
+   the same colour classes drive the live preview on the admin screen. */
+
+.deployment-alert-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 9px 38px 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 2px;
+    margin: 0 0 6px 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    animation: daSlideDown 0.25s ease-out;
+}
+
+.deployment-alert-bar .fa-exclamation-triangle {
+    margin-right: 10px;
+    font-size: 15px;
+    flex: 0 0 auto;
+}
+
+.deployment-alert-bar .da-msg {
+    flex: 1 1 auto;
+}
+
+.deployment-alert-bar .da-close {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: inherit;
+    opacity: 0.85;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.deployment-alert-bar .da-close:hover {
+    opacity: 1;
+}
+
+/* Severity palette -- white text on a solid colour so it reads at a glance. */
+.deployment-alert-bar.da-info {
+    background-color: #2f96b4;
+    color: #ffffff;
+}
+
+.deployment-alert-bar.da-warning {
+    background-color: #ec7211;
+    color: #ffffff;
+}
+
+.deployment-alert-bar.da-critical {
+    background-color: #d9534f;
+    color: #ffffff;
+}
+
+/* Non-fixed variant used inside the admin screen preview. */
+.deployment-alert-bar.da-preview {
+    animation: none;
+    margin-bottom: 12px;
+}
+
+@keyframes daSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- admin screen helpers ---- */
+.da-legend {
+    font-size: 13px;
+    font-weight: bold;
+    color: #0f766e;
+    border-bottom: 1px solid #e4e4e4;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+}
+
+.da-help {
+    font-size: 11px;
+    color: #98a6ad;
+}
+
+.da-flex {
+    display: flex;
+    align-items: center;
+}
+
+.da-inline-btn {
+    margin-left: 6px;
+    flex: 0 0 auto;
+}
+
+.da-current-tbl {
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+.da-current-tbl th {
+    width: 110px;
+    color: #565656;
+}
+
+/* Live UAE clock on the compose form */
+.da-clock {
+    background: #eef6ff;
+    border: 1px solid #cfe2f3;
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #2f6f9f;
+}
+
+.da-clock strong {
+    font-size: 13px;
+    color: #1b4f72;
+}
